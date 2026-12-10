@@ -1,0 +1,141 @@
+number,value,source
+"generated tokens per wall-clock second, run 20",32.2,runs.csv
+"requests in flight, maximum, run 20",1,run_logs.csv
+"generated tokens per wall-clock second, run 30",32.0,runs.csv
+"requests in flight, maximum, run 30",1,run_logs.csv
+"generated tokens per wall-clock second, run 32",32.1,runs.csv
+"requests in flight, maximum, run 32",1,run_logs.csv
+"generated tokens per wall-clock second, run 21",62.1,runs.csv
+"requests in flight, maximum, run 21",1,run_logs.csv
+"model calls over 4,096 generated tokens, run 19",8,llm_steps.csv
+"most tokens generated in one call, run 19",4540,llm_steps.csv
+"edit-fallback uses, run 19",0,tool_events.csv
+"model calls over 4,096 generated tokens, run 29",6,llm_steps.csv
+"most tokens generated in one call, run 29",8192,llm_steps.csv
+"edit-fallback uses, run 29",0,tool_events.csv
+"model calls over 4,096 generated tokens, run 31",10,llm_steps.csv
+"most tokens generated in one call, run 31",4213,llm_steps.csv
+"edit-fallback uses, run 31",0,tool_events.csv
+"model calls over 4,096 generated tokens, run 20",0,llm_steps.csv
+"most tokens generated in one call, run 20",3105,llm_steps.csv
+"edit-fallback uses, run 20",36,tool_events.csv
+"model calls over 4,096 generated tokens, run 30",0,llm_steps.csv
+"most tokens generated in one call, run 30",2204,llm_steps.csv
+"edit-fallback uses, run 30",66,tool_events.csv
+"model calls over 4,096 generated tokens, run 32",0,llm_steps.csv
+"most tokens generated in one call, run 32",2385,llm_steps.csv
+"edit-fallback uses, run 32",56,tool_events.csv
+"model calls over 4,096 generated tokens, run 21",13,llm_steps.csv
+"most tokens generated in one call, run 21",6144,llm_steps.csv
+"edit-fallback uses, run 21",7,tool_events.csv
+"solved on the 19 tasks, run 20",15,"runs.csv, task_runs.csv"
+"solved on the 19 tasks, run 30",15,"runs.csv, task_runs.csv"
+"solved on the 19 tasks, run 32",16,"runs.csv, task_runs.csv"
+"solved on the 19 tasks, run 21",6,"runs.csv, task_runs.csv"
+"tasks ended at a time or tool cap on the 19 tasks, run 20",1,"runs.csv, task_runs.csv"
+"tasks ended at a time or tool cap on the 19 tasks, run 30",1,"runs.csv, task_runs.csv"
+"tasks ended at a time or tool cap on the 19 tasks, run 32",0,"runs.csv, task_runs.csv"
+"tasks ended at a time or tool cap on the 19 tasks, run 21",12,"runs.csv, task_runs.csv"
+"generated tokens per request, run 20",305,"runs.csv, task_runs.csv"
+"generated tokens per request, run 30",286,"runs.csv, task_runs.csv"
+"generated tokens per request, run 32",307,"runs.csv, task_runs.csv"
+"generated tokens per request, run 21",798,"runs.csv, task_runs.csv"
+"median agent seconds per task on the 19 tasks, run 20",198.5,"runs.csv, task_runs.csv"
+"median agent seconds per task on the 19 tasks, run 30",184.9,"runs.csv, task_runs.csv"
+"median agent seconds per task on the 19 tasks, run 32",206.0,"runs.csv, task_runs.csv"
+"median agent seconds per task on the 19 tasks, run 21",302.5,"runs.csv, task_runs.csv"
+run 21 against run 20: solved only by 12B / only by 31B / sign-test p,1 / 10 / 0.0117,"runs.csv, task_runs.csv"
+run 21 against run 30: solved only by 12B / only by 31B / sign-test p,0 / 9 / 0.0039,"runs.csv, task_runs.csv"
+run 21 against run 32: solved only by 12B / only by 31B / sign-test p,1 / 11 / 0.0063,"runs.csv, task_runs.csv"
+"solved share, run 19",0.676,runs.csv
+"tool calls failed per 1,000, run 19",101.2,tool_events.csv
+"marker, loop or cut replies per 1,000, run 19",0.0,reply_events.csv
+"solved share, run 29",0.647,runs.csv
+"tool calls failed per 1,000, run 29",85.3,tool_events.csv
+"marker, loop or cut replies per 1,000, run 29",2.4,reply_events.csv
+"solved share, run 31",0.588,runs.csv
+"tool calls failed per 1,000, run 31",159.3,tool_events.csv
+"marker, loop or cut replies per 1,000, run 31",0.0,reply_events.csv
+"solved share, run 20",0.706,runs.csv
+"tool calls failed per 1,000, run 20",79.8,tool_events.csv
+"marker, loop or cut replies per 1,000, run 20",1.3,reply_events.csv
+"solved share, run 30",0.647,runs.csv
+"tool calls failed per 1,000, run 30",110.5,tool_events.csv
+"marker, loop or cut replies per 1,000, run 30",0.0,reply_events.csv
+"solved share, run 32",0.706,runs.csv
+"tool calls failed per 1,000, run 32",115.5,tool_events.csv
+"marker, loop or cut replies per 1,000, run 32",1.3,reply_events.csv
+"solved share, run 21",0.316,runs.csv
+"tool calls failed per 1,000, run 21",124.2,tool_events.csv
+"marker, loop or cut replies per 1,000, run 21",86.0,reply_events.csv
+"replay A: replies without a call, run 21",22,replay_a.csv
+"replay A: recovered by 'as recorded', run 21",0,replay_a.csv
+"replay A: recovered by 'markers removed', run 21",0,replay_a.csv
+"replay A: recovered by 'separator fixed', run 21",0,replay_a.csv
+"replay A: recovered by 'both', run 21",0,replay_a.csv
+"replay A: replies without a call, run 32",33,replay_a.csv
+"replay A: recovered by 'as recorded', run 32",0,replay_a.csv
+"replay A: recovered by 'markers removed', run 32",0,replay_a.csv
+"replay A: recovered by 'separator fixed', run 32",0,replay_a.csv
+"replay A: recovered by 'both', run 32",0,replay_a.csv
+"replay B 12B: loop or at the output limit, S0",2,replay_b_codes.csv
+"replay B 12B: valid tool calls, S0",79,replay_b_codes.csv
+"replay B 12B: loop or at the output limit, S1",0,replay_b_codes.csv
+"replay B 12B: valid tool calls, S1",79,replay_b_codes.csv
+"replay B 12B: loop or at the output limit, S2",0,replay_b_codes.csv
+"replay B 12B: valid tool calls, S2",78,replay_b_codes.csv
+"replay B 12B: loop or at the output limit, S3",0,replay_b_codes.csv
+"replay B 12B: valid tool calls, S3",79,replay_b_codes.csv
+"replay B 31B: loop or at the output limit, S0",0,replay_b_codes.csv
+"replay B 31B: valid tool calls, S0",57,replay_b_codes.csv
+"replay B 31B: loop or at the output limit, S1",0,replay_b_codes.csv
+"replay B 31B: valid tool calls, S1",57,replay_b_codes.csv
+"replay B 31B: loop or at the output limit, S2",0,replay_b_codes.csv
+"replay B 31B: valid tool calls, S2",57,replay_b_codes.csv
+"replay B 31B: loop or at the output limit, S3",0,replay_b_codes.csv
+"replay B 31B: valid tool calls, S3",57,replay_b_codes.csv
+"replay B 12B: replies with thought markers, S0",44,replay_b_codes.csv
+"replay B 12B: replies with thought markers, S1",29,replay_b_codes.csv
+"replay B 12B: replies with thought markers, S2",41,replay_b_codes.csv
+"replay B 12B: replies with thought markers, S3",34,replay_b_codes.csv
+"replay B 31B: replies with thought markers, S0",0,replay_b_codes.csv
+"replay B 31B: replies with thought markers, S1",0,replay_b_codes.csv
+"replay B 31B: replies with thought markers, S2",0,replay_b_codes.csv
+"replay B 31B: replies with thought markers, S3",0,replay_b_codes.csv
+parse trace 31B: 'comma instead of ':'' replies / parsed after separator fix,11 / 11,parse_trace_replay.csv
+parse trace 31B: 'cut off before <tool_call|>' replies / parsed after separator fix,6 / 0,parse_trace_replay.csv
+parse trace 31B: 'name inside the braces' replies / parsed after separator fix,3 / 0,parse_trace_replay.csv
+parse trace 31B: 'space instead of ':'' replies / parsed after separator fix,36 / 36,parse_trace_replay.csv
+parse trace 12B: 'comma instead of ':'' replies / parsed after separator fix,0 / 0,parse_trace_replay.csv
+parse trace 12B: 'cut off before <tool_call|>' replies / parsed after separator fix,3 / 0,parse_trace_replay.csv
+parse trace 12B: 'name inside the braces' replies / parsed after separator fix,0 / 0,parse_trace_replay.csv
+parse trace 12B: 'space instead of ':'' replies / parsed after separator fix,0 / 0,parse_trace_replay.csv
+"31B · v4 (20, 30, 32): tool calls",2277,tool_events.csv
+"31B · v4 (20, 30, 32): ARG_REJECT per 1,000 tool calls",32.1,tool_events.csv
+"31B · v4 (20, 30, 32): EDIT_MISS per 1,000 tool calls",2.6,tool_events.csv
+"31B · v4 (20, 30, 32): CMD_FAIL per 1,000 tool calls",55.8,tool_events.csv
+12B · v4 (21): tool calls,443,tool_events.csv
+"12B · v4 (21): ARG_REJECT per 1,000 tool calls",0.0,tool_events.csv
+"12B · v4 (21): EDIT_MISS per 1,000 tool calls",27.1,tool_events.csv
+"12B · v4 (21): CMD_FAIL per 1,000 tool calls",94.8,tool_events.csv
+"size on disk, 31B",23.3,feasibility_models.csv
+"size on disk, 12B",10.3,feasibility_models.csv
+"size on disk, E4B",11.5,feasibility_models.csv
+"size on disk, E2B",8.3,feasibility_models.csv
+"extra vLLM server argument needed, 31B",no,feasibility_models.csv
+"extra vLLM server argument needed, 12B",yes,feasibility_models.csv
+"extra vLLM server argument needed, E4B",no,feasibility_models.csv
+"extra vLLM server argument needed, E2B",no,feasibility_models.csv
+bundles built (setup x model),12 of 12,feasibility_compile.csv
+Original Harness: output limit / thinking budget / tools,16384 / 4096 / 10,feasibility_compile.csv
+Budget-Fit: output limit / thinking budget / tools,8192 / 4096 / 9,feasibility_compile.csv
+4DEVA: output limit / thinking budget / tools,6144 / 2048 / 8,feasibility_compile.csv
+"CPU: seconds to one 17-token reply, E2B",582.0,feasibility_cpu.csv
+"CPU: seconds to one 17-token reply, E4B",1276.8,feasibility_cpu.csv
+"CPU: seconds to one 17-token reply, 12B",3635.9,feasibility_cpu.csv
+"CPU: valid tool call, E2B",True,feasibility_cpu.csv
+"CPU: resident memory after load, E2B",3.16 GB,feasibility_cpu.csv
+"CPU: valid tool call, E4B",True,feasibility_cpu.csv
+"CPU: resident memory after load, E4B",6.49 GB,feasibility_cpu.csv
+"CPU: valid tool call, 12B",True,feasibility_cpu.csv
+"CPU: resident memory after load, 12B",7.75 GB,feasibility_cpu.csv

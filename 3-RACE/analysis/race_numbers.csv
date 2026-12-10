@@ -1,0 +1,51 @@
+number,value,source
+"generated tokens per wall-clock second, run 20",32.2,runs.csv
+"generated tokens per second of request time, run 20",33.5,runs.csv
+"requests in flight, mean, run 20",0.99,runs.csv
+"solved share of tasks run, run 20",0.706,runs.csv
+"solved, run 20",24 of 34,runs.csv
+"generated tokens per wall-clock second, run 23",31.1,runs.csv
+"generated tokens per second of request time, run 23",33.8,runs.csv
+"requests in flight, mean, run 23",0.99,runs.csv
+"solved share of tasks run, run 23",0.676,runs.csv
+"solved, run 23",23 of 34,runs.csv
+"generated tokens per wall-clock second, run 27",32.2,runs.csv
+"generated tokens per second of request time, run 27",33.7,runs.csv
+"requests in flight, mean, run 27",0.98,runs.csv
+"solved share of tasks run, run 27",0.676,runs.csv
+"solved, run 27",23 of 34,runs.csv
+"generated tokens per wall-clock second, run 30",32.0,runs.csv
+"generated tokens per second of request time, run 30",33.9,runs.csv
+"requests in flight, mean, run 30",0.98,runs.csv
+"solved share of tasks run, run 30",0.647,runs.csv
+"solved, run 30",22 of 34,runs.csv
+"generated tokens per wall-clock second, run 32",32.1,runs.csv
+"generated tokens per second of request time, run 32",33.8,runs.csv
+"requests in flight, mean, run 32",0.99,runs.csv
+"solved share of tasks run, run 32",0.706,runs.csv
+"solved, run 32",24 of 34,runs.csv
+"generated tokens per wall-clock second, run 21",62.1,runs.csv
+"generated tokens per second of request time, run 21",70.2,runs.csv
+"requests in flight, mean, run 21",0.9,runs.csv
+"solved share of tasks run, run 21",0.316,runs.csv
+"solved, run 21",6 of 19,runs.csv
+"generated tokens per wall-clock second, run 22",72.0,runs.csv
+"generated tokens per second of request time, run 22",27.6,runs.csv
+"requests in flight, mean, run 22",2.77,runs.csv
+"solved share of tasks run, run 22",0.765,runs.csv
+"solved, run 22",26 of 34,runs.csv
+"generated tokens per wall-clock second, run 25",72.3,runs.csv
+"generated tokens per second of request time, run 25",27.9,runs.csv
+"requests in flight, mean, run 25",2.66,runs.csv
+"solved share of tasks run, run 25",0.765,runs.csv
+"solved, run 25",26 of 34,runs.csv
+"generated tokens per wall-clock second, run 28",70.2,runs.csv
+"generated tokens per second of request time, run 28",27.3,runs.csv
+"requests in flight, mean, run 28",2.64,runs.csv
+"solved share of tasks run, run 28",0.588,runs.csv
+"solved, run 28",20 of 34,runs.csv
+"generated tokens per wall-clock second, run 33",73.4,runs.csv
+"generated tokens per second of request time, run 33",27.4,runs.csv
+"requests in flight, mean, run 33",2.78,runs.csv
+"solved share of tasks run, run 33",0.794,runs.csv
+"solved, run 33",27 of 34,runs.csv

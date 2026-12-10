@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use 4DEVA, please cite it as below."
+title: "4DEVA: Gemma 4 Developer Agent Competition. For Data-Evaluative Artifacts"
+type: software
+authors:
+  - family-names: Anwer
+    given-names: Shehab
+    affiliation: The Adimension
+date-released: 2026-12-10
+repository-code: "https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent"
+url: "https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent"
+license: Apache-2.0
+references:
+  - type: article
+    title: "The Adimension: bridging human ingenuity and machine intelligence through the DEITY principles framework"
+    authors:
+      - family-names: Anwer
+        given-names: Shehab
+    journal: "European Heart Journal - Imaging Methods and Practice"
+    volume: 4
+    issue: 1
+    year: 2026
+    doi: 10.1093/ehjimp/qyaf038

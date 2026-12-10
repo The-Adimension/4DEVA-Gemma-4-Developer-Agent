@@ -1,0 +1,165 @@
+# 4DEVA & Core · Part 1: Into the logs: erratic paths towards harness experimentation with Gemma and open models
+
+For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer Agent Competition on Kaggle
+
+*Same score, different behaviour: what our Gemma 4 agent's changes actually did.*
+
+## In short
+
+- **Our final submission** (v4, 11th of 7,142 on the [private leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard), score 0.20) is the public [Budget-Fit](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent) agent by W. E. Henao with a smaller thinking budget, a smaller output limit and two prompt rules changed. We reran both, unchanged, three times each under identical, version-pinned conditions.
+- **The score does not differ.** Budget-Fit solved 23, 22 and 20 of 34 tasks; v4 solved 24, 22 and 24 (sign test over tasks, p = 0.79).
+- **The changes leave clear marks.** v4 made no model call over 4,096 generated tokens in any run; Budget-Fit made 6-10 per run. In Budget-Fit, every task run that hit the time cap had a call over 3,000 generated tokens (13 of 13), against 10 of the 89 that finished.
+- **A conditional rule became a habit.** The edit-fallback rule we added was used 36-66 times per run, mostly without the failed edit it was written for.
+- **Identical reruns differ on 4 to 10 of 34 tasks.** A score gap of that size between single runs is run-to-run variation.
+
+## 1 · The two agents
+
+| Setting | Budget-Fit (control) | v4 (submissions 3 and 4) |
+|---|---|---|
+| thinking budget | 4,096 tokens | 2,048 tokens |
+| output limit | 8,192 tokens | 6,144 tokens |
+| rule on documentation examples | original | reworded |
+| fallback rule for garbled edit calls | no | yes |
+| time per task | 8 min | 8 min |
+| tool calls per task | 28 calls | 28 calls |
+| turns per task | 80 turns | 80 turns |
+| `get_code_subgraph` available | no | no |
+
+The control is Henao's Budget-Fit files with `get_code_subgraph` removed from the tool list; its prompt and other settings are unchanged ([notice](../BUDGET-FIT-NOTICE.md)).
+
+The two rules:
+- Budget-Fit: "For documentation code tasks (e.g. FastAPI), edit executable code under `docs_src/`." v4: "If the issue is about runnable documentation examples, those example files are source code: edit them."
+- v4 only: if `edit_file` or `write_file` is rejected because its arguments were garbled, make the change with `run_command` and a short Python script passed through a here-document.
+
+v4's prompt is 89% Budget-Fit's text, and Budget-Fit's prompt is itself built on the hosts' sample submission (in the [competition data](https://www.kaggle.com/competitions/gemma-4-developer-agent/data)). Both agents stay within the competition's [model, budget and harness rules](https://www.kaggle.com/competitions/gemma-4-developer-agent/overview/model-selection-budget-and-harness-rules).
+
+**What Budget-Fit changed in the hosts' sample.** It raised the per-task budget from 1 minute, 10 tool calls and 50 turns to 8 minutes, 28 calls and 80 turns; halved the output limit to 8,192; removed the analyzer sub-agent; told the agent to search with `git grep` instead of the graph tools, which it says "usually return nothing"; and added a budget section, including "by your 12th tool call you must have edited a source file". In our three Budget-Fit runs the agent made 0 graph-tool calls and 117 `git grep` calls, and followed the call-12 rule in 15, 19 and 14 of 34 tasks.
+
+## 2 · Why this study
+
+The same v4 file was scored twice on Kaggle: 0.13 and 0.20 on the private board. Locally, v4 solved one task more than Budget-Fit in a single run each, while identical reruns of one notebook differ on 4 to 10 of 34 tasks across all eight rerun pairs we have:
+
+![C02](figures/c02_rerun_noise.png)
+
+Single-run scores of coding agents are known to vary this much ([Bjarnason et al., 2026](https://arxiv.org/abs/2602.07150); for this competition, [discussion 765079](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079)). But the first pair of runs showed clear differences exactly where v4's changes act: 8 calls over 4,096 tokens against 0, 6 tasks at the 8-minute cap against 2, and 36 fallback uses against 0. Each change answered an earlier observation: with thinking on, 8 of 10 tasks hit our 5-minute cap in run 14 ([`gemma4-deva-l2t`](https://www.kaggle.com/code/habanwer/gemma4-deva-l2t)); and Gemma 4 sends garbled tool-call arguments ([discussion 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)).
+
+**The runs behind v4's changes.** Our v3 (run 18, thinking budget 2,048) and Budget-Fit (run 19, 4,096) ran side by side on 2026-10-10, on the same 34 tasks:
+
+![C10](figures/c10_runs_behind_v4.png)
+
+| Measure | Run 18 (v3) | Run 19 (Budget-Fit) |
+|---|---|---|
+| thinking budget | 2,048 tokens | 4,096 tokens |
+| output limit | 4,096 tokens | 8,192 tokens |
+| time per task | 5 min | 8 min |
+| tool calls per task | 40 calls | 28 calls |
+| turns per task | 60 turns | 80 turns |
+| model calls over 3,000 generated tokens | 1 call | 15 calls |
+| model calls over 4,096 generated tokens | 0 calls | 8 calls |
+| stopped at the time cap | 14 of 34 tasks | 6 of 34 tasks |
+| calls rejected for invalid arguments | 38 calls | 17 calls |
+| failed edit calls | 55 calls | 27 calls |
+
+The thinking budget and the fallback rule rest on these measurements and on garbled edit calls in earlier runs. The output limit follows from the thinking budget and the 32,768-token context, not from a measured failure. The reworded documentation rule has no measured basis in our runs: no task in this set touches documentation files. Because runs 18 and 19 also differ in prompt, time cap, output limit and call limits, they could not separate the changes; the reruns below do.
+
+## 3 · Design
+
+- Two public notebooks, rerun byte for byte unchanged as versions 2 and 3: [`gemma4-deva-l3-s34-bfng`](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) (Budget-Fit) and [`gemma4-deva-l3-s34-v4`](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4) (v4). Three runs each.
+- Fixed in every run: the same 34 tasks (fastapi and rich) from the competition data, [`gemma-4-31b-it-qat-w4a16-ct` version 2](https://www.kaggle.com/models/google/gemma-4/other/gemma-4-31b-it-qat-w4a16-ct/2), 4x L4, the same Docker image, the same harness packages from the [competition wheelhouse](https://www.kaggle.com/datasets/metric/gemma-4-developer-agent-wheelhouse) (swegemma 0.2.11, adk-submission 0.2.13, vLLM 0.19.1), server settings and temperature 0.2.
+- Version 1 of the two notebooks ran on 10 and 11 October 2026. Versions 2 ran side by side on 7-8 December 2026; versions 3 started after versions 2 had finished and been downloaded. The host's Linux kernel, outside the Docker image, was 6.18.48 in version 1 and 6.18.55 in versions 2 and 3.
+- Six hypotheses and five exploratory questions were written down before the new results were seen. Tests are exact two-sided sign tests over tasks, because the three runs of one task are not independent.
+
+## 4 · Results
+
+Predictions, fixed before the new runs:
+- **H1:** v4 never generates over 4,096 tokens in a call; Budget-Fit does in every run.
+- **H2:** fewer time-outs with v4, task by task.
+- **H3:** in Budget-Fit, runs that time out have a call over 3,000 tokens more often than finished runs of the same task.
+- **H4:** v4 uses the fallback in every run; Budget-Fit never does.
+- **H5:** no score difference beyond ±2 tasks.
+- **H6:** v4's task-level wins and losses in the first pair repeat in both new pairs.
+
+| Hypothesis | Measure | Agent | Version 1 | Version 2 | Version 3 |
+|---|---|---|---|---|---|
+| H1 | calls over 4,096 tokens | Budget-Fit | 8 calls | 6 calls | 10 calls |
+| H1 | calls over 4,096 tokens | v4 | 0 calls | 0 calls | 0 calls |
+| H2 | stopped at the 8-minute cap | Budget-Fit | 6 of 34 tasks | 2 of 34 tasks | 5 of 34 tasks |
+| H2 | stopped at the 8-minute cap | v4 | 2 of 34 tasks | 2 of 34 tasks | 2 of 34 tasks |
+| H4 | fallback uses | Budget-Fit | 0 calls | 0 calls | 0 calls |
+| H4 | fallback uses | v4 | 36 calls | 66 calls | 56 calls |
+| H5 | solved | Budget-Fit | 23 of 34 tasks | 22 of 34 tasks | 20 of 34 tasks |
+| H5 | solved | v4 | 24 of 34 tasks | 22 of 34 tasks | 24 of 34 tasks |
+
+| Hypothesis | Sign test p | Verdict |
+|---|---|---|
+| H1 | — | holds |
+| H2 | 0.070 | not significant |
+| H3 | 0.031 | holds |
+| H4 | — | holds |
+| H5 | 0.79 | no difference |
+| H6 | — | did not hold |
+
+**H5 · the score.** Over tasks, v4 solved more often on 8 tasks and Budget-Fit on 6; 20 tasks were equal.
+
+![C01](figures/c01_score_task_matrix.png)
+
+**H1 · long calls.** Halving the thinking budget removed every call over 4,096 tokens, in all three v4 runs.
+
+![C03](figures/c03_tokens_per_call.png)
+
+**H2 · time caps.** Capped task runs: 13 of 102 with Budget-Fit, 6 of 102 with v4. Only 8 tasks differ between the agents; the difference is not significant.
+
+![C04](figures/c04_time_caps_by_task.png)
+
+**H3 · long calls and time-outs.** All 13 Budget-Fit task runs that hit the cap had a call over 3,000 tokens, against 10 of the 89 that finished.
+
+![C05](figures/c05_long_calls_and_time_caps.png)
+
+**H4 · the fallback rule.** The rule was written for one trigger, a rejected edit call. v4 used it 33-60 times per run with no failed edit call before it, and 3-17 times after one.
+
+![C06](figures/c06_fallback_habit.png)
+
+**H6 · task-level wins.** None of the 5 tasks picked from the first pair kept its direction in both new pairs.
+
+![C08](figures/c08_task_wins.png)
+
+Exploratory results:
+- **Hard core (E1):** 4 tasks fail in all six runs, each on the same tests in every run that has a test result (one run of `rich_4075` hit the time cap with no patch and was not tested).
+- **Early edit (E2):** task runs with a source edit by tool call 12 were solved 44 of 48 (Budget-Fit) and 40 of 45 (v4), against 21 of 54 and 30 of 57 without one. This is observational: an early edit may mark an easier task rather than cause the solve.
+- **Kinds of failure (E3):** Budget-Fit's failed task runs include more time-outs (13 against 6) and more patches with no test passing (6 against 1); v4's include more empty patches (11 against 7).
+- **Off-target (E5):** tool calls per task barely change (median difference per pair −1, 0 and 0 calls), and v4's first edit of any file comes 8, 7 and 2 seconds earlier at the median; only the first pair's difference is significant (p = 0.043).
+- **The habit and the score:** on the 20 tasks where v4 used the fallback, Budget-Fit solved 34 of 60 task runs and v4 35 of 60.
+
+![C09](figures/c09_early_edit.png)
+
+![C07](figures/c07_habit_and_score.png)
+
+## 5 · What is new, and what is not
+
+Known before: long reasoning hurts coding agents ([Cuadron et al., 2025](https://arxiv.org/abs/2502.08235)), and single runs are noisy (above). What this adds, for Gemma 4 31B on this competition's harness:
+1. Under a fixed time limit, its long model calls (over 3,000 generated tokens) go with the time-outs, and v4's lower thinking budget and output limit remove the calls over 4,096 tokens.
+2. A conditional prompt rule ("if an edit call is rejected, use `run_command`") became a general habit rather than firing on its trigger.
+3. An account of our own scored submission: its changes did what they target, and its score did not move beyond noise.
+
+## Links across 4DEVA
+
+- [Part 2 · Model](../2-Model/WRITEUP.md): the same v4 bundle on Gemma 4 12B, and how each model size fails at the tool call.
+- [Part 3 · RACE](../3-RACE/WRITEUP.md) (Rapid Agentic Coding Engine): three 31B engineers on one server, built from v4, and where the gold medal came from.
+- Notebooks of the two agents: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
+
+## Limits
+
+- 34 tasks from two repositories, run in the notebook sandbox, not on Kaggle's scorer.
+- Three runs per agent show whether a difference repeats; identical reruns of one notebook differ on 4 to 10 of 34 tasks.
+- The thinking budget and the output limit changed together, so H1-H3 test them together.
+
+## Notebooks
+
+All public on Kaggle. Each page shows the latest version; earlier versions are in its version history, and `kaggle kernels output habanwer/<notebook>/<version>` downloads a version's output.
+
+- [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng): Budget-Fit, versions 1, 2 and 3 = runs 19, 29 and 31.
+- [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4): v4, versions 1, 2 and 3 = runs 20, 30 and 32.
+- [gemma4-deva-l3-s34-v3](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3): v3, version 1 = run 18.
+- [gemma4-deva-l2t](https://www.kaggle.com/code/habanwer/gemma4-deva-l2t): v2.1 with thinking on, version 1 = run 14.
+- [gemma4-deva-l3-s34-v4ctl](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4ctl): v4 with GPU memory share 0.9 and compaction every 15 turns, versions 1 and 2 = runs 23 and 27 (rerun pair in C02).
+- [gemma4-deva-l3-s34-race52](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52): race v5.2, versions 1 and 2 = runs 25 and 28 (rerun pair in C02).
