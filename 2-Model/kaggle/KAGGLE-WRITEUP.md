@@ -85,15 +85,15 @@ With one request in flight, like 31B, 12B generated about twice the tokens per w
 
 ![M02](m02_size_against_design.png)
 
-| Run | Bundle | Model | Solved | Tool calls failed | Replies with markers, loop, cut or raw call text | Calls over 4,096 tokens | Edit-fallback uses |
-|---|---|---|---|---|---|---|---|
-| 19 | Budget-Fit | 31B | 23 of 34 | 101.2 per 1,000 | 0.0 per 1,000 | 8 calls | 0 uses |
-| 29 | Budget-Fit | 31B | 22 of 34 | 85.3 per 1,000 | 2.4 per 1,000 | 6 calls | 0 uses |
-| 31 | Budget-Fit | 31B | 20 of 34 | 159.3 per 1,000 | 0.0 per 1,000 | 10 calls | 0 uses |
-| 20 | v4 | 31B | 24 of 34 | 79.8 per 1,000 | 1.3 per 1,000 | 0 calls | 36 uses |
-| 30 | v4 | 31B | 22 of 34 | 110.5 per 1,000 | 0.0 per 1,000 | 0 calls | 66 uses |
-| 32 | v4 | 31B | 24 of 34 | 115.5 per 1,000 | 1.3 per 1,000 | 0 calls | 56 uses |
-| 21 | v4 | 12B | 6 of 19 | 124.2 per 1,000 | 86.0 per 1,000 | 13 calls | 7 uses |
+| Run | Bundle | Model | Solved | Tool calls failed | Replies with markers, loop, cut or raw call text | Calls over 4,096 tokens |
+|---|---|---|---|---|---|---|
+| 19 | Budget-Fit | 31B | 23 of 34 | 101.2 per 1,000 | 0.0 per 1,000 | 8 calls |
+| 29 | Budget-Fit | 31B | 22 of 34 | 85.3 per 1,000 | 2.4 per 1,000 | 6 calls |
+| 31 | Budget-Fit | 31B | 20 of 34 | 159.3 per 1,000 | 0.0 per 1,000 | 10 calls |
+| 20 | v4 | 31B | 24 of 34 | 79.8 per 1,000 | 1.3 per 1,000 | 0 calls |
+| 30 | v4 | 31B | 22 of 34 | 110.5 per 1,000 | 0.0 per 1,000 | 0 calls |
+| 32 | v4 | 31B | 24 of 34 | 115.5 per 1,000 | 1.3 per 1,000 | 0 calls |
+| 21 | v4 | 12B | 6 of 19 | 124.2 per 1,000 | 86.0 per 1,000 | 13 calls |
 
 Over tasks, Budget-Fit and v4 do not differ (sign test p = 0.79, [Part 1](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/1-Core/WRITEUP.md)). The design changed the time spent: tasks ended at the 8-minute cap were 6, 2 and 5 of 34 with Budget-Fit and 2, 2 and 2 of 34 with v4 (Part 1, H2). One task shows the mechanism (notebook [`gemma4-deva-s2-runway`](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-runway)): on `rich_3067`, Budget-Fit's longest call was 4,213 tokens and the task ended at the time cap, unsolved; with v4 the longest call was 2,101 tokens and the task was solved.
 

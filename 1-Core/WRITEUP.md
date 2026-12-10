@@ -9,7 +9,7 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 - **Our final submission** (v4, 11th of 7,142 on the [private leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard), score 0.20) is the public [Budget-Fit](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent) agent by W. E. Henao with a smaller thinking budget, a smaller output limit and two prompt rules changed. We reran both, unchanged, three times each under identical, version-pinned conditions.
 - **The score does not differ.** Budget-Fit solved 23, 22 and 20 of 34 tasks; v4 solved 24, 22 and 24 (sign test over tasks, p = 0.79).
 - **The changes leave clear marks.** v4 made no model call over 4,096 generated tokens in any run; Budget-Fit made 6-10 per run. In Budget-Fit, every task run that hit the time cap had a call over 3,000 generated tokens (13 of 13), against 10 of the 89 that finished.
-- **A conditional rule became a habit.** The edit-fallback rule we added was used 36-66 times per run, mostly without the failed edit it was written for.
+- **The fallback rule fired on its trigger, but resends went on.** v4's here-document scripts edited a file 17 times, 16 of them after a rejected edit of that file. 41 of v4's 73 rejected edit and write calls were still sent again unchanged.
 - **Identical reruns differ on 4 to 10 of 34 tasks.** A score gap of that size between single runs is run-to-run variation.
 
 ## 1 · The two agents
@@ -19,7 +19,7 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 | thinking budget | 4,096 tokens | 2,048 tokens |
 | output limit | 8,192 tokens | 6,144 tokens |
 | rule on documentation examples | original | reworded |
-| fallback rule for garbled edit calls | no | yes |
+| fallback rule for rejected edit calls | no | yes |
 | time per task | 8 min | 8 min |
 | tool calls per task | 28 calls | 28 calls |
 | turns per task | 80 turns | 80 turns |
@@ -41,7 +41,7 @@ The same v4 file was scored twice on Kaggle: 0.13 and 0.20 on the private board.
 
 ![C02](figures/c02_rerun_noise.png)
 
-Single-run scores of coding agents are known to vary this much ([Bjarnason et al., 2026](https://arxiv.org/abs/2602.07150); for this competition, [discussion 765079](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079)). But the first pair of runs showed clear differences exactly where v4's changes act: 8 calls over 4,096 tokens against 0, 6 tasks at the 8-minute cap against 2, and 36 fallback uses against 0. Each change answered an earlier observation: with thinking on, 8 of 10 tasks hit our 5-minute cap in run 14 ([`gemma4-deva-l2t`](https://www.kaggle.com/code/habanwer/gemma4-deva-l2t)); and Gemma 4 sends garbled tool-call arguments ([discussion 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)).
+Single-run scores of coding agents are known to vary this much ([Bjarnason et al., 2026](https://arxiv.org/abs/2602.07150); for this competition, [discussion 765079](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079)). But the first pair of runs showed clear differences exactly where v4's changes act: 8 calls over 4,096 tokens against 0, 6 tasks at the 8-minute cap against 2, and 36 python here-document scripts against 0. Each change answered an earlier observation: with thinking on, 8 of 10 tasks hit our 5-minute cap in run 14 ([`gemma4-deva-l2t`](https://www.kaggle.com/code/habanwer/gemma4-deva-l2t)); and Gemma 4 sends edit calls whose arguments the harness rejects ([discussion 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)).
 
 **The runs behind v4's changes.** Our v3 (run 18, thinking budget 2,048) and Budget-Fit (run 19, 4,096) ran side by side on 2026-10-10, on the same 34 tasks:
 
@@ -60,7 +60,7 @@ Single-run scores of coding agents are known to vary this much ([Bjarnason et al
 | calls rejected for invalid arguments | 38 calls | 17 calls |
 | failed edit calls | 55 calls | 27 calls |
 
-The thinking budget and the fallback rule rest on these measurements and on garbled edit calls in earlier runs. The output limit follows from the thinking budget and the 32,768-token context, not from a measured failure. The reworded documentation rule has no measured basis in our runs: no task in this set touches documentation files. Because runs 18 and 19 also differ in prompt, time cap, output limit and call limits, they could not separate the changes; the reruns below do.
+The thinking budget and the fallback rule rest on these measurements and on rejected edit calls in earlier runs. The output limit follows from the thinking budget and the 32,768-token context, not from a measured failure. The reworded documentation rule has no measured basis in our runs: no task in this set touches documentation files. Because runs 18 and 19 also differ in prompt, time cap, output limit and call limits, they could not separate the changes; the reruns below do.
 
 ## 3 · Design
 
@@ -85,8 +85,8 @@ Predictions, fixed before the new runs:
 | H1 | calls over 4,096 tokens | v4 | 0 calls | 0 calls | 0 calls |
 | H2 | stopped at the 8-minute cap | Budget-Fit | 6 of 34 tasks | 2 of 34 tasks | 5 of 34 tasks |
 | H2 | stopped at the 8-minute cap | v4 | 2 of 34 tasks | 2 of 34 tasks | 2 of 34 tasks |
-| H4 | fallback uses | Budget-Fit | 0 calls | 0 calls | 0 calls |
-| H4 | fallback uses | v4 | 36 calls | 66 calls | 56 calls |
+| H4 | python here-document scripts | Budget-Fit | 0 scripts | 0 scripts | 0 scripts |
+| H4 | python here-document scripts | v4 | 36 scripts | 66 scripts | 56 scripts |
 | H5 | solved | Budget-Fit | 23 of 34 tasks | 22 of 34 tasks | 20 of 34 tasks |
 | H5 | solved | v4 | 24 of 34 tasks | 22 of 34 tasks | 24 of 34 tasks |
 
@@ -115,9 +115,22 @@ Predictions, fixed before the new runs:
 
 ![C05](figures/c05_long_calls_and_time_caps.png)
 
-**H4 · the fallback rule.** The rule was written for one trigger, a rejected edit call. v4 used it 33-60 times per run with no failed edit call before it, and 3-17 times after one.
+**H4 · the fallback rule.** H4 counted python here-documents sent through `run_command`, and it holds: v4 sent them in every run, Budget-Fit never. The count shows the command's form, not the rule at work. Only 17 of the 158 scripts changed a file; the other 141 ran or tested code. 16 of the 17 came after a rejected edit of the same file, so the rule fired on its trigger. Five of the 17 edited a test file, which the prompt forbids.
 
-![C06](figures/c06_fallback_habit.png)
+The rule also says not to resend a rejected call unchanged. 41 of v4's 73 rejected edit and write calls were sent again unchanged as the very next call. Budget-Fit, which has no such rule, resent 54 of 83.
+
+![C06](figures/c06_what_the_fallback_did.png)
+
+| Measure | v4 run 20 | v4 run 30 | v4 run 32 |
+|---|---|---|---|
+| python here-document scripts | 36 scripts | 66 scripts | 56 scripts |
+| scripts that wrote no file | 33 scripts | 61 scripts | 47 scripts |
+| scripts that edited a file after a rejected edit of it | 2 scripts | 5 scripts | 9 scripts |
+| scripts that edited a file with no rejected edit before | 1 script | 0 scripts | 0 scripts |
+| edit or write calls rejected | 8 calls | 31 calls | 34 calls |
+| rejected calls resent unchanged | 3 calls | 21 calls | 17 calls |
+
+Counts: [`analysis/fallback_numbers.csv`](analysis/fallback_numbers.csv). How an edit call is rejected, and what goes with it, is in the [flagship, section 3](../0-Flagship/WRITEUP.md#3--an-edit-aimed-at-a-measured-failure).
 
 **H6 · task-level wins.** None of the 5 tasks picked from the first pair kept its direction in both new pairs.
 
@@ -128,17 +141,14 @@ Exploratory results:
 - **Early edit (E2):** task runs with a source edit by tool call 12 were solved 44 of 48 (Budget-Fit) and 40 of 45 (v4), against 21 of 54 and 30 of 57 without one. This is observational: an early edit may mark an easier task rather than cause the solve.
 - **Kinds of failure (E3):** Budget-Fit's failed task runs include more time-outs (13 against 6) and more patches with no test passing (6 against 1); v4's include more empty patches (11 against 7).
 - **Off-target (E5):** tool calls per task barely change (median difference per pair −1, 0 and 0 calls), and v4's first edit of any file comes 8, 7 and 2 seconds earlier at the median; only the first pair's difference is significant (p = 0.043).
-- **The habit and the score:** on the 20 tasks where v4 used the fallback, Budget-Fit solved 34 of 60 task runs and v4 35 of 60.
 
 ![C09](figures/c09_early_edit.png)
-
-![C07](figures/c07_habit_and_score.png)
 
 ## 5 · What is new, and what is not
 
 Known before: long reasoning hurts coding agents ([Cuadron et al., 2025](https://arxiv.org/abs/2502.08235)), and single runs are noisy (above). What this adds, for Gemma 4 31B on this competition's harness:
 1. Under a fixed time limit, its long model calls (over 3,000 generated tokens) go with the time-outs, and v4's lower thinking budget and output limit remove the calls over 4,096 tokens.
-2. A conditional prompt rule ("if an edit call is rejected, use `run_command`") became a general habit rather than firing on its trigger.
+2. A conditional prompt rule ("if an edit call is rejected, use `run_command`") fired on its trigger: 16 of the 17 file edits it produced followed a rejected edit of the same file. The same rule's "do not resend" did not hold: 41 of 73 rejected calls were resent unchanged.
 3. An account of our own scored submission: its changes did what they target, and its score did not move beyond noise.
 
 ## Links across 4DEVA

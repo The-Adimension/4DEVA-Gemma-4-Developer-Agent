@@ -1,0 +1,950 @@
+run,agent,task,repo,tool,call_no,calls_in_task,prompt_tokens,outcome,arg_chars,backticks,backticks_besides_boundary,param_name_inside_value,char_before_param_name,stray_params,missing_params,quote_token_in_args,next_action
+18,v3,fastapi_11194,fastapi,edit_file,32,34,12003,rejected,1021,1,0,old_string,backtick,3,old_string,0,changed edit call
+18,v3,fastapi_11194,fastapi,edit_file,33,34,12597,accepted,1051,0,0,,none,0,,0,
+18,v3,fastapi_14301,fastapi,edit_file,7,39,6302,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,8,39,6459,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,9,39,6610,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,10,39,6815,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,11,39,6989,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,12,39,7254,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,13,39,7447,rejected,194,1,0,old_string,backtick,0,old_string,0,read or search
+18,v3,fastapi_14301,fastapi,edit_file,15,39,7956,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,16,39,8148,rejected,194,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,fastapi_14301,fastapi,edit_file,17,39,8349,rejected,194,1,0,old_string,backtick,0,old_string,0,other command
+18,v3,fastapi_14372,fastapi,edit_file,13,24,8580,accepted,565,0,0,,none,0,,0,
+18,v3,fastapi_14372,fastapi,edit_file,14,24,9244,accepted,132,0,0,,none,0,,0,
+18,v3,fastapi_14372,fastapi,edit_file,15,24,9468,accepted,401,4,4,,none,0,,0,
+18,v3,fastapi_14372,fastapi,edit_file,18,24,10874,accepted,360,0,0,,none,0,,0,
+18,v3,fastapi_14458,fastapi,edit_file,11,18,11439,rejected,730,2,1,new_string,backtick,1,new_string,0,changed edit call
+18,v3,fastapi_14458,fastapi,edit_file,12,18,11819,accepted,740,0,0,,none,0,,0,
+18,v3,fastapi_14458,fastapi,edit_file,13,18,12268,accepted,748,0,0,,none,0,,0,
+18,v3,fastapi_14458,fastapi,edit_file,14,18,12709,accepted,708,0,0,,none,0,,0,
+18,v3,fastapi_14463,fastapi,edit_file,9,18,13607,accepted,132,0,0,,none,0,,0,
+18,v3,fastapi_14463,fastapi,edit_file,10,18,13842,accepted,308,0,0,,none,0,,0,
+18,v3,fastapi_14616,fastapi,write_file,8,30,8166,other error,822,0,0,,none,0,,0,
+18,v3,fastapi_14616,fastapi,edit_file,27,30,11967,accepted,207,0,0,,none,0,,0,
+18,v3,fastapi_14616,fastapi,edit_file,28,30,12495,accepted,404,0,0,,none,0,,0,
+18,v3,fastapi_14786,fastapi,write_file,3,13,5057,other error,1340,0,0,,none,0,,0,
+18,v3,fastapi_14786,fastapi,edit_file,6,13,6824,accepted,109,0,0,,none,0,,0,
+18,v3,fastapi_14873,fastapi,write_file,10,33,10119,other error,563,0,0,,none,0,,0,
+18,v3,fastapi_14873,fastapi,edit_file,18,33,14846,accepted,2482,0,0,,none,0,,0,
+18,v3,fastapi_14873,fastapi,edit_file,21,33,7188,accepted,2482,0,0,,none,0,,0,
+18,v3,fastapi_14873,fastapi,edit_file,23,33,8517,accepted,2482,0,0,,none,0,,0,
+18,v3,fastapi_15589,fastapi,write_file,19,24,9824,other error,859,0,0,,none,0,,0,
+18,v3,fastapi_5077,fastapi,write_file,4,17,6615,rejected,1990,3,3,,none,0,filepath,0,changed edit call
+18,v3,fastapi_5077,fastapi,write_file,5,17,7534,other error,1704,0,0,,none,0,,0,
+18,v3,fastapi_5077,fastapi,edit_file,8,17,8949,accepted,396,0,0,,none,0,,0,
+18,v3,fastapi_5077,fastapi,edit_file,9,17,10742,accepted,531,0,0,,none,0,,0,
+18,v3,fastapi_9425,fastapi,write_file,11,21,6732,other error,455,0,0,,none,0,,0,
+18,v3,fastapi_9425,fastapi,edit_file,16,21,10960,accepted,334,0,0,,none,0,,0,
+18,v3,fastapi_9555,fastapi,write_file,8,27,11073,rejected,1489,0,0,filepath,other,0,filepath,0,changed edit call
+18,v3,fastapi_9555,fastapi,write_file,9,27,12724,rejected,1488,0,0,filepath,double quote,0,filepath,0,identical resend
+18,v3,fastapi_9555,fastapi,write_file,10,27,13243,rejected,1488,0,0,filepath,double quote,0,filepath,0,identical resend
+18,v3,fastapi_9555,fastapi,write_file,11,27,13763,rejected,1488,0,0,filepath,double quote,0,filepath,0,identical resend
+18,v3,fastapi_9555,fastapi,write_file,12,27,14288,rejected,1488,0,0,filepath,double quote,0,filepath,0,identical resend
+18,v3,fastapi_9555,fastapi,write_file,13,27,14841,rejected,1488,0,0,filepath,double quote,0,filepath,0,identical resend
+18,v3,fastapi_9555,fastapi,write_file,14,27,4872,rejected,1488,0,0,filepath,double quote,0,filepath,0,other command
+18,v3,fastapi_9555,fastapi,edit_file,17,27,7883,other error,772,0,0,,none,0,,0,
+18,v3,fastapi_9555,fastapi,edit_file,19,27,9573,accepted,615,0,0,,none,0,,0,
+18,v3,fastapi_9555,fastapi,edit_file,20,27,10674,accepted,623,0,0,,none,0,,0,
+18,v3,fastapi_9555,fastapi,edit_file,21,27,11145,accepted,761,0,0,,none,0,,0,
+18,v3,rich_2725,rich,edit_file,7,14,8687,accepted,1451,0,0,,none,0,,0,
+18,v3,rich_3006,rich,edit_file,8,26,7120,accepted,152,0,0,,none,0,,0,
+18,v3,rich_3006,rich,edit_file,17,26,10710,other error,822,0,0,,none,0,,0,
+18,v3,rich_3006,rich,edit_file,19,26,11645,other error,789,0,0,,none,0,,0,
+18,v3,rich_3006,rich,edit_file,20,26,11989,accepted,903,0,0,,none,0,,0,
+18,v3,rich_3043,rich,edit_file,11,22,12235,accepted,764,0,0,,none,0,,0,
+18,v3,rich_3063,rich,edit_file,16,16,15607,other error,1328,0,0,,none,0,,0,
+18,v3,rich_3067,rich,edit_file,10,18,7892,rejected,218,2,2,old_string,double quote,2,old_string,0,identical resend
+18,v3,rich_3067,rich,edit_file,11,18,8099,rejected,218,2,2,old_string,double quote,2,old_string,0,identical resend
+18,v3,rich_3067,rich,edit_file,12,18,8308,rejected,218,2,2,old_string,double quote,2,old_string,0,changed edit call
+18,v3,rich_3067,rich,edit_file,13,18,8652,accepted,246,2,2,,none,0,,0,
+18,v3,rich_3454,rich,write_file,5,20,10583,other error,221,0,0,,none,0,,0,
+18,v3,rich_3454,rich,edit_file,7,20,11251,rejected,204,2,2,,none,2,old_string,0,changed edit call
+18,v3,rich_3454,rich,edit_file,8,20,11972,accepted,218,2,2,,none,0,,0,
+18,v3,rich_3454,rich,edit_file,10,20,12571,rejected,294,0,0,old_string,double quote,1,old_string,0,read or search
+18,v3,rich_3454,rich,edit_file,14,20,13840,rejected,293,1,0,old_string,backtick,1,old_string,0,identical resend
+18,v3,rich_3454,rich,edit_file,15,20,14054,rejected,293,1,0,old_string,backtick,1,old_string,0,changed edit call
+18,v3,rich_3454,rich,edit_file,16,20,14280,accepted,395,0,0,,none,0,,0,
+18,v3,rich_3454,rich,edit_file,18,20,4512,accepted,189,0,0,,none,0,,0,
+18,v3,rich_3470,rich,edit_file,42,46,12563,rejected,602,1,0,old_string,backtick,1,old_string,0,changed edit call
+18,v3,rich_3470,rich,edit_file,43,46,13180,rejected,603,1,0,old_string,backtick,1,old_string,0,identical resend
+18,v3,rich_3470,rich,edit_file,44,46,13496,rejected,603,1,0,old_string,backtick,1,old_string,0,identical resend
+18,v3,rich_3470,rich,edit_file,45,46,13794,rejected,603,1,0,old_string,backtick,1,old_string,0,identical resend
+18,v3,rich_3470,rich,edit_file,46,46,14101,rejected,603,1,0,old_string,backtick,1,old_string,0,none
+18,v3,rich_3506,rich,edit_file,5,8,8120,accepted,554,0,0,,none,0,,0,
+18,v3,rich_3518,rich,write_file,12,27,9769,other error,902,0,0,,none,0,,0,
+18,v3,rich_3518,rich,edit_file,17,27,11720,rejected,431,1,0,old_string,backtick,1,old_string,0,changed edit call
+18,v3,rich_3518,rich,edit_file,18,27,11996,accepted,157,0,0,,none,0,,0,
+18,v3,rich_3676,rich,edit_file,11,28,15117,accepted,457,0,0,,none,0,,0,
+18,v3,rich_3676,rich,edit_file,14,28,8289,accepted,539,0,0,,none,0,,0,
+18,v3,rich_3676,rich,edit_file,17,28,9835,accepted,698,0,0,,none,0,,0,
+18,v3,rich_3676,rich,edit_file,18,28,10613,accepted,329,0,0,,none,0,,0,
+18,v3,rich_3718,rich,write_file,4,17,7079,other error,291,0,0,,none,0,,0,
+18,v3,rich_3718,rich,edit_file,10,17,10292,accepted,287,0,0,,none,0,,0,
+18,v3,rich_3718,rich,edit_file,11,17,11158,accepted,311,0,0,,none,0,,0,
+18,v3,rich_3777,rich,edit_file,38,41,3690,rejected,444,1,0,old_string,backtick,1,old_string,1,changed edit call
+18,v3,rich_3777,rich,edit_file,39,41,4098,other error,532,0,0,,none,0,,0,
+18,v3,rich_3777,rich,edit_file,41,41,5072,other error,550,0,0,,none,0,,0,
+18,v3,rich_3894,rich,edit_file,6,11,8494,accepted,340,0,0,,none,0,,0,
+18,v3,rich_3905,rich,write_file,6,26,8586,other error,1070,0,0,,none,0,,0,
+18,v3,rich_3905,rich,edit_file,13,26,14377,accepted,489,0,0,,none,0,,0,
+18,v3,rich_4075,rich,edit_file,40,41,7906,accepted,183,0,0,,none,0,,0,
+18,v3,rich_4077,rich,edit_file,7,15,6811,accepted,269,0,0,,none,0,,0,
+18,v3,rich_4079,rich,write_file,8,46,6097,other error,262,4,4,,none,0,,0,
+18,v3,rich_4079,rich,edit_file,39,46,5154,rejected,136,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,rich_4079,rich,edit_file,40,46,5603,rejected,136,1,0,old_string,backtick,0,old_string,0,identical resend
+18,v3,rich_4079,rich,edit_file,41,46,5731,rejected,136,1,0,old_string,backtick,0,old_string,0,read or search
+18,v3,rich_4079,rich,edit_file,44,46,6235,rejected,136,1,0,old_string,backtick,0,old_string,0,other command
+19,Budget-Fit,fastapi_11194,fastapi,write_file,5,13,7935,accepted,1182,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_11194,fastapi,edit_file,7,13,9747,accepted,2890,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_11194,fastapi,write_file,9,13,11155,accepted,2208,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14301,fastapi,edit_file,12,20,12048,accepted,362,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14301,fastapi,write_file,13,20,12787,rejected,3106,17,17,,none,6,filepath,1,changed edit call
+19,Budget-Fit,fastapi_14301,fastapi,write_file,14,20,13869,accepted,1060,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14301,fastapi,edit_file,16,20,14331,accepted,362,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14301,fastapi,edit_file,18,20,3062,accepted,362,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14372,fastapi,edit_file,22,26,10939,accepted,755,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14372,fastapi,write_file,23,26,11712,accepted,1325,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14458,fastapi,write_file,8,19,9725,accepted,1000,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14458,fastapi,write_file,10,19,10675,accepted,961,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14458,fastapi,edit_file,12,19,11623,accepted,726,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14458,fastapi,edit_file,13,19,12135,accepted,734,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14458,fastapi,edit_file,14,19,12567,accepted,694,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14458,fastapi,write_file,15,19,12976,accepted,1307,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14458,fastapi,write_file,17,19,13533,accepted,1671,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14463,fastapi,write_file,1,21,6626,rejected,1240,3,2,filepath,backtick,0,filepath,0,changed edit call
+19,Budget-Fit,fastapi_14463,fastapi,write_file,2,21,7293,accepted,1253,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14463,fastapi,edit_file,9,21,12074,accepted,238,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14463,fastapi,edit_file,10,21,12442,accepted,304,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14616,fastapi,write_file,9,29,11473,accepted,1032,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14616,fastapi,edit_file,11,29,12598,other error,2438,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14616,fastapi,write_file,12,29,13468,accepted,1190,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14616,fastapi,edit_file,28,29,11241,accepted,537,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14786,fastapi,write_file,2,10,4508,accepted,914,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14786,fastapi,edit_file,4,10,5254,accepted,109,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_14873,fastapi,edit_file,20,29,9220,accepted,2482,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_15589,fastapi,write_file,6,24,6711,accepted,673,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_15589,fastapi,write_file,9,24,8515,accepted,651,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_15589,fastapi,write_file,11,24,9226,accepted,766,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_15589,fastapi,edit_file,14,24,11872,accepted,462,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_15589,fastapi,write_file,16,24,8653,accepted,715,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_5077,fastapi,write_file,5,37,7792,rejected,680,0,0,filepath,double quote,0,filepath,0,identical resend
+19,Budget-Fit,fastapi_5077,fastapi,write_file,6,37,9047,rejected,680,0,0,filepath,double quote,0,filepath,0,identical resend
+19,Budget-Fit,fastapi_5077,fastapi,write_file,7,37,9326,rejected,680,0,0,filepath,double quote,0,filepath,0,identical resend
+19,Budget-Fit,fastapi_5077,fastapi,write_file,8,37,9598,rejected,680,0,0,filepath,double quote,0,filepath,0,identical resend
+19,Budget-Fit,fastapi_5077,fastapi,write_file,9,37,9873,rejected,680,0,0,filepath,double quote,0,filepath,0,identical resend
+19,Budget-Fit,fastapi_5077,fastapi,write_file,10,37,10221,rejected,680,0,0,filepath,double quote,0,filepath,0,identical resend
+19,Budget-Fit,fastapi_5077,fastapi,write_file,11,37,10574,rejected,680,0,0,filepath,double quote,0,filepath,0,identical resend
+19,Budget-Fit,fastapi_5077,fastapi,write_file,12,37,10998,rejected,680,0,0,filepath,double quote,0,filepath,0,other command
+19,Budget-Fit,fastapi_5077,fastapi,write_file,30,37,9863,accepted,354,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_5077,fastapi,edit_file,36,37,12058,accepted,489,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_5624,fastapi,write_file,14,23,13629,accepted,738,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_5624,fastapi,edit_file,16,23,5769,accepted,195,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_5624,fastapi,edit_file,21,23,13510,accepted,3139,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9425,fastapi,write_file,8,17,7485,accepted,464,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9425,fastapi,edit_file,10,17,8461,accepted,723,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,write_file,8,34,10970,accepted,1635,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,10,34,13394,accepted,161,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,11,34,13703,rejected,107,1,0,old_string,backtick,0,old_string,0,identical resend
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,12,34,13825,rejected,107,1,0,old_string,backtick,0,old_string,0,identical resend
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,13,34,13944,rejected,107,1,0,old_string,backtick,0,old_string,0,changed edit call
+19,Budget-Fit,fastapi_9555,fastapi,write_file,14,34,14061,accepted,1615,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,19,34,12952,other error,772,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,22,34,14782,accepted,2245,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,write_file,24,34,9119,accepted,964,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,26,34,10130,accepted,444,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9555,fastapi,edit_file,28,34,11136,accepted,459,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,write_file,7,30,8020,accepted,1001,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,write_file,13,30,11503,accepted,164,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,write_file,16,30,12726,accepted,789,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,edit_file,19,30,15295,accepted,127,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,write_file,21,30,6532,accepted,5812,8,8,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,edit_file,22,30,8475,other error,149,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,edit_file,26,30,9395,accepted,490,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,edit_file,27,30,9760,accepted,320,0,0,,none,0,,0,
+19,Budget-Fit,fastapi_9753,fastapi,edit_file,29,30,11490,other error,145,0,0,,none,0,,0,
+19,Budget-Fit,rich_2725,rich,edit_file,8,17,14101,accepted,1451,0,0,,none,0,,0,
+19,Budget-Fit,rich_2725,rich,write_file,9,17,15251,accepted,1064,0,0,,none,0,,0,
+19,Budget-Fit,rich_2725,rich,write_file,12,17,6462,accepted,1182,0,0,,none,0,,0,
+19,Budget-Fit,rich_2725,rich,write_file,14,17,7653,accepted,2147,0,0,,none,0,,0,
+19,Budget-Fit,rich_3006,rich,write_file,5,23,4952,accepted,763,0,0,,none,0,,0,
+19,Budget-Fit,rich_3006,rich,write_file,8,23,6407,accepted,328,0,0,,none,0,,0,
+19,Budget-Fit,rich_3006,rich,write_file,10,23,7593,accepted,397,0,0,,none,0,,0,
+19,Budget-Fit,rich_3006,rich,edit_file,12,23,7972,accepted,152,0,0,,none,0,,0,
+19,Budget-Fit,rich_3006,rich,write_file,14,23,8540,accepted,464,0,0,,none,0,,0,
+19,Budget-Fit,rich_3006,rich,write_file,19,23,10775,accepted,467,0,0,,none,0,,0,
+19,Budget-Fit,rich_3043,rich,edit_file,8,18,12439,accepted,764,0,0,,none,0,,0,
+19,Budget-Fit,rich_3043,rich,write_file,14,18,6387,accepted,623,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,4,22,5738,accepted,161,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,6,22,6457,accepted,108,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,8,22,6682,accepted,169,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,10,22,6965,accepted,294,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,12,22,7420,accepted,255,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,14,22,11410,accepted,275,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,16,22,12048,accepted,738,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,edit_file,19,22,8275,accepted,1344,0,0,,none,0,,0,
+19,Budget-Fit,rich_3063,rich,write_file,20,22,13070,accepted,716,0,0,,none,0,,0,
+19,Budget-Fit,rich_3067,rich,write_file,6,25,6852,accepted,1430,0,0,,none,0,,0,
+19,Budget-Fit,rich_3067,rich,write_file,11,25,10451,accepted,1279,0,0,,none,0,,0,
+19,Budget-Fit,rich_3067,rich,write_file,13,25,11026,accepted,831,0,0,,none,0,,0,
+19,Budget-Fit,rich_3067,rich,write_file,15,25,11640,accepted,892,0,0,,none,0,,0,
+19,Budget-Fit,rich_3067,rich,edit_file,17,25,12712,rejected,198,3,2,old_string,backtick,2,old_string,0,changed edit call
+19,Budget-Fit,rich_3067,rich,edit_file,18,25,13067,accepted,212,2,2,,none,0,,0,
+19,Budget-Fit,rich_3067,rich,write_file,20,25,14030,accepted,953,0,0,,none,0,,0,
+19,Budget-Fit,rich_3278,rich,write_file,9,20,15036,accepted,744,0,0,,none,0,,0,
+19,Budget-Fit,rich_3278,rich,edit_file,15,20,5854,rejected,110,0,0,old_string,double quote,1,old_string,0,identical resend
+19,Budget-Fit,rich_3278,rich,edit_file,16,20,6278,rejected,110,0,0,old_string,double quote,1,old_string,0,changed edit call
+19,Budget-Fit,rich_3278,rich,edit_file,17,20,6436,accepted,128,0,0,,none,0,,0,
+19,Budget-Fit,rich_3454,rich,write_file,5,20,10546,accepted,216,0,0,,none,0,,0,
+19,Budget-Fit,rich_3454,rich,edit_file,7,20,11110,rejected,202,2,2,,none,2,old_string,0,changed edit call
+19,Budget-Fit,rich_3454,rich,edit_file,8,20,11381,accepted,214,2,2,,none,0,,0,
+19,Budget-Fit,rich_3454,rich,edit_file,10,20,11977,accepted,395,0,0,,none,0,,0,
+19,Budget-Fit,rich_3470,rich,write_file,26,30,15647,accepted,452,0,0,,none,0,,0,
+19,Budget-Fit,rich_3470,rich,edit_file,28,30,5744,accepted,347,0,0,,none,0,,0,
+19,Budget-Fit,rich_3470,rich,edit_file,29,30,7335,other error,522,0,0,,none,0,,0,
+19,Budget-Fit,rich_3471,rich,write_file,16,22,5757,accepted,350,0,0,,none,0,,0,
+19,Budget-Fit,rich_3471,rich,write_file,18,22,7399,accepted,496,0,0,,none,0,,0,
+19,Budget-Fit,rich_3471,rich,write_file,20,22,7779,accepted,400,0,0,,none,0,,0,
+19,Budget-Fit,rich_3518,rich,edit_file,10,17,11566,accepted,157,0,0,,none,0,,0,
+19,Budget-Fit,rich_3518,rich,write_file,11,17,11952,accepted,1478,0,0,,none,0,,0,
+19,Budget-Fit,rich_3521,rich,write_file,11,24,8935,accepted,829,0,0,,none,0,,0,
+19,Budget-Fit,rich_3521,rich,edit_file,14,24,10587,other error,769,0,0,,none,0,,0,
+19,Budget-Fit,rich_3521,rich,write_file,15,24,11510,accepted,967,0,0,,none,0,,0,
+19,Budget-Fit,rich_3521,rich,edit_file,18,24,13043,accepted,3184,0,0,,none,0,,0,
+19,Budget-Fit,rich_3676,rich,edit_file,15,29,15084,accepted,298,0,0,,none,0,,0,
+19,Budget-Fit,rich_3676,rich,edit_file,16,29,6761,other error,547,0,0,,none,0,,0,
+19,Budget-Fit,rich_3676,rich,edit_file,22,29,8807,accepted,455,0,0,,none,0,,0,
+19,Budget-Fit,rich_3676,rich,edit_file,23,29,9533,accepted,565,0,0,,none,0,,0,
+19,Budget-Fit,rich_3676,rich,edit_file,26,29,11003,accepted,888,0,0,,none,0,,0,
+19,Budget-Fit,rich_3676,rich,write_file,27,29,11488,accepted,458,0,0,,none,0,,0,
+19,Budget-Fit,rich_3718,rich,write_file,9,16,12424,accepted,1283,0,0,,none,0,,0,
+19,Budget-Fit,rich_3718,rich,edit_file,11,16,12978,accepted,287,0,0,,none,0,,0,
+19,Budget-Fit,rich_3718,rich,edit_file,12,16,13835,accepted,311,0,0,,none,0,,0,
+19,Budget-Fit,rich_3718,rich,write_file,14,16,14211,accepted,1327,0,0,,none,0,,0,
+19,Budget-Fit,rich_3777,rich,edit_file,16,30,15874,accepted,488,0,0,,none,0,,0,
+19,Budget-Fit,rich_3777,rich,edit_file,20,30,10201,accepted,211,0,0,,none,0,,0,
+19,Budget-Fit,rich_3777,rich,edit_file,22,30,12131,accepted,623,0,0,,none,0,,0,
+19,Budget-Fit,rich_3777,rich,edit_file,23,30,12946,accepted,269,0,0,,none,0,,0,
+19,Budget-Fit,rich_3777,rich,write_file,24,30,13247,accepted,1083,0,0,,none,0,,0,
+19,Budget-Fit,rich_3777,rich,edit_file,29,30,4052,other error,626,0,0,,none,0,,0,
+19,Budget-Fit,rich_3894,rich,edit_file,5,20,7040,accepted,340,0,0,,none,0,,0,
+19,Budget-Fit,rich_3905,rich,edit_file,5,13,9991,accepted,489,0,0,,none,0,,0,
+19,Budget-Fit,rich_3905,rich,write_file,6,13,10740,accepted,1062,0,0,,none,0,,0,
+19,Budget-Fit,rich_3905,rich,edit_file,8,13,11580,accepted,489,0,0,,none,0,,0,
+19,Budget-Fit,rich_3905,rich,edit_file,10,13,12119,accepted,489,0,0,,none,0,,0,
+19,Budget-Fit,rich_4075,rich,edit_file,30,32,14242,other error,414,0,0,,none,0,,0,
+19,Budget-Fit,rich_4075,rich,edit_file,31,32,15612,other error,414,0,0,,none,0,,0,
+19,Budget-Fit,rich_4077,rich,write_file,7,20,7423,accepted,375,0,0,,none,0,,0,
+19,Budget-Fit,rich_4077,rich,edit_file,11,20,8235,accepted,170,0,0,,none,0,,0,
+19,Budget-Fit,rich_4077,rich,edit_file,15,20,9791,accepted,336,0,0,,none,0,,0,
+19,Budget-Fit,rich_4077,rich,write_file,17,20,10487,accepted,343,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_11194,fastapi,edit_file,20,26,8292,rejected,1021,1,0,old_string,backtick,3,old_string,0,changed edit call
+29,Budget-Fit,fastapi_11194,fastapi,edit_file,21,26,9274,accepted,1051,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14301,fastapi,edit_file,7,29,5528,accepted,300,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14301,fastapi,write_file,8,29,6233,accepted,1260,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14301,fastapi,edit_file,24,29,4357,other error,438,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14301,fastapi,write_file,27,29,5562,accepted,1531,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14372,fastapi,edit_file,17,26,12781,accepted,699,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14372,fastapi,edit_file,19,26,13615,accepted,132,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14372,fastapi,edit_file,20,26,13864,accepted,479,4,4,,none,0,,0,
+29,Budget-Fit,fastapi_14372,fastapi,write_file,21,26,14229,accepted,1458,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14458,fastapi,write_file,10,22,9773,accepted,1470,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14458,fastapi,edit_file,12,22,11406,accepted,490,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14458,fastapi,edit_file,13,22,12691,accepted,488,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14458,fastapi,edit_file,14,22,13078,accepted,614,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14458,fastapi,edit_file,16,22,13618,accepted,613,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14458,fastapi,edit_file,17,22,16737,accepted,611,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14458,fastapi,edit_file,18,22,6194,accepted,737,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14463,fastapi,write_file,1,8,6626,accepted,1350,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14463,fastapi,edit_file,5,8,9620,accepted,132,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14463,fastapi,edit_file,6,8,10176,accepted,304,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14616,fastapi,write_file,13,29,13053,accepted,815,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14616,fastapi,edit_file,27,29,11991,accepted,235,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14616,fastapi,edit_file,28,29,14354,accepted,1048,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14786,fastapi,edit_file,4,8,6280,accepted,109,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14786,fastapi,write_file,5,8,6698,accepted,1537,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14873,fastapi,write_file,11,29,11465,accepted,619,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_14873,fastapi,edit_file,27,29,7889,accepted,2482,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_15589,fastapi,write_file,8,29,8615,accepted,1212,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_15589,fastapi,edit_file,11,29,12082,accepted,457,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_15589,fastapi,edit_file,24,29,8160,accepted,1584,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_15589,fastapi,edit_file,25,29,13040,accepted,1144,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_15589,fastapi,write_file,26,29,13616,accepted,831,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_15589,fastapi,write_file,28,29,14407,accepted,986,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5077,fastapi,edit_file,15,28,6668,other error,191,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5077,fastapi,edit_file,16,28,7282,other error,191,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5077,fastapi,edit_file,20,28,8426,other error,223,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5077,fastapi,edit_file,21,28,8946,accepted,335,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5077,fastapi,edit_file,22,28,9314,accepted,407,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5077,fastapi,write_file,24,28,10206,accepted,816,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5077,fastapi,write_file,25,28,10661,accepted,1003,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5624,fastapi,write_file,10,21,14492,accepted,2010,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5624,fastapi,edit_file,12,21,6817,accepted,128,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5624,fastapi,edit_file,15,21,8462,accepted,252,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_5624,fastapi,edit_file,17,21,9190,accepted,194,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9425,fastapi,write_file,9,29,9387,accepted,587,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9425,fastapi,edit_file,17,29,3504,accepted,335,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9555,fastapi,write_file,6,14,9578,accepted,1714,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9555,fastapi,edit_file,8,14,13641,accepted,1891,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9753,fastapi,write_file,7,27,7802,accepted,1756,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9753,fastapi,edit_file,12,27,14615,accepted,143,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9753,fastapi,edit_file,13,27,8022,accepted,670,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9753,fastapi,edit_file,20,27,10957,accepted,142,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9753,fastapi,edit_file,21,27,11436,accepted,739,0,0,,none,0,,0,
+29,Budget-Fit,fastapi_9753,fastapi,edit_file,22,27,12424,accepted,430,0,0,,none,0,,0,
+29,Budget-Fit,rich_2725,rich,edit_file,8,17,13584,accepted,1451,0,0,,none,0,,0,
+29,Budget-Fit,rich_2725,rich,write_file,9,17,16661,accepted,1219,0,0,,none,0,,0,
+29,Budget-Fit,rich_3006,rich,write_file,13,21,8763,accepted,432,0,0,,none,0,,0,
+29,Budget-Fit,rich_3006,rich,edit_file,15,21,10256,accepted,152,0,0,,none,0,,0,
+29,Budget-Fit,rich_3043,rich,edit_file,7,18,8901,accepted,764,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,3,29,4626,accepted,378,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,5,29,5364,accepted,339,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,7,29,5888,accepted,371,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,8,29,6132,accepted,369,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,10,29,6700,accepted,272,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,12,29,7382,accepted,128,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,14,29,8153,accepted,198,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,15,29,9870,accepted,271,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,17,29,10104,accepted,138,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,19,29,10971,accepted,189,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,20,29,11198,accepted,187,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,write_file,22,29,11458,accepted,272,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,edit_file,24,29,8163,other error,1268,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,edit_file,27,29,11408,accepted,1082,0,0,,none,0,,0,
+29,Budget-Fit,rich_3063,rich,edit_file,28,29,12378,accepted,1196,0,0,,none,0,,0,
+29,Budget-Fit,rich_3067,rich,write_file,8,19,10321,accepted,1126,0,0,,none,0,,0,
+29,Budget-Fit,rich_3067,rich,edit_file,10,19,10895,rejected,198,3,2,old_string,backtick,2,old_string,0,identical resend
+29,Budget-Fit,rich_3067,rich,edit_file,11,19,11137,rejected,198,3,2,old_string,backtick,2,old_string,0,changed edit call
+29,Budget-Fit,rich_3067,rich,edit_file,12,19,11356,accepted,212,2,2,,none,0,,0,
+29,Budget-Fit,rich_3067,rich,write_file,14,19,12148,accepted,750,0,0,,none,0,,0,
+29,Budget-Fit,rich_3067,rich,edit_file,17,19,13464,rejected,544,1,0,old_string,backtick,3,old_string,0,other command
+29,Budget-Fit,rich_3278,rich,write_file,3,13,8059,accepted,221,0,0,,none,0,,0,
+29,Budget-Fit,rich_3278,rich,edit_file,5,13,11601,accepted,134,0,0,,none,0,,0,
+29,Budget-Fit,rich_3278,rich,write_file,7,13,12150,accepted,366,0,0,,none,0,,0,
+29,Budget-Fit,rich_3278,rich,write_file,9,13,13075,accepted,280,0,0,,none,0,,0,
+29,Budget-Fit,rich_3454,rich,write_file,4,72,8686,accepted,454,0,0,,none,0,,0,
+29,Budget-Fit,rich_3454,rich,edit_file,6,72,9180,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+29,Budget-Fit,rich_3454,rich,edit_file,7,72,9582,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+29,Budget-Fit,rich_3454,rich,edit_file,8,72,9795,rejected,200,3,2,old_string,backtick,2,old_string,0,changed edit call
+29,Budget-Fit,rich_3454,rich,edit_file,9,72,10125,accepted,214,2,2,,none,0,,0,
+29,Budget-Fit,rich_3454,rich,edit_file,11,72,10910,accepted,395,0,0,,none,0,,0,
+29,Budget-Fit,rich_3470,rich,write_file,10,29,6647,accepted,620,0,0,,none,0,,0,
+29,Budget-Fit,rich_3470,rich,write_file,19,29,10810,accepted,601,0,0,,none,0,,0,
+29,Budget-Fit,rich_3470,rich,edit_file,22,29,17901,accepted,774,0,0,,none,0,,0,
+29,Budget-Fit,rich_3470,rich,edit_file,26,29,9989,accepted,349,0,0,,none,0,,0,
+29,Budget-Fit,rich_3470,rich,write_file,28,29,10592,accepted,557,0,0,,none,0,,0,
+29,Budget-Fit,rich_3471,rich,edit_file,12,16,4570,accepted,544,0,0,,none,0,,0,
+29,Budget-Fit,rich_3471,rich,write_file,13,16,5364,accepted,492,0,0,,none,0,,0,
+29,Budget-Fit,rich_3506,rich,edit_file,10,11,10813,accepted,114,0,0,,none,0,,0,
+29,Budget-Fit,rich_3518,rich,write_file,10,17,11859,accepted,917,0,0,,none,0,,0,
+29,Budget-Fit,rich_3518,rich,edit_file,12,17,12717,accepted,157,0,0,,none,0,,0,
+29,Budget-Fit,rich_3676,rich,edit_file,13,25,13644,accepted,457,0,0,,none,0,,0,
+29,Budget-Fit,rich_3676,rich,edit_file,14,25,14060,accepted,583,0,0,,none,0,,0,
+29,Budget-Fit,rich_3676,rich,edit_file,15,25,14466,accepted,467,0,0,,none,0,,0,
+29,Budget-Fit,rich_3676,rich,edit_file,18,25,4207,accepted,499,0,0,,none,0,,0,
+29,Budget-Fit,rich_3676,rich,write_file,19,25,5526,accepted,755,0,0,,none,0,,0,
+29,Budget-Fit,rich_3676,rich,edit_file,21,25,6282,other error,719,0,0,,none,0,,0,
+29,Budget-Fit,rich_3676,rich,edit_file,23,25,7568,accepted,448,0,0,,none,0,,0,
+29,Budget-Fit,rich_3718,rich,write_file,7,18,10384,accepted,230,0,0,,none,0,,0,
+29,Budget-Fit,rich_3718,rich,write_file,9,18,11073,accepted,341,0,0,,none,0,,0,
+29,Budget-Fit,rich_3718,rich,edit_file,11,18,11544,accepted,340,0,0,,none,0,,0,
+29,Budget-Fit,rich_3718,rich,write_file,13,18,12471,accepted,362,0,0,,none,0,,0,
+29,Budget-Fit,rich_3718,rich,edit_file,15,18,13045,accepted,367,0,0,,none,0,,0,
+29,Budget-Fit,rich_3777,rich,edit_file,17,29,15062,accepted,498,0,0,,none,0,,0,
+29,Budget-Fit,rich_3777,rich,edit_file,26,29,7034,accepted,398,0,0,,none,0,,0,
+29,Budget-Fit,rich_3777,rich,edit_file,27,29,7558,accepted,373,0,0,,none,0,,0,
+29,Budget-Fit,rich_3777,rich,edit_file,28,29,7918,accepted,277,0,0,,none,0,,0,
+29,Budget-Fit,rich_3894,rich,edit_file,4,13,6485,accepted,340,0,0,,none,0,,0,
+29,Budget-Fit,rich_3905,rich,edit_file,7,16,9063,accepted,489,0,0,,none,0,,0,
+29,Budget-Fit,rich_3905,rich,write_file,8,16,9758,accepted,1153,0,0,,none,0,,0,
+29,Budget-Fit,rich_3905,rich,edit_file,10,16,10283,accepted,489,0,0,,none,0,,0,
+29,Budget-Fit,rich_3905,rich,edit_file,12,16,10840,accepted,489,0,0,,none,0,,0,
+29,Budget-Fit,rich_4075,rich,write_file,20,31,12373,accepted,827,0,0,,none,0,,0,
+29,Budget-Fit,rich_4075,rich,write_file,22,31,13030,accepted,482,0,0,,none,0,,0,
+29,Budget-Fit,rich_4075,rich,edit_file,30,31,7625,other error,456,0,0,,none,0,,0,
+29,Budget-Fit,rich_4077,rich,write_file,4,29,6962,accepted,661,0,0,,none,0,,0,
+29,Budget-Fit,rich_4077,rich,edit_file,8,29,8371,accepted,268,0,0,,none,0,,0,
+29,Budget-Fit,rich_4077,rich,edit_file,27,29,10216,accepted,850,0,0,,none,0,,0,
+29,Budget-Fit,rich_4079,rich,write_file,24,31,11537,accepted,343,2,2,,none,0,,0,
+29,Budget-Fit,rich_4079,rich,edit_file,30,31,14389,other error,484,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_11194,fastapi,write_file,12,29,12900,accepted,1238,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_11194,fastapi,write_file,14,29,5968,accepted,1436,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_11194,fastapi,write_file,16,29,6978,accepted,1468,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_11194,fastapi,edit_file,21,29,9811,rejected,1021,1,0,old_string,backtick,3,old_string,0,changed edit call
+31,Budget-Fit,fastapi_11194,fastapi,edit_file,22,29,10361,accepted,1051,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_11194,fastapi,write_file,24,29,11560,accepted,1018,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14301,fastapi,edit_file,11,25,8539,accepted,325,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14301,fastapi,write_file,18,25,11928,accepted,1530,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14301,fastapi,write_file,19,25,12541,accepted,1143,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14301,fastapi,write_file,21,25,13698,accepted,1174,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14372,fastapi,write_file,8,25,9652,accepted,877,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14372,fastapi,write_file,10,25,10424,accepted,179,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14372,fastapi,edit_file,14,25,13160,accepted,565,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14372,fastapi,edit_file,16,25,14161,accepted,399,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14458,fastapi,write_file,8,20,7737,accepted,950,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14458,fastapi,edit_file,10,20,10192,accepted,488,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14458,fastapi,edit_file,11,20,11188,accepted,712,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14458,fastapi,edit_file,12,20,11790,accepted,634,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14458,fastapi,edit_file,13,20,12221,accepted,614,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14458,fastapi,write_file,15,20,12777,accepted,1416,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14463,fastapi,write_file,1,16,6626,accepted,1350,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14463,fastapi,edit_file,11,16,11339,accepted,132,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14463,fastapi,edit_file,12,16,11524,accepted,302,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14616,fastapi,write_file,18,30,13670,rejected,985,3,2,filepath,backtick,0,filepath,0,changed edit call
+31,Budget-Fit,fastapi_14616,fastapi,write_file,19,30,14406,accepted,998,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14616,fastapi,edit_file,21,30,4904,accepted,350,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14616,fastapi,edit_file,23,30,5655,accepted,447,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14786,fastapi,write_file,5,11,6972,accepted,1653,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14786,fastapi,edit_file,7,11,8144,accepted,109,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14873,fastapi,write_file,23,30,8794,accepted,822,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14873,fastapi,write_file,27,30,12804,accepted,876,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_14873,fastapi,edit_file,29,30,13960,other error,2480,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_15589,fastapi,write_file,7,33,7758,accepted,1661,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_15589,fastapi,write_file,9,33,8912,accepted,1091,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_15589,fastapi,write_file,12,33,12228,accepted,1284,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,25,33,12003,rejected,411,2,1,old_string,backtick,1,old_string,0,identical resend
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,26,33,12662,rejected,411,2,1,old_string,backtick,1,old_string,0,changed edit call
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,27,33,12870,rejected,415,1,0,old_string,backtick,1,old_string,1,identical resend
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,28,33,13071,rejected,415,1,0,old_string,backtick,1,old_string,1,identical resend
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,29,33,13400,rejected,415,1,0,old_string,backtick,1,old_string,1,identical resend
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,30,33,13707,rejected,415,1,0,old_string,backtick,1,old_string,1,identical resend
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,31,33,14068,rejected,415,1,0,old_string,backtick,1,old_string,1,changed edit call
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,32,33,14305,rejected,416,1,0,old_string,backtick,2,new_string old_string,1,changed edit call
+31,Budget-Fit,fastapi_15589,fastapi,edit_file,33,33,14513,rejected,415,1,0,old_string,backtick,1,old_string,1,none
+31,Budget-Fit,fastapi_5077,fastapi,write_file,6,29,9654,accepted,114,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_5077,fastapi,write_file,7,29,12192,accepted,424,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_5077,fastapi,edit_file,21,29,4640,other error,929,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_5077,fastapi,edit_file,26,29,6540,accepted,545,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_5077,fastapi,edit_file,27,29,7254,accepted,387,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,7,37,11860,rejected,553,1,0,old_string,backtick,1,old_string,0,changed edit call
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,8,37,12674,rejected,558,1,0,old_string,backtick,1,old_string,1,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,9,37,12931,rejected,558,1,0,old_string,backtick,1,old_string,1,changed edit call
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,10,37,13251,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,11,37,13440,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,12,37,13608,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,13,37,13853,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,14,37,14044,rejected,142,1,0,old_string,backtick,0,old_string,0,changed edit call
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,15,37,14238,rejected,554,2,1,old_string,backtick,1,old_string,0,changed edit call
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,16,37,14513,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,17,37,3128,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,18,37,3283,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,19,37,3430,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,20,37,3606,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,21,37,3799,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,22,37,3933,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,23,37,4067,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,24,37,4201,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,25,37,4335,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,26,37,4469,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,27,37,4603,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,28,37,4737,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,29,37,4871,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,30,37,5078,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,31,37,5322,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,32,37,5566,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,33,37,5810,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,34,37,6054,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,35,37,6298,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,36,37,6542,rejected,142,1,0,old_string,backtick,0,old_string,0,identical resend
+31,Budget-Fit,fastapi_5624,fastapi,edit_file,37,37,10754,rejected,142,1,0,old_string,backtick,0,old_string,0,none
+31,Budget-Fit,fastapi_9425,fastapi,write_file,21,30,9515,accepted,427,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9425,fastapi,write_file,23,30,10432,accepted,657,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9425,fastapi,write_file,25,30,10979,accepted,578,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9425,fastapi,edit_file,29,30,13407,other error,777,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9555,fastapi,edit_file,7,27,10514,accepted,1891,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9555,fastapi,write_file,8,27,12277,accepted,1657,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9555,fastapi,write_file,13,27,14222,accepted,720,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9555,fastapi,edit_file,16,27,7820,accepted,170,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9753,fastapi,write_file,14,30,9336,accepted,1751,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9753,fastapi,edit_file,21,30,11195,accepted,417,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9753,fastapi,edit_file,22,30,11490,accepted,525,0,0,,none,0,,0,
+31,Budget-Fit,fastapi_9753,fastapi,edit_file,23,30,11932,accepted,575,0,0,,none,0,,0,
+31,Budget-Fit,rich_2725,rich,edit_file,9,15,12053,accepted,1451,0,0,,none,0,,0,
+31,Budget-Fit,rich_2725,rich,write_file,10,15,14095,accepted,1868,0,0,,none,0,,0,
+31,Budget-Fit,rich_2725,rich,write_file,12,15,5895,accepted,1559,0,0,,none,0,,0,
+31,Budget-Fit,rich_3006,rich,write_file,5,15,5158,rejected,1775,3,3,filepath,other,0,filepath,0,changed edit call
+31,Budget-Fit,rich_3006,rich,write_file,6,15,6369,accepted,539,0,0,,none,0,,0,
+31,Budget-Fit,rich_3006,rich,edit_file,8,15,6751,accepted,152,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,13,29,8910,other error,706,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,15,29,10292,other error,704,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,16,29,10655,accepted,85,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,17,29,10901,accepted,155,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,25,29,12553,other error,78,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,26,29,13003,other error,78,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,27,29,13266,other error,96,0,0,,none,0,,0,
+31,Budget-Fit,rich_3043,rich,edit_file,28,29,13467,other error,78,0,0,,none,0,,0,
+31,Budget-Fit,rich_3063,rich,write_file,24,30,9845,accepted,286,0,0,,none,0,,0,
+31,Budget-Fit,rich_3063,rich,edit_file,26,30,10558,other error,208,0,0,,none,0,,0,
+31,Budget-Fit,rich_3063,rich,edit_file,28,30,12070,other error,208,0,0,,none,0,,0,
+31,Budget-Fit,rich_3063,rich,edit_file,29,30,12397,other error,208,0,0,,none,0,,0,
+31,Budget-Fit,rich_3067,rich,write_file,6,40,6802,accepted,1052,0,0,,none,0,,0,
+31,Budget-Fit,rich_3067,rich,write_file,9,40,9761,accepted,1014,0,0,,none,0,,0,
+31,Budget-Fit,rich_3067,rich,write_file,15,40,14481,accepted,1004,0,0,,none,0,,0,
+31,Budget-Fit,rich_3067,rich,edit_file,18,40,4095,rejected,198,3,2,old_string,backtick,2,old_string,0,changed edit call
+31,Budget-Fit,rich_3067,rich,edit_file,19,40,4288,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,20,40,4486,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,21,40,4696,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,22,40,4925,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,23,40,5177,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,24,40,5418,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,25,40,5694,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,26,40,5938,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,27,40,6183,rejected,194,2,2,old_string,other,2,old_string,0,other command
+31,Budget-Fit,rich_3067,rich,edit_file,31,40,7541,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,32,40,7939,rejected,194,2,2,old_string,other,2,old_string,0,read or search
+31,Budget-Fit,rich_3067,rich,edit_file,35,40,12815,rejected,194,2,2,old_string,other,2,old_string,0,other command
+31,Budget-Fit,rich_3067,rich,edit_file,37,40,14148,rejected,194,2,2,old_string,other,2,old_string,0,identical resend
+31,Budget-Fit,rich_3067,rich,edit_file,38,40,18424,rejected,194,2,2,old_string,other,2,old_string,0,read or search
+31,Budget-Fit,rich_3278,rich,write_file,4,19,9682,accepted,356,0,0,,none,0,,0,
+31,Budget-Fit,rich_3278,rich,edit_file,6,19,10850,accepted,136,0,0,,none,0,,0,
+31,Budget-Fit,rich_3278,rich,edit_file,9,19,9312,accepted,137,0,0,,none,0,,0,
+31,Budget-Fit,rich_3278,rich,write_file,12,19,11003,accepted,165,0,0,,none,0,,0,
+31,Budget-Fit,rich_3278,rich,edit_file,13,19,11996,accepted,132,0,0,,none,0,,0,
+31,Budget-Fit,rich_3278,rich,write_file,15,19,12596,accepted,161,0,0,,none,0,,0,
+31,Budget-Fit,rich_3278,rich,edit_file,17,19,12833,accepted,132,0,0,,none,0,,0,
+31,Budget-Fit,rich_3454,rich,edit_file,4,13,8819,accepted,218,2,2,,none,0,,0,
+31,Budget-Fit,rich_3454,rich,edit_file,5,13,9593,accepted,416,0,0,,none,0,,0,
+31,Budget-Fit,rich_3454,rich,edit_file,8,13,13240,accepted,329,0,0,,none,0,,0,
+31,Budget-Fit,rich_3454,rich,edit_file,11,13,3715,accepted,329,0,0,,none,0,,0,
+31,Budget-Fit,rich_3454,rich,edit_file,12,13,4451,accepted,416,0,0,,none,0,,0,
+31,Budget-Fit,rich_3470,rich,write_file,9,25,7756,accepted,595,0,0,,none,0,,0,
+31,Budget-Fit,rich_3470,rich,write_file,14,25,10646,accepted,738,0,0,,none,0,,0,
+31,Budget-Fit,rich_3470,rich,write_file,18,25,12275,accepted,727,0,0,,none,0,,0,
+31,Budget-Fit,rich_3470,rich,edit_file,20,25,14317,accepted,347,0,0,,none,0,,0,
+31,Budget-Fit,rich_3470,rich,edit_file,21,25,16768,accepted,634,0,0,,none,0,,0,
+31,Budget-Fit,rich_3471,rich,edit_file,14,20,16533,accepted,594,0,0,,none,0,,0,
+31,Budget-Fit,rich_3471,rich,write_file,15,20,8415,accepted,808,0,0,,none,0,,0,
+31,Budget-Fit,rich_3471,rich,edit_file,17,20,9590,accepted,203,0,0,,none,0,,0,
+31,Budget-Fit,rich_3518,rich,write_file,7,18,10437,accepted,788,0,0,,none,0,,0,
+31,Budget-Fit,rich_3518,rich,edit_file,9,18,11441,rejected,349,1,0,old_string,backtick,1,old_string,0,changed edit call
+31,Budget-Fit,rich_3518,rich,edit_file,10,18,11645,accepted,231,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,8,21,13092,accepted,457,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,9,21,14152,accepted,567,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,10,21,14552,accepted,902,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,11,21,4440,other error,303,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,14,21,7729,accepted,303,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,write_file,15,21,8131,accepted,712,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,17,21,10314,accepted,495,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,18,21,10811,accepted,714,0,0,,none,0,,0,
+31,Budget-Fit,rich_3676,rich,edit_file,19,21,11435,accepted,1144,0,0,,none,0,,0,
+31,Budget-Fit,rich_3718,rich,write_file,3,17,7032,accepted,789,0,0,,none,0,,0,
+31,Budget-Fit,rich_3718,rich,write_file,5,17,8535,accepted,905,0,0,,none,0,,0,
+31,Budget-Fit,rich_3718,rich,edit_file,7,17,9130,accepted,221,0,0,,none,0,,0,
+31,Budget-Fit,rich_3718,rich,edit_file,8,17,9562,accepted,233,0,0,,none,0,,0,
+31,Budget-Fit,rich_3718,rich,write_file,10,17,10084,accepted,373,0,0,,none,0,,0,
+31,Budget-Fit,rich_3777,rich,edit_file,21,30,14250,accepted,886,0,0,,none,0,,0,
+31,Budget-Fit,rich_3777,rich,edit_file,23,30,5407,accepted,712,0,0,,none,0,,0,
+31,Budget-Fit,rich_3777,rich,edit_file,25,30,6396,accepted,862,0,0,,none,0,,0,
+31,Budget-Fit,rich_3777,rich,edit_file,26,30,6982,other error,742,0,0,,none,0,,0,
+31,Budget-Fit,rich_3777,rich,edit_file,28,30,7742,accepted,932,0,0,,none,0,,0,
+31,Budget-Fit,rich_3777,rich,edit_file,30,30,8662,other error,1124,0,0,,none,0,,0,
+31,Budget-Fit,rich_3894,rich,edit_file,5,13,6943,accepted,340,0,0,,none,0,,0,
+31,Budget-Fit,rich_3905,rich,write_file,4,27,7979,accepted,615,0,0,,none,0,,0,
+31,Budget-Fit,rich_3905,rich,edit_file,6,27,8824,accepted,491,0,0,,none,0,,0,
+31,Budget-Fit,rich_4075,rich,write_file,2,31,4320,accepted,299,0,0,,none,0,,0,
+31,Budget-Fit,rich_4075,rich,write_file,24,31,13927,accepted,232,0,0,,none,0,,0,
+31,Budget-Fit,rich_4075,rich,edit_file,29,31,9536,other error,177,0,0,,none,0,,0,
+31,Budget-Fit,rich_4077,rich,write_file,3,25,5504,accepted,724,0,0,,none,0,,0,
+31,Budget-Fit,rich_4077,rich,write_file,6,25,6954,accepted,94,0,0,,none,0,,0,
+31,Budget-Fit,rich_4077,rich,write_file,9,25,8154,accepted,369,0,0,,none,0,,0,
+31,Budget-Fit,rich_4077,rich,write_file,11,25,8593,accepted,597,0,0,,none,0,,0,
+31,Budget-Fit,rich_4077,rich,edit_file,13,25,8966,accepted,269,0,0,,none,0,,0,
+31,Budget-Fit,rich_4077,rich,write_file,16,25,10281,accepted,615,0,0,,none,0,,0,
+31,Budget-Fit,rich_4079,rich,write_file,23,29,11042,accepted,260,2,2,,none,0,,0,
+31,Budget-Fit,rich_4079,rich,write_file,26,29,16300,accepted,384,3,3,content,other,0,,0,
+31,Budget-Fit,rich_4079,rich,write_file,28,29,8463,accepted,335,2,2,,none,0,,0,
+20,v4,fastapi_11194,fastapi,edit_file,16,24,5607,accepted,1200,0,0,,none,0,,0,
+20,v4,fastapi_14301,fastapi,edit_file,7,18,5457,accepted,325,0,0,,none,0,,0,
+20,v4,fastapi_14301,fastapi,write_file,8,18,6437,accepted,737,0,0,,none,0,,0,
+20,v4,fastapi_14301,fastapi,write_file,10,18,7486,accepted,768,0,0,,none,0,,0,
+20,v4,fastapi_14301,fastapi,write_file,12,18,7948,accepted,775,0,0,,none,0,,0,
+20,v4,fastapi_14372,fastapi,edit_file,19,27,12718,accepted,565,0,0,,none,0,,0,
+20,v4,fastapi_14372,fastapi,edit_file,21,27,13479,accepted,132,0,0,,none,0,,0,
+20,v4,fastapi_14372,fastapi,edit_file,22,27,13743,accepted,479,4,4,,none,0,,0,
+20,v4,fastapi_14458,fastapi,write_file,6,20,7788,accepted,1167,0,0,,none,0,,0,
+20,v4,fastapi_14458,fastapi,write_file,8,20,8797,accepted,996,0,0,,none,0,,0,
+20,v4,fastapi_14458,fastapi,edit_file,10,20,9296,accepted,638,0,0,,none,0,,0,
+20,v4,fastapi_14458,fastapi,edit_file,11,20,10703,accepted,634,0,0,,none,0,,0,
+20,v4,fastapi_14458,fastapi,edit_file,12,20,11130,accepted,614,0,0,,none,0,,0,
+20,v4,fastapi_14458,fastapi,write_file,14,20,11638,accepted,1333,0,0,,none,0,,0,
+20,v4,fastapi_14458,fastapi,write_file,16,20,12230,accepted,1236,0,0,,none,0,,0,
+20,v4,fastapi_14463,fastapi,write_file,1,14,6734,accepted,1350,0,0,,none,0,,0,
+20,v4,fastapi_14463,fastapi,edit_file,8,14,12002,accepted,330,0,0,,none,0,,0,
+20,v4,fastapi_14463,fastapi,edit_file,9,14,12229,accepted,304,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,write_file,9,28,8680,accepted,663,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,write_file,11,28,9948,accepted,280,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,write_file,13,28,10910,accepted,479,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,write_file,16,28,12527,accepted,898,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,write_file,18,28,13394,accepted,908,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,edit_file,19,28,14051,accepted,630,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,edit_file,21,28,4559,accepted,418,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,edit_file,24,28,6942,accepted,209,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,edit_file,25,28,7506,accepted,511,0,0,,none,0,,0,
+20,v4,fastapi_14616,fastapi,edit_file,26,28,7946,accepted,630,0,0,,none,0,,0,
+20,v4,fastapi_14786,fastapi,edit_file,2,8,4607,accepted,109,0,0,,none,0,,0,
+20,v4,fastapi_14786,fastapi,write_file,3,8,5091,accepted,1550,0,0,,none,0,,0,
+20,v4,fastapi_14873,fastapi,write_file,8,29,12060,accepted,734,0,0,,none,0,,0,
+20,v4,fastapi_14873,fastapi,edit_file,21,29,7644,accepted,522,0,0,,none,0,,0,
+20,v4,fastapi_14873,fastapi,edit_file,22,29,9034,accepted,878,0,0,,none,0,,0,
+20,v4,fastapi_14873,fastapi,write_file,24,29,9872,accepted,670,0,0,,none,0,,0,
+20,v4,fastapi_14873,fastapi,write_file,26,29,10961,accepted,528,0,0,,none,0,,0,
+20,v4,fastapi_15589,fastapi,write_file,10,30,8947,accepted,1540,0,0,,none,0,,0,
+20,v4,fastapi_15589,fastapi,write_file,12,30,10904,accepted,1825,0,0,,none,0,,0,
+20,v4,fastapi_15589,fastapi,write_file,14,30,11856,accepted,1911,0,0,,none,0,,0,
+20,v4,fastapi_15589,fastapi,write_file,16,30,13008,accepted,242,0,0,,none,0,,0,
+20,v4,fastapi_15589,fastapi,edit_file,19,30,14640,accepted,567,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,write_file,5,27,8990,accepted,919,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,write_file,7,27,10650,accepted,860,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,write_file,9,27,11095,accepted,101,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,write_file,10,27,12078,accepted,639,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,write_file,15,27,14665,accepted,505,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,write_file,16,27,4451,accepted,107,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,write_file,17,27,4551,accepted,649,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,edit_file,22,27,8488,accepted,1232,0,0,,none,0,,0,
+20,v4,fastapi_5077,fastapi,edit_file,23,27,9101,accepted,526,0,0,,none,0,,0,
+20,v4,fastapi_5624,fastapi,write_file,10,30,14131,accepted,880,0,0,,none,0,,0,
+20,v4,fastapi_5624,fastapi,write_file,12,30,4189,accepted,757,0,0,,none,0,,0,
+20,v4,fastapi_5624,fastapi,write_file,23,30,12982,accepted,739,0,0,,none,0,,0,
+20,v4,fastapi_5624,fastapi,edit_file,26,30,14755,accepted,194,0,0,,none,0,,0,
+20,v4,fastapi_9425,fastapi,write_file,13,25,11290,accepted,599,0,0,,none,0,,0,
+20,v4,fastapi_9425,fastapi,write_file,15,25,13011,accepted,356,0,0,,none,0,,0,
+20,v4,fastapi_9425,fastapi,write_file,17,25,13478,accepted,654,0,0,,none,0,,0,
+20,v4,fastapi_9425,fastapi,write_file,19,25,13947,accepted,402,0,0,,none,0,,0,
+20,v4,fastapi_9425,fastapi,write_file,21,25,14415,accepted,211,0,0,,none,0,,0,
+20,v4,fastapi_9425,fastapi,edit_file,23,25,3835,accepted,780,0,0,,none,0,,0,
+20,v4,fastapi_9555,fastapi,write_file,6,19,9602,accepted,1695,0,0,,none,0,,0,
+20,v4,fastapi_9555,fastapi,edit_file,8,19,12902,accepted,1891,0,0,,none,0,,0,
+20,v4,fastapi_9753,fastapi,write_file,10,27,10542,accepted,1391,0,0,,none,0,,0,
+20,v4,fastapi_9753,fastapi,write_file,12,27,11352,accepted,932,0,0,,none,0,,0,
+20,v4,fastapi_9753,fastapi,edit_file,17,27,14174,accepted,142,0,0,,none,0,,0,
+20,v4,fastapi_9753,fastapi,edit_file,18,27,14826,accepted,602,0,0,,none,0,,0,
+20,v4,fastapi_9753,fastapi,edit_file,19,27,4306,accepted,530,0,0,,none,0,,0,
+20,v4,fastapi_9753,fastapi,write_file,20,27,4707,accepted,1749,0,0,,none,0,,0,
+20,v4,fastapi_9753,fastapi,write_file,23,27,8031,accepted,1476,0,0,,none,0,,0,
+20,v4,rich_2725,rich,write_file,8,13,13098,accepted,887,0,0,,none,0,,0,
+20,v4,rich_2725,rich,edit_file,10,13,14106,accepted,217,0,0,,none,0,,0,
+20,v4,rich_3006,rich,write_file,11,20,7910,accepted,757,0,0,,none,0,,0,
+20,v4,rich_3006,rich,write_file,12,20,8759,accepted,495,0,0,,none,0,,0,
+20,v4,rich_3006,rich,edit_file,14,20,9602,accepted,152,0,0,,none,0,,0,
+20,v4,rich_3043,rich,edit_file,9,29,9461,accepted,764,0,0,,none,0,,0,
+20,v4,rich_3043,rich,edit_file,28,29,11098,accepted,2238,0,0,,none,0,,0,
+20,v4,rich_3063,rich,edit_file,17,22,9276,accepted,284,0,0,,none,0,,0,
+20,v4,rich_3067,rich,edit_file,5,10,8035,accepted,216,2,2,,none,0,,0,
+20,v4,rich_3067,rich,write_file,6,10,8760,accepted,1045,0,0,,none,0,,0,
+20,v4,rich_3278,rich,write_file,4,24,10762,accepted,399,0,0,,none,0,,0,
+20,v4,rich_3278,rich,edit_file,6,24,11428,accepted,134,0,0,,none,0,,0,
+20,v4,rich_3278,rich,write_file,8,24,12089,accepted,401,0,0,,none,0,,0,
+20,v4,rich_3278,rich,edit_file,10,24,12400,accepted,137,0,0,,none,0,,0,
+20,v4,rich_3278,rich,write_file,11,24,13727,accepted,322,0,0,,none,0,,0,
+20,v4,rich_3278,rich,write_file,13,24,14006,accepted,836,0,0,,none,0,,0,
+20,v4,rich_3278,rich,write_file,16,24,5221,accepted,836,0,0,,none,0,,0,
+20,v4,rich_3278,rich,write_file,17,24,6442,accepted,836,0,0,,none,0,,0,
+20,v4,rich_3278,rich,write_file,18,24,6865,accepted,799,0,0,,none,0,,0,
+20,v4,rich_3454,rich,write_file,4,20,8850,accepted,233,0,0,,none,0,,0,
+20,v4,rich_3454,rich,edit_file,6,20,9444,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+20,v4,rich_3454,rich,edit_file,7,20,10044,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+20,v4,rich_3454,rich,edit_file,8,20,10248,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+20,v4,rich_3454,rich,edit_file,9,20,10536,rejected,200,3,2,old_string,backtick,2,old_string,0,changed edit call
+20,v4,rich_3454,rich,edit_file,10,20,10785,rejected,198,3,2,old_string,backtick,2,old_string,0,here-doc script
+20,v4,rich_3454,rich,edit_file,17,20,14036,rejected,298,1,0,old_string,backtick,1,old_string,0,here-doc script
+20,v4,rich_3470,rich,write_file,13,30,8125,accepted,648,0,0,,none,0,,0,
+20,v4,rich_3470,rich,write_file,27,30,14191,accepted,807,0,0,,none,0,,0,
+20,v4,rich_3470,rich,edit_file,29,30,4824,other error,424,0,0,,none,0,,0,
+20,v4,rich_3471,rich,edit_file,14,16,11033,accepted,1691,0,0,,none,0,,0,
+20,v4,rich_3518,rich,write_file,15,25,10748,accepted,714,0,0,,none,0,,0,
+20,v4,rich_3518,rich,write_file,17,25,11196,accepted,744,0,0,,none,0,,0,
+20,v4,rich_3518,rich,edit_file,19,25,11682,rejected,349,1,0,old_string,backtick,1,old_string,0,changed edit call
+20,v4,rich_3518,rich,edit_file,20,25,11885,accepted,487,0,0,,none,0,,0,
+20,v4,rich_3676,rich,edit_file,12,25,12092,accepted,457,0,0,,none,0,,0,
+20,v4,rich_3676,rich,edit_file,13,25,13423,accepted,583,0,0,,none,0,,0,
+20,v4,rich_3676,rich,edit_file,15,25,14114,accepted,546,0,0,,none,0,,0,
+20,v4,rich_3676,rich,write_file,16,25,14614,accepted,514,0,0,,none,0,,0,
+20,v4,rich_3676,rich,edit_file,21,25,5634,accepted,869,0,0,,none,0,,0,
+20,v4,rich_3676,rich,write_file,23,25,6980,accepted,539,0,0,,none,0,,0,
+20,v4,rich_3718,rich,write_file,6,30,10432,accepted,224,0,0,,none,0,,0,
+20,v4,rich_3718,rich,write_file,7,30,11632,accepted,328,0,0,,none,0,,0,
+20,v4,rich_3718,rich,edit_file,11,30,14378,accepted,340,0,0,,none,0,,0,
+20,v4,rich_3718,rich,write_file,13,30,5997,accepted,952,0,0,,none,0,,0,
+20,v4,rich_3718,rich,write_file,14,30,6351,accepted,3030,14,14,,none,0,,0,
+20,v4,rich_3718,rich,write_file,16,30,7725,accepted,658,0,0,,none,0,,0,
+20,v4,rich_3718,rich,write_file,18,30,8561,accepted,669,0,0,,none,0,,0,
+20,v4,rich_3718,rich,write_file,20,30,9374,accepted,848,0,0,,none,0,,0,
+20,v4,rich_3777,rich,edit_file,25,28,7659,accepted,654,0,0,,none,0,,0,
+20,v4,rich_3777,rich,write_file,26,28,9063,accepted,1267,0,0,,none,0,,0,
+20,v4,rich_3894,rich,edit_file,4,8,7525,accepted,410,0,0,,none,0,,0,
+20,v4,rich_3905,rich,write_file,5,31,9983,rejected,1095,3,2,filepath,backtick,0,filepath,0,changed edit call
+20,v4,rich_3905,rich,write_file,6,31,10679,accepted,1098,0,0,,none,0,,0,
+20,v4,rich_3905,rich,edit_file,8,31,11127,accepted,510,0,0,,none,0,,0,
+20,v4,rich_3905,rich,write_file,22,31,9171,accepted,747,0,0,,none,0,,0,
+20,v4,rich_4075,rich,edit_file,29,33,12592,other error,203,0,0,,none,0,,0,
+20,v4,rich_4075,rich,edit_file,30,33,13992,other error,218,0,0,,none,0,,0,
+20,v4,rich_4077,rich,write_file,5,26,6456,accepted,473,0,0,,none,0,,0,
+20,v4,rich_4077,rich,write_file,7,26,7099,accepted,522,0,0,,none,0,,0,
+20,v4,rich_4077,rich,write_file,9,26,7774,accepted,606,0,0,,none,0,,0,
+20,v4,rich_4077,rich,edit_file,16,26,11072,accepted,197,0,0,,none,0,,0,
+20,v4,rich_4077,rich,edit_file,19,26,12687,accepted,175,0,0,,none,0,,0,
+20,v4,rich_4079,rich,edit_file,12,15,8678,accepted,4243,38,38,,none,0,,0,
+30,v4,fastapi_11194,fastapi,write_file,7,20,6739,accepted,1540,0,0,,none,0,,0,
+30,v4,fastapi_11194,fastapi,edit_file,9,20,8750,rejected,1276,1,0,old_string,backtick,6,old_string,0,changed edit call
+30,v4,fastapi_11194,fastapi,edit_file,10,20,9740,accepted,1314,0,0,,none,0,,0,
+30,v4,fastapi_11194,fastapi,write_file,12,20,10642,accepted,992,0,0,,none,0,,0,
+30,v4,fastapi_11194,fastapi,edit_file,14,20,11190,accepted,224,0,0,,none,0,,0,
+30,v4,fastapi_14301,fastapi,edit_file,8,18,5877,accepted,300,0,0,,none,0,,0,
+30,v4,fastapi_14301,fastapi,write_file,11,18,9452,accepted,1300,0,0,,none,0,,0,
+30,v4,fastapi_14301,fastapi,edit_file,13,18,11437,accepted,300,0,0,,none,0,,0,
+30,v4,fastapi_14301,fastapi,edit_file,15,18,12672,accepted,300,0,0,,none,0,,0,
+30,v4,fastapi_14372,fastapi,edit_file,19,24,13146,accepted,699,0,0,,none,0,,0,
+30,v4,fastapi_14372,fastapi,edit_file,20,24,13674,accepted,132,0,0,,none,0,,0,
+30,v4,fastapi_14372,fastapi,edit_file,21,24,13937,accepted,479,4,4,,none,0,,0,
+30,v4,fastapi_14458,fastapi,write_file,8,25,8061,rejected,389,1,0,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14458,fastapi,write_file,9,25,9621,rejected,389,1,0,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14458,fastapi,write_file,10,25,9822,rejected,389,1,0,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14458,fastapi,write_file,11,25,10033,rejected,389,1,0,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14458,fastapi,write_file,12,25,10245,rejected,389,1,0,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14458,fastapi,write_file,13,25,10452,rejected,389,1,0,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14458,fastapi,write_file,14,25,10711,rejected,389,1,0,filepath,backtick,0,filepath,0,other command
+30,v4,fastapi_14458,fastapi,edit_file,18,25,11551,accepted,492,0,0,,none,0,,0,
+30,v4,fastapi_14458,fastapi,edit_file,19,25,12445,accepted,490,0,0,,none,0,,0,
+30,v4,fastapi_14458,fastapi,edit_file,20,25,12834,accepted,616,0,0,,none,0,,0,
+30,v4,fastapi_14463,fastapi,write_file,1,14,6734,accepted,950,0,0,,none,0,,0,
+30,v4,fastapi_14463,fastapi,edit_file,5,14,9189,accepted,102,0,0,,none,0,,0,
+30,v4,fastapi_14463,fastapi,edit_file,6,14,9547,accepted,302,0,0,,none,0,,0,
+30,v4,fastapi_14616,fastapi,edit_file,25,29,5229,accepted,207,0,0,,none,0,,0,
+30,v4,fastapi_14616,fastapi,edit_file,26,29,5582,accepted,404,0,0,,none,0,,0,
+30,v4,fastapi_14616,fastapi,write_file,27,29,5947,accepted,888,0,0,,none,0,,0,
+30,v4,fastapi_14786,fastapi,write_file,2,13,4623,rejected,1285,3,2,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14786,fastapi,write_file,3,13,5337,rejected,1285,3,2,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14786,fastapi,write_file,4,13,5752,rejected,1285,3,2,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14786,fastapi,write_file,5,13,6176,rejected,1285,3,2,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14786,fastapi,write_file,6,13,6608,rejected,1285,3,2,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14786,fastapi,write_file,7,13,7096,rejected,1285,3,2,filepath,backtick,0,filepath,0,identical resend
+30,v4,fastapi_14786,fastapi,write_file,8,13,7601,rejected,1285,3,2,filepath,backtick,0,filepath,0,other command
+30,v4,fastapi_14786,fastapi,edit_file,11,13,8615,accepted,109,0,0,,none,0,,0,
+30,v4,fastapi_14873,fastapi,write_file,18,29,9670,accepted,601,0,0,,none,0,,0,
+30,v4,fastapi_14873,fastapi,edit_file,20,29,11628,accepted,188,0,0,,none,0,,0,
+30,v4,fastapi_14873,fastapi,edit_file,27,29,14837,accepted,2480,0,0,,none,0,,0,
+30,v4,fastapi_15589,fastapi,write_file,6,25,6551,accepted,1860,0,0,,none,0,,0,
+30,v4,fastapi_15589,fastapi,write_file,8,25,8396,accepted,2046,0,0,,none,0,,0,
+30,v4,fastapi_15589,fastapi,write_file,10,25,9355,accepted,262,0,0,,none,0,,0,
+30,v4,fastapi_15589,fastapi,edit_file,18,25,7413,rejected,470,1,0,old_string,backtick,2,old_string,0,changed edit call
+30,v4,fastapi_15589,fastapi,edit_file,19,25,7618,accepted,484,0,0,,none,0,,0,
+30,v4,fastapi_5077,fastapi,write_file,6,29,9653,accepted,1025,0,0,,none,0,,0,
+30,v4,fastapi_5077,fastapi,write_file,8,29,11086,accepted,1853,0,0,,none,0,,0,
+30,v4,fastapi_5077,fastapi,write_file,9,29,11720,accepted,1724,0,0,,none,0,,0,
+30,v4,fastapi_5077,fastapi,edit_file,24,29,10116,accepted,289,0,0,,none,0,,0,
+30,v4,fastapi_5077,fastapi,edit_file,25,29,11285,accepted,421,0,0,,none,0,,0,
+30,v4,fastapi_5077,fastapi,write_file,27,29,11887,accepted,1373,0,0,,none,0,,0,
+30,v4,fastapi_5624,fastapi,write_file,8,17,11999,accepted,1373,0,0,,none,0,,0,
+30,v4,fastapi_5624,fastapi,edit_file,10,17,13385,accepted,624,0,0,,none,0,,0,
+30,v4,fastapi_5624,fastapi,edit_file,12,17,14429,accepted,194,0,0,,none,0,,0,
+30,v4,fastapi_9425,fastapi,write_file,12,28,9988,accepted,427,0,0,,none,0,,0,
+30,v4,fastapi_9425,fastapi,edit_file,14,28,10532,accepted,203,0,0,,none,0,,0,
+30,v4,fastapi_9425,fastapi,edit_file,16,28,11638,accepted,218,0,0,,none,0,,0,
+30,v4,fastapi_9425,fastapi,edit_file,18,28,12072,accepted,464,0,0,,none,0,,0,
+30,v4,fastapi_9555,fastapi,write_file,6,11,9729,accepted,1700,0,0,,none,0,,0,
+30,v4,fastapi_9555,fastapi,edit_file,8,11,13018,accepted,1891,0,0,,none,0,,0,
+30,v4,fastapi_9753,fastapi,edit_file,11,26,12644,accepted,285,0,0,,none,0,,0,
+30,v4,fastapi_9753,fastapi,edit_file,12,26,13657,accepted,516,0,0,,none,0,,0,
+30,v4,fastapi_9753,fastapi,edit_file,13,26,14058,accepted,250,0,0,,none,0,,0,
+30,v4,fastapi_9753,fastapi,edit_file,14,26,14405,accepted,761,0,0,,none,0,,0,
+30,v4,fastapi_9753,fastapi,edit_file,15,26,4452,other error,777,0,0,,none,0,,0,
+30,v4,fastapi_9753,fastapi,edit_file,20,26,5693,accepted,1041,0,0,,none,0,,0,
+30,v4,fastapi_9753,fastapi,write_file,21,26,6551,accepted,1785,0,0,,none,0,,0,
+30,v4,rich_2725,rich,edit_file,14,30,11298,accepted,301,0,0,,none,0,,0,
+30,v4,rich_2725,rich,write_file,15,30,13674,accepted,1283,0,0,,none,0,,0,
+30,v4,rich_2725,rich,edit_file,17,30,14558,other error,171,0,0,,none,0,,0,
+30,v4,rich_2725,rich,write_file,18,30,3717,accepted,1040,0,0,,none,0,,0,
+30,v4,rich_2725,rich,edit_file,29,30,10420,other error,231,0,0,,none,0,,0,
+30,v4,rich_3006,rich,write_file,13,26,7414,accepted,780,0,0,,none,0,,0,
+30,v4,rich_3006,rich,edit_file,19,26,9890,accepted,152,0,0,,none,0,,0,
+30,v4,rich_3006,rich,write_file,21,26,10459,accepted,834,0,0,,none,0,,0,
+30,v4,rich_3006,rich,write_file,23,26,10980,accepted,227,0,0,,none,0,,0,
+30,v4,rich_3043,rich,edit_file,4,18,6056,accepted,764,0,0,,none,0,,0,
+30,v4,rich_3043,rich,edit_file,9,18,11497,accepted,764,0,0,,none,0,,0,
+30,v4,rich_3043,rich,edit_file,15,18,10728,other error,704,0,0,,none,0,,0,
+30,v4,rich_3043,rich,edit_file,17,18,12298,accepted,708,0,0,,none,0,,0,
+30,v4,rich_3063,rich,edit_file,30,34,10822,rejected,272,1,0,old_string,backtick,0,old_string,0,identical resend
+30,v4,rich_3063,rich,edit_file,31,34,11852,rejected,272,1,0,old_string,backtick,0,old_string,0,identical resend
+30,v4,rich_3063,rich,edit_file,32,34,12029,rejected,272,1,0,old_string,backtick,0,old_string,0,here-doc script
+30,v4,rich_3067,rich,write_file,7,20,8585,accepted,650,0,0,,none,0,,0,
+30,v4,rich_3067,rich,write_file,10,20,11182,accepted,708,0,0,,none,0,,0,
+30,v4,rich_3067,rich,edit_file,12,20,11775,rejected,198,3,2,old_string,backtick,2,old_string,0,identical resend
+30,v4,rich_3067,rich,edit_file,13,20,12094,rejected,198,3,2,old_string,backtick,2,old_string,0,here-doc script
+30,v4,rich_3067,rich,write_file,16,20,12780,accepted,708,0,0,,none,0,,0,
+30,v4,rich_3278,rich,write_file,3,14,7885,accepted,356,0,0,,none,0,,0,
+30,v4,rich_3278,rich,write_file,5,14,8547,accepted,320,0,0,,none,0,,0,
+30,v4,rich_3278,rich,edit_file,7,14,9007,accepted,193,0,0,,none,0,,0,
+30,v4,rich_3454,rich,write_file,4,31,8944,accepted,307,0,0,,none,0,,0,
+30,v4,rich_3454,rich,edit_file,6,31,9532,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+30,v4,rich_3454,rich,edit_file,7,31,9819,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+30,v4,rich_3454,rich,edit_file,8,31,10025,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+30,v4,rich_3454,rich,edit_file,9,31,10262,rejected,200,3,2,old_string,backtick,2,old_string,0,here-doc script
+30,v4,rich_3454,rich,edit_file,11,31,10768,rejected,198,3,2,old_string,backtick,2,old_string,0,identical resend
+30,v4,rich_3454,rich,edit_file,12,31,11335,rejected,198,3,2,old_string,backtick,2,old_string,0,here-doc script
+30,v4,rich_3454,rich,edit_file,15,31,12320,rejected,293,1,0,old_string,backtick,1,old_string,0,here-doc script
+30,v4,rich_3470,rich,edit_file,29,29,4430,other error,275,0,0,,none,0,,0,
+30,v4,rich_3471,rich,write_file,7,22,11776,accepted,676,0,0,,none,0,,0,
+30,v4,rich_3471,rich,write_file,9,22,12288,accepted,520,0,0,,none,0,,0,
+30,v4,rich_3471,rich,edit_file,11,22,13087,accepted,594,0,0,,none,0,,0,
+30,v4,rich_3518,rich,edit_file,11,20,13478,accepted,157,0,0,,none,0,,0,
+30,v4,rich_3518,rich,write_file,12,20,13732,accepted,1018,0,0,,none,0,,0,
+30,v4,rich_3518,rich,edit_file,14,20,14215,accepted,157,0,0,,none,0,,0,
+30,v4,rich_3518,rich,edit_file,16,20,3424,accepted,157,0,0,,none,0,,0,
+30,v4,rich_3676,rich,edit_file,16,29,12503,accepted,435,0,0,,none,0,,0,
+30,v4,rich_3676,rich,edit_file,17,29,13335,accepted,583,0,0,,none,0,,0,
+30,v4,rich_3676,rich,edit_file,18,29,13731,accepted,497,0,0,,none,0,,0,
+30,v4,rich_3676,rich,write_file,19,29,14993,accepted,504,0,0,,none,0,,0,
+30,v4,rich_3676,rich,edit_file,22,29,4804,accepted,850,0,0,,none,0,,0,
+30,v4,rich_3676,rich,edit_file,27,29,7612,accepted,721,0,0,,none,0,,0,
+30,v4,rich_3676,rich,edit_file,28,29,8352,accepted,725,0,0,,none,0,,0,
+30,v4,rich_3718,rich,edit_file,7,10,11613,accepted,221,0,0,,none,0,,0,
+30,v4,rich_3718,rich,edit_file,8,10,12138,accepted,233,0,0,,none,0,,0,
+30,v4,rich_3777,rich,edit_file,21,26,4206,other error,409,0,0,,none,0,,0,
+30,v4,rich_3777,rich,edit_file,23,26,4726,accepted,464,0,0,,none,0,,0,
+30,v4,rich_3777,rich,write_file,24,26,5369,accepted,1893,0,0,,none,0,,0,
+30,v4,rich_3894,rich,edit_file,4,8,7226,accepted,332,0,0,,none,0,,0,
+30,v4,rich_3905,rich,write_file,4,12,8079,accepted,717,0,0,,none,0,,0,
+30,v4,rich_3905,rich,edit_file,6,12,8939,accepted,491,0,0,,none,0,,0,
+30,v4,rich_4075,rich,edit_file,29,33,10556,rejected,131,1,0,old_string,backtick,1,old_string,0,identical resend
+30,v4,rich_4075,rich,edit_file,30,33,11073,rejected,131,1,0,old_string,backtick,1,old_string,0,identical resend
+30,v4,rich_4075,rich,edit_file,31,33,11295,rejected,131,1,0,old_string,backtick,1,old_string,0,changed edit call
+30,v4,rich_4075,rich,edit_file,32,33,11463,other error,152,0,0,,none,0,,0,
+30,v4,rich_4077,rich,edit_file,11,21,9764,accepted,268,0,0,,none,0,,0,
+30,v4,rich_4079,rich,write_file,20,32,12285,accepted,262,4,4,,none,0,,0,
+30,v4,rich_4079,rich,edit_file,31,32,7459,other error,524,0,0,,none,0,,0,
+32,v4,fastapi_11194,fastapi,write_file,17,28,9703,accepted,1450,0,0,,none,0,,0,
+32,v4,fastapi_11194,fastapi,edit_file,19,28,11015,rejected,941,1,0,old_string,backtick,3,old_string,0,changed edit call
+32,v4,fastapi_11194,fastapi,edit_file,20,28,12270,accepted,1084,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,edit_file,9,33,8577,accepted,325,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,write_file,10,33,8919,accepted,1298,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,edit_file,12,33,9964,rejected,134,1,0,old_string,backtick,0,old_string,0,changed edit call
+32,v4,fastapi_14301,fastapi,write_file,13,33,10131,accepted,1022,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,write_file,15,33,10585,accepted,1282,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,write_file,17,33,11174,accepted,1427,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,write_file,20,33,13189,accepted,1422,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,write_file,22,33,5352,accepted,1440,0,0,,none,0,,0,
+32,v4,fastapi_14301,fastapi,edit_file,29,33,9543,rejected,865,1,0,old_string,backtick,7,old_string,0,identical resend
+32,v4,fastapi_14301,fastapi,edit_file,30,33,10237,rejected,865,1,0,old_string,backtick,7,old_string,0,identical resend
+32,v4,fastapi_14301,fastapi,edit_file,31,33,10626,rejected,865,1,0,old_string,backtick,7,old_string,0,here-doc script
+32,v4,fastapi_14372,fastapi,edit_file,10,14,8542,accepted,768,0,0,,none,0,,0,
+32,v4,fastapi_14458,fastapi,edit_file,8,15,9527,accepted,685,0,0,,none,0,,0,
+32,v4,fastapi_14458,fastapi,edit_file,9,15,12015,accepted,681,0,0,,none,0,,0,
+32,v4,fastapi_14458,fastapi,edit_file,10,15,12473,accepted,661,0,0,,none,0,,0,
+32,v4,fastapi_14458,fastapi,write_file,11,15,12910,accepted,2229,0,0,,none,0,,0,
+32,v4,fastapi_14463,fastapi,write_file,1,13,6734,accepted,950,0,0,,none,0,,0,
+32,v4,fastapi_14463,fastapi,edit_file,6,13,10573,accepted,132,0,0,,none,0,,0,
+32,v4,fastapi_14463,fastapi,edit_file,7,13,10857,accepted,308,0,0,,none,0,,0,
+32,v4,fastapi_14616,fastapi,write_file,9,30,8504,accepted,820,0,0,,none,0,,0,
+32,v4,fastapi_14616,fastapi,write_file,11,30,9884,accepted,1033,0,0,,none,0,,0,
+32,v4,fastapi_14616,fastapi,write_file,13,30,10542,accepted,317,0,0,,none,0,,0,
+32,v4,fastapi_14616,fastapi,edit_file,18,30,12838,accepted,207,0,0,,none,0,,0,
+32,v4,fastapi_14616,fastapi,edit_file,19,30,13196,accepted,406,0,0,,none,0,,0,
+32,v4,fastapi_14616,fastapi,write_file,22,30,14153,accepted,903,0,0,,none,0,,0,
+32,v4,fastapi_14786,fastapi,write_file,2,9,4618,accepted,1185,0,0,,none,0,,0,
+32,v4,fastapi_14786,fastapi,edit_file,4,9,5740,accepted,109,0,0,,none,0,,0,
+32,v4,fastapi_14873,fastapi,write_file,16,27,8843,accepted,846,0,0,,none,0,,0,
+32,v4,fastapi_14873,fastapi,edit_file,19,27,10996,accepted,120,0,0,,none,0,,0,
+32,v4,fastapi_14873,fastapi,edit_file,21,27,11479,accepted,2482,0,0,,none,0,,0,
+32,v4,fastapi_15589,fastapi,edit_file,14,24,14680,rejected,569,1,0,old_string,backtick,2,old_string,0,here-doc script
+32,v4,fastapi_15589,fastapi,write_file,16,24,4073,accepted,2128,0,0,,none,0,,0,
+32,v4,fastapi_5077,fastapi,write_file,5,18,8412,accepted,801,0,0,,none,0,,0,
+32,v4,fastapi_5077,fastapi,write_file,7,18,9916,accepted,193,0,0,,none,0,,0,
+32,v4,fastapi_5077,fastapi,write_file,8,18,10065,accepted,668,0,0,,none,0,,0,
+32,v4,fastapi_5077,fastapi,write_file,10,18,10437,accepted,704,0,0,,none,0,,0,
+32,v4,fastapi_5077,fastapi,edit_file,13,18,14627,accepted,1232,0,0,,none,0,,0,
+32,v4,fastapi_5077,fastapi,edit_file,14,18,7640,accepted,831,0,0,,none,0,,0,
+32,v4,fastapi_5077,fastapi,edit_file,15,18,8099,accepted,737,0,0,,none,0,,0,
+32,v4,fastapi_5624,fastapi,edit_file,9,12,13271,accepted,206,0,0,,none,0,,0,
+32,v4,fastapi_9425,fastapi,edit_file,12,19,11520,accepted,749,0,0,,none,0,,0,
+32,v4,fastapi_9425,fastapi,write_file,15,19,13275,accepted,871,0,0,,none,0,,0,
+32,v4,fastapi_9425,fastapi,write_file,17,19,14015,accepted,779,0,0,,none,0,,0,
+32,v4,fastapi_9555,fastapi,write_file,6,15,9584,accepted,1780,0,0,,none,0,,0,
+32,v4,fastapi_9555,fastapi,edit_file,8,15,12170,accepted,117,0,0,,none,0,,0,
+32,v4,fastapi_9555,fastapi,edit_file,10,15,16210,accepted,1891,0,0,,none,0,,0,
+32,v4,fastapi_9753,fastapi,edit_file,15,31,11877,rejected,165,1,0,old_string,backtick,0,old_string,0,identical resend
+32,v4,fastapi_9753,fastapi,edit_file,16,31,12022,rejected,165,1,0,old_string,backtick,0,old_string,0,identical resend
+32,v4,fastapi_9753,fastapi,edit_file,17,31,12164,rejected,165,1,0,old_string,backtick,0,old_string,0,identical resend
+32,v4,fastapi_9753,fastapi,edit_file,18,31,12298,rejected,165,1,0,old_string,backtick,0,old_string,0,identical resend
+32,v4,fastapi_9753,fastapi,edit_file,19,31,12449,rejected,165,1,0,old_string,backtick,0,old_string,0,identical resend
+32,v4,fastapi_9753,fastapi,edit_file,20,31,12613,rejected,165,1,0,old_string,backtick,0,old_string,0,identical resend
+32,v4,fastapi_9753,fastapi,edit_file,21,31,12845,rejected,165,1,0,old_string,backtick,0,old_string,0,here-doc script
+32,v4,fastapi_9753,fastapi,edit_file,23,31,13172,rejected,557,1,0,old_string,backtick,2,old_string,0,here-doc script
+32,v4,rich_2725,rich,edit_file,13,23,7324,other error,201,0,0,,none,0,,0,
+32,v4,rich_2725,rich,edit_file,21,23,9950,accepted,217,0,0,,none,0,,0,
+32,v4,rich_3006,rich,write_file,5,28,5386,accepted,385,0,0,,none,0,,0,
+32,v4,rich_3006,rich,write_file,10,28,7417,accepted,495,0,0,,none,0,,0,
+32,v4,rich_3006,rich,write_file,12,28,8209,accepted,430,0,0,,none,0,,0,
+32,v4,rich_3006,rich,write_file,15,28,8992,accepted,407,0,0,,none,0,,0,
+32,v4,rich_3006,rich,edit_file,17,28,9467,accepted,152,0,0,,none,0,,0,
+32,v4,rich_3006,rich,write_file,24,28,13139,accepted,300,0,0,,none,0,,0,
+32,v4,rich_3043,rich,edit_file,8,19,9006,accepted,768,0,0,,none,0,,0,
+32,v4,rich_3043,rich,write_file,11,19,13479,accepted,324,0,0,,none,0,,0,
+32,v4,rich_3063,rich,write_file,5,30,7168,accepted,233,0,0,,none,0,,0,
+32,v4,rich_3063,rich,write_file,9,30,11227,accepted,228,0,0,,none,0,,0,
+32,v4,rich_3063,rich,write_file,11,30,11622,accepted,194,0,0,,none,0,,0,
+32,v4,rich_3063,rich,write_file,13,30,12012,accepted,193,0,0,,none,0,,0,
+32,v4,rich_3063,rich,write_file,16,30,13609,accepted,291,0,0,,none,0,,0,
+32,v4,rich_3063,rich,edit_file,29,30,12504,other error,681,0,0,,none,0,,0,
+32,v4,rich_3067,rich,write_file,7,32,11547,accepted,801,0,0,,none,0,,0,
+32,v4,rich_3067,rich,edit_file,9,32,11992,rejected,218,2,2,old_string,double quote,2,old_string,0,identical resend
+32,v4,rich_3067,rich,edit_file,10,32,12342,rejected,218,2,2,old_string,double quote,2,old_string,0,read or search
+32,v4,rich_3067,rich,edit_file,12,32,13022,accepted,212,2,2,,none,0,,0,
+32,v4,rich_3067,rich,write_file,18,32,7430,accepted,592,0,0,,none,0,,0,
+32,v4,rich_3067,rich,write_file,21,32,9074,accepted,277,1,1,,none,0,,0,
+32,v4,rich_3067,rich,write_file,25,32,12261,accepted,278,1,1,,none,0,,0,
+32,v4,rich_3067,rich,write_file,27,32,12744,accepted,390,1,1,,none,0,,0,
+32,v4,rich_3067,rich,write_file,29,32,4828,accepted,390,1,1,,none,0,,0,
+32,v4,rich_3067,rich,write_file,31,32,5212,other error,388,1,1,,none,0,,0,
+32,v4,rich_3278,rich,write_file,4,24,8292,rejected,137,0,0,filepath,other,0,filepath,0,identical resend
+32,v4,rich_3278,rich,write_file,5,24,9726,rejected,137,0,0,filepath,other,0,filepath,0,identical resend
+32,v4,rich_3278,rich,write_file,6,24,9864,rejected,137,0,0,filepath,other,0,filepath,0,here-doc script
+32,v4,rich_3278,rich,edit_file,18,24,14404,rejected,110,0,0,old_string,double quote,1,old_string,0,changed edit call
+32,v4,rich_3278,rich,edit_file,19,24,3715,other error,196,0,0,,none,0,,0,
+32,v4,rich_3454,rich,write_file,4,18,8859,accepted,216,0,0,,none,0,,0,
+32,v4,rich_3454,rich,edit_file,6,18,9117,rejected,200,3,2,old_string,backtick,2,old_string,0,identical resend
+32,v4,rich_3454,rich,edit_file,7,18,9391,rejected,200,3,2,old_string,backtick,2,old_string,0,here-doc script
+32,v4,rich_3454,rich,edit_file,12,18,11161,rejected,333,1,0,old_string,backtick,2,old_string,0,here-doc script
+32,v4,rich_3470,rich,edit_file,21,26,14111,accepted,347,0,0,,none,0,,0,
+32,v4,rich_3470,rich,edit_file,22,26,16403,rejected,734,0,0,old_string,double quote,1,old_string,0,changed edit call
+32,v4,rich_3470,rich,edit_file,23,26,7428,accepted,760,0,0,,none,0,,0,
+32,v4,rich_3471,rich,edit_file,26,28,8484,accepted,594,0,0,,none,0,,0,
+32,v4,rich_3506,rich,write_file,3,30,7899,accepted,592,0,0,,none,0,,0,
+32,v4,rich_3506,rich,edit_file,21,30,12737,rejected,750,1,0,old_string,backtick,4,old_string,1,changed edit call
+32,v4,rich_3506,rich,edit_file,22,30,14792,accepted,449,0,0,,none,0,,0,
+32,v4,rich_3506,rich,edit_file,23,30,5915,accepted,780,0,0,,none,0,,0,
+32,v4,rich_3506,rich,edit_file,29,30,10045,accepted,2236,0,0,,none,0,,0,
+32,v4,rich_3518,rich,write_file,10,19,9989,accepted,431,0,0,,none,0,,0,
+32,v4,rich_3518,rich,edit_file,12,19,10940,rejected,351,1,0,old_string,backtick,1,old_string,0,identical resend
+32,v4,rich_3518,rich,edit_file,13,19,11126,rejected,351,1,0,old_string,backtick,1,old_string,0,changed edit call
+32,v4,rich_3518,rich,edit_file,14,19,11318,accepted,487,0,0,,none,0,,0,
+32,v4,rich_3676,rich,edit_file,17,29,13911,accepted,435,0,0,,none,0,,0,
+32,v4,rich_3676,rich,edit_file,19,29,3843,accepted,460,0,0,,none,0,,0,
+32,v4,rich_3676,rich,edit_file,22,29,4997,accepted,546,0,0,,none,0,,0,
+32,v4,rich_3676,rich,write_file,23,29,6250,accepted,459,0,0,,none,0,,0,
+32,v4,rich_3676,rich,write_file,25,29,7247,accepted,471,0,0,,none,0,,0,
+32,v4,rich_3676,rich,write_file,27,29,8400,accepted,545,0,0,,none,0,,0,
+32,v4,rich_3718,rich,write_file,3,14,7140,accepted,241,0,0,,none,0,,0,
+32,v4,rich_3718,rich,write_file,4,14,8743,accepted,340,0,0,,none,0,,0,
+32,v4,rich_3718,rich,edit_file,6,14,9225,accepted,287,0,0,,none,0,,0,
+32,v4,rich_3718,rich,edit_file,7,14,9953,accepted,311,0,0,,none,0,,0,
+32,v4,rich_3718,rich,write_file,9,14,10504,accepted,361,0,0,,none,0,,0,
+32,v4,rich_3777,rich,edit_file,17,23,10731,accepted,654,0,0,,none,0,,0,
+32,v4,rich_3777,rich,edit_file,18,23,11539,accepted,202,0,0,,none,0,,0,
+32,v4,rich_3777,rich,write_file,19,23,11837,accepted,1830,0,0,,none,0,,0,
+32,v4,rich_3894,rich,edit_file,5,12,7252,accepted,332,0,0,,none,0,,0,
+32,v4,rich_3905,rich,write_file,5,19,10043,rejected,1110,3,2,filepath,backtick,0,filepath,0,changed edit call
+32,v4,rich_3905,rich,write_file,6,19,10748,accepted,1113,0,0,,none,0,,0,
+32,v4,rich_3905,rich,edit_file,8,19,11192,accepted,510,0,0,,none,0,,0,
+32,v4,rich_4075,rich,edit_file,30,31,6107,other error,175,0,0,,none,0,,0,
+32,v4,rich_4077,rich,write_file,5,21,6906,rejected,542,0,0,filepath,double quote,0,filepath,0,identical resend
+32,v4,rich_4077,rich,write_file,6,21,7558,rejected,542,0,0,filepath,double quote,0,filepath,0,identical resend
+32,v4,rich_4077,rich,write_file,7,21,7808,rejected,542,0,0,filepath,double quote,0,filepath,0,identical resend
+32,v4,rich_4077,rich,write_file,8,21,8065,rejected,542,0,0,filepath,double quote,0,filepath,0,changed edit call
+32,v4,rich_4077,rich,write_file,9,21,8311,rejected,542,1,0,filepath,backtick,0,filepath,0,identical resend
+32,v4,rich_4077,rich,write_file,10,21,8618,rejected,542,1,0,filepath,backtick,0,filepath,0,other command
+32,v4,rich_4077,rich,edit_file,15,21,10571,accepted,269,0,0,,none,0,,0,
+32,v4,rich_4079,rich,write_file,16,30,7011,accepted,233,2,2,,none,0,,0,
+32,v4,rich_4079,rich,write_file,18,30,8262,accepted,233,2,2,,none,0,,0,
+32,v4,rich_4079,rich,write_file,20,30,9118,accepted,246,2,2,,none,0,,0,
+32,v4,rich_4079,rich,edit_file,29,30,6690,other error,424,0,0,,none,0,,0,

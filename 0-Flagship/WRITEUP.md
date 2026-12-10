@@ -9,7 +9,8 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 - **The result:** 11th of 7,142 on the [private leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard), score 0.20, gold medal. The agent is W. E. Henao's public [Budget-Fit](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent) with four small edits of mine (v4).
 - **The edits show in the logs.** v4 made no model call over 4,096 generated tokens in any of three runs; Budget-Fit made 6 to 10 per run.
 - **The score does not show them.** Budget-Fit solved 23, 22 and 20 of 34 tasks; v4 solved 24, 22 and 24 (sign test over tasks, p = 0.79).
-- **A rule I wrote for one failure became a habit.** The edit fallback was used 158 times, 132 of them with no failed edit before it.
+- **Gemma 4's edit calls break in one specific way.** The model closes each string argument with a special token. When that token is missing, most often with a backtick in its place, the next parameter's name is swallowed as text and the call is rejected: 190 of 194 rejected edit and write calls show this.
+- **The fallback rule fired on its trigger.** v4's here-document scripts edited a file 17 times, 16 of them after a rejected edit of that file. It did not stop the model from resending rejected calls unchanged: 41 of 73.
 - **The next question is bigger than the competition:** how Gemma 4 calls tools matters for what is built on it, including MedGemma 2.
 
 ![G01 · One gold medal, read through its logs](figures/g01_at_a_glance.png)
@@ -26,14 +27,16 @@ Open weights, open licences and this competition boosted my skills. I learned fa
 
 ![G02 · From logs to edits to a test](figures/g02_study_flow.png)
 
-Budget-Fit gave my agent a stable base. 89% of v4's prompt text is Henao's, and Budget-Fit is itself built on the hosts' sample submission. Signals measured across my runs then suggested the edits.
+Budget-Fit gave my agent a stable base. 89% of v4's prompt text is Henao's, and Budget-Fit is itself built on the hosts' sample submission.
+
+On 10 October I ran my own agent, v3, and Budget-Fit side by side on the same 34 tasks (runs 18 and 19). v3 solved 21 tasks and Budget-Fit 23. Budget-Fit made 8 model calls over 4,096 generated tokens and stopped at its 8-minute cap on 6 tasks; v3, with a 2,048-token thinking budget, made none. The two agents differed in prompt, limits and time cap at once, so the pair could not say which setting mattered. I therefore kept Budget-Fit whole and changed four things.
 
 | Setting | Budget-Fit | v4 | Basis in earlier runs |
 |---|---|---|---|
 | thinking budget | 4,096 tokens | 2,048 tokens | measured |
 | output limit | 8,192 tokens | 6,144 tokens | arithmetic |
 | rule on documentation examples | original | reworded | none |
-| fallback rule for garbled edit calls | absent | present | measured |
+| fallback rule for rejected edit calls | absent | present | measured |
 
 The output limit follows from the thinking budget and the 32,768-token context, not from a measured failure. The reworded documentation rule has no measured basis, and no task in my test set touches documentation files.
 
@@ -41,27 +44,76 @@ To test what the edits did, I reran both agents unchanged, three times each, on 
 
 ## 3 · An edit aimed at a measured failure
 
-Gemma 4 sometimes sends tool arguments that are missing or garbled, so the call never runs. Other teams reported it too ([discussion 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)). The failure is concentrated in one place.
+Gemma 4 sometimes sends an edit call the harness cannot run, because a required argument never arrives. The harness answers "mandatory input parameters are not present", and nothing is edited. Other teams reported the same failure ([discussion 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)). Across all my coded 31B runs, 539 of 1,759 `edit_file` calls were rejected this way. Shell commands were not: 0 of 2,316 `run_command` calls up to v4's first run (runs 03 to 19).
 
-![K06 · Which tools fail, and how](figures/k06_failures_by_tool_and_model.png)
+| Agent, October pair | Run | `edit_file` calls | Rejected |
+|---|---|---|---|
+| v3 | run 18 | 78 calls | 30 calls |
+| Budget-Fit | run 19 | 69 calls | 7 calls |
 
-On 31B, across all coded runs, about 3 in 10 edit calls had their arguments rejected. Shell commands had none. Counted over the runs up to v4's first run (runs 03 to 19):
+Run 8, at temperature 1.0, had 60 of its 61 edit calls rejected.
 
-| Tool | Calls | Arguments rejected |
+**How a call breaks.** Gemma 4 writes a tool call as text in a fixed format: `call:edit_file{filepath:<|"|>…<|"|>,new_string:<|"|>…<|"|>,old_string:<|"|>…<|"|>}`. The parameters come in alphabetical order, and every string is opened and closed by one special token, `<|"|>`. In a rejected call, one string's closing token is missing. The string then runs on to the next `<|"|>`, which is meant to open the next parameter, and takes that parameter's name in as text. What follows is read outside any string. In 95 rejected calls it was cut into stray parameter names made of code, and the swallowed parameter never arrived. `new_string` comes just before `old_string`, so `old_string` is the parameter most often lost.
+
+![K10 · How a Gemma 4 edit call is rejected](figures/k10_how_an_edit_call_breaks.png)
+
+| Edit and write calls, runs 18-20 and 29-32 | Rejected | Accepted |
 |---|---|---|
-| `edit_file`, all runs | 421 calls | 204 calls |
-| `edit_file`, without run 8 | 360 calls | 144 calls |
-| `run_command` | 2,316 calls | 0 calls |
+| calls | 194 calls | 687 calls |
+| a parameter's name inside another parameter's text | 190 calls | 1 call |
+| stray parameter names made of code | 95 calls | 0 calls |
+| the `<\|"\|>` token itself inside the text | 12 calls | 0 calls |
 
-Run 8 is shown apart because it ran at temperature 1.0 and 60 of its 61 edit calls were rejected. These counts come from a coding of every tool call that I made after the competition; the October decision rested on the same run records.
+| Rejected calls: character just before the swallowed name | Calls |
+|---|---|
+| backtick | 143 calls |
+| double quote | 28 calls |
+| other | 19 calls |
+| no swallowed name found | 4 calls |
 
-The fallback rule follows directly: if an edit call is rejected, make the change through `run_command` with a short Python script.
+| Rejected calls: required parameter absent | Calls |
+|---|---|
+| `old_string` | 148 calls |
+| `filepath` | 45 calls |
+| `new_string` | 2 calls |
+
+One call lacked two parameters. `write_file` takes `content` before `filepath`, and 43 of its 45 rejected calls lost `filepath` the same way.
+
+**Which calls break.** The backtick that stands where the closing token belongs is counted only as that marker. Apart from it, code that holds backticks of its own was rejected far more often, in every agent, repository and context band I checked.
+
+![K11 · What goes with rejected calls](figures/k11_what_goes_with_rejected_calls.png)
+
+| Group | Code with a backtick: rejected | Code with a backtick: calls | Code without: rejected | Code without: calls |
+|---|---|---|---|---|
+| all | 61 calls | 89 calls | 133 calls | 792 calls |
+| v3 | 6 calls | 9 calls | 32 calls | 71 calls |
+| Budget-Fit | 29 calls | 40 calls | 54 calls | 384 calls |
+| v4 | 26 calls | 40 calls | 47 calls | 337 calls |
+| fastapi | 15 calls | 20 calls | 91 calls | 415 calls |
+| rich | 46 calls | 69 calls | 42 calls | 377 calls |
+| context under 8,750 tokens | 25 calls | 34 calls | 49 calls | 259 calls |
+| context 8,750 to 11,631 tokens | 23 calls | 32 calls | 32 calls | 262 calls |
+| context 11,632 tokens or more | 13 calls | 23 calls | 52 calls | 271 calls |
+
+Within the 30 task-runs that held both kinds of call, 58 of 76 calls with a backtick and 44 of 122 without one were rejected. Context and the point in the task made little difference to edit calls: 74 of 293, 55 of 294 and 65 of 294 rejected by context band, 92 of 338 in the first half of a task and 102 of 543 in the second.
+
+Two things these counts cannot separate:
+- **Length of the code.** A rejected call loses part of its text, so its length is measured after the failure.
+- **Sampling.** Budget-Fit's three identical reruns had 7 of 121, 17 of 133 and 59 of 170 calls rejected.
+
+All of this is an association found after the runs, not a test.
+
+**The rule.** v4 adds one rule to Budget-Fit's prompt, quoted in full:
+
+> If `edit_file` or `write_file` is rejected because a parameter is missing, or a path suddenly contains code, the arguments were garbled by quotes, backslashes or backticks in the text. Do not resend the same call. Make that change with `run_command` instead: a short Python script passed through a here-document (`python3 - <<'EOF'` ... `EOF`) that reads the file, checks that the old text occurs exactly once, replaces it and writes the file back.
+
+I wrote it from the October records, before I knew the mechanism above. A shell command carries its text in a single argument, and shell calls were never rejected.
 
 Notebooks for these runs: [run 8](https://www.kaggle.com/code/habanwer/gemma4-deva-l2b) · [run 18](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3) · [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
 
 ## 4 · A smaller thinking budget
 
-Thinking costs time. In an early run with a 2,048-token thinking budget, 8 of 10 tasks hit my 5-minute cap; the run before it, with thinking off, had 1 of 10. In October, Budget-Fit at 4,096 tokens made 8 calls over 4,096 generated tokens, and my 2,048-token agent made none. So v4 halved Budget-Fit's thinking budget and lowered the output limit with it.
+Thinking costs time. In an early run with a 2,048-token thinking budget, 8 of 10 tasks hit my 5-minute cap; the run before it, with thinking off, had 1 of 10. In October, Budget-Fit at 4,096 tokens made 8 calls over 4,096 generated tokens, and my 2,048-token agent made none. Another team's local study pointed the same way ([discussion 746250](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/746250)): with a 60-minute cap per task, it solved 50 of 129 tasks at a 2,048-token budget and 48 at 4,096. So v4 halved Budget-Fit's thinking budget and lowered the output limit with it. v4's own `configs/sampling.yaml` records these reasons: the October pair and that study.
 
 ![C03 · Tokens generated per model call](../1-Core/figures/c03_tokens_per_call.png)
 
@@ -69,7 +121,8 @@ Thinking costs time. In an early run with a 2,048-token thinking budget, 8 of 10
 |---|---|---|---|---|---|---|
 | calls over 4,096 tokens | 8 calls | 6 calls | 10 calls | 0 calls | 0 calls | 0 calls |
 | stopped at the 8-minute cap | 6 tasks | 2 tasks | 5 tasks | 2 tasks | 2 tasks | 2 tasks |
-| fallback uses | 0 uses | 0 uses | 0 uses | 36 uses | 66 uses | 56 uses |
+| edit or write calls rejected | 17 calls | 7 calls | 59 calls | 8 calls | 31 calls | 34 calls |
+| rejected calls resent unchanged | 10 calls | 3 calls | 41 calls | 3 calls | 21 calls | 17 calls |
 | tasks solved, of 34 | 23 tasks | 22 tasks | 20 tasks | 24 tasks | 22 tasks | 24 tasks |
 
 The long calls are gone in every v4 run. Time-outs went down from 13 to 6 task runs of 102, which is not significant over tasks (p = 0.070).
@@ -90,19 +143,24 @@ In Budget-Fit, all 13 task runs that hit the cap had a call over 3,000 generated
 
 Notebook: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng).
 
-## 6 · The rule that became a habit
+## 6 · Where the rule fired, and where it didn't
 
-The fallback was written for one trigger, a rejected edit call. The model used it far more widely.
+The rule's action is a Python here-document run through the shell. A here-document is also the ordinary way to run a few lines of Python, and v4 used one 158 times. Counting them tells you how often that command form appeared. To know whether the rule fired, you have to look at what each script did.
 
-![C06 · The fallback rule became a habit](../1-Core/figures/c06_fallback_habit.png)
+![K12 · What v4's fallback did](figures/k12_what_the_fallback_did.png)
 
 | Measure | v4 run 20 | v4 run 30 | v4 run 32 |
 |---|---|---|---|
-| fallback uses | 36 uses | 66 uses | 56 uses |
-| uses with no failed edit before them | 33 uses | 60 uses | 39 uses |
-| uses that ran without error | 34 uses | 60 uses | 51 uses |
+| python here-document scripts | 36 scripts | 66 scripts | 56 scripts |
+| scripts that wrote no file | 33 scripts | 61 scripts | 47 scripts |
+| scripts that edited a file after a rejected edit of it | 2 scripts | 5 scripts | 9 scripts |
+| scripts that edited a file with no rejected edit before | 1 script | 0 scripts | 0 scripts |
+| edit or write calls rejected | 8 calls | 31 calls | 34 calls |
+| rejected calls resent unchanged | 3 calls | 21 calls | 17 calls |
 
-The scripts mostly ran: 145 of 158 uses succeeded. But a conditional instruction became a general way of editing. On the 20 tasks where v4 used the fallback, v4 solved 35 of 60 task runs and Budget-Fit, which has no such rule, 34 of 60. For anyone writing agent prompts: check how often a conditional rule fires without its condition.
+141 of the 158 scripts ran or tested code and wrote no file. 17 edited a file: 12 a source file and 5 a test file, which the prompt forbids. 16 of the 17 came after a rejected edit of the same file, so the rule fired on its trigger.
+
+It did not stop the other reaction. 41 of v4's 73 rejected calls were sent again unchanged as the very next call, against the rule's own words. Budget-Fit, without the rule, resent 54 of 83. Across the seven runs, all 116 unchanged resends met the same rejection again. For anyone writing agent prompts: measure what a rule's action did, not how often the command's form appears.
 
 Taken together, edit by edit:
 
@@ -122,7 +180,12 @@ Rerun pairs: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/g
 
 ## 8 · Two more questions
 
-**Model size** ([Part 2](../2-Model/WRITEUP.md)). The same v4 bundle on the same 19 tasks solved 6 with Gemma 4 12B and 15, 15 and 16 with 31B. The two sizes also fail differently: 31B slips on the format of a call, while 12B runs long, loops and misses its edits. There is one 12B run.
+**Model size** ([Part 2](../2-Model/WRITEUP.md)). The same v4 bundle on the same 19 tasks solved 6 with Gemma 4 12B and 15, 15 and 16 with 31B. The two sizes fail at the tool call in different ways:
+- **31B, rejected arguments.** It writes calls the server reads and the harness rejects, as in section 3.
+- **31B, unreadable calls.** It sometimes writes a space or a comma after `call` where the format needs `:`. The server then finds no call at all, and the agent takes the reply as its final answer. Setting that one character to `:` made 47 such replies readable (runs 7 to 33).
+- **12B.** None of its 26 edit calls was rejected. It runs long, loops and misses its edits.
+
+There is one 12B run.
 
 **A race** ([Part 3](../3-RACE/WRITEUP.md)). RACE, the Rapid Agentic Coding Engine, runs three 31B engineers on one server and submits the first claimed fix. In every race run the server worked harder: 70 to 73 generated tokens per second against 31 to 32 for one agent. Each request was slower and tasks were not shorter. The race solved 7 of 28 attempts on tasks no single-agent run had solved, and lost 5 of 68 on tasks every single-agent run solved. Its score is not settled.
 
@@ -132,7 +195,11 @@ Notebooks: [12B](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b)
 
 ## 9 · What comes next: tool calls, Gemma 4 and MedGemma 2
 
-Rejected calls are not spread evenly. They come later in a task, with more context, and they are longer.
+Rejected calls are not spread evenly across tools.
+
+![K06 · Which tools fail, and how](figures/k06_failures_by_tool_and_model.png)
+
+Across all tools, rejected calls come later in a task, with more context, and they are longer.
 
 ![K05 · What failing calls have in common](figures/k05_failure_metadata.png)
 
@@ -142,7 +209,7 @@ Rejected calls are not spread evenly. They come later in a task, with more conte
 | argument size | 72 characters | 272 characters |
 | point in the task | 51% | 68% |
 
-These are associations, not causes: edits are longer than reads and happen later by nature. They do say where to look next.
+These are associations, not causes: edits are longer than reads and happen later by nature. Among edit and write calls alone, rejected calls were not later or deeper into context (section 3). What does go with them there is the closing token missing, and backticks in the code. That is where to look next.
 
 [MedGemma 2](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) is built on Gemma 4, adds medical tool calling, and comes in a 26B mixture-of-experts size and an E4B size. My tool-call measurements are on Gemma 4 31B and 12B coding tasks; whether they carry over is untested.
 

@@ -2,21 +2,24 @@
 
     python 0-Flagship/analysis/infographics.py
 
-Every number is read from the release tables (4DEVA-Meta/data, 4DEVA-Meta/calls/3-dataset). Writes ../figures/.
+Every number is read from the release tables (4DEVA-Meta/data, 4DEVA-Meta/calls/3-dataset) and from the coded edit calls
+next to this script (edit_calls.csv, edit_call_numbers.csv, written by edit_calls.py). Writes ../figures/.
+Set FOURDEVA_META to the 4DEVA-Meta folder when it is not a parent of this repository.
 Copyright 2026 Shehab Anwer - The Adimension. Code: Apache 2.0. Figures: CC BY 4.0.
 """
 import csv
+import os
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = next(p for p in HERE.parents if (p / "4DEVA-Meta").is_dir())
-sys.path.insert(0, str(ROOT / "4DEVA-Meta" / "data-visualisation"))
+META = Path(os.environ.get("FOURDEVA_META") or next(p / "4DEVA-Meta" for p in HERE.parents if (p / "4DEVA-Meta").is_dir()))
+sys.path.insert(0, str(META / "data-visualisation"))
 import fourdeva_style as st  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle  # noqa: E402
 
-DATA = ROOT / "4DEVA-Meta" / "data"
-CALLS = ROOT / "4DEVA-Meta" / "calls" / "3-dataset"
+DATA = META / "data"
+CALLS = META / "calls" / "3-dataset"
 FIG = HERE.parent / "figures"
 csv.field_size_limit(10**8)
 
@@ -33,12 +36,19 @@ val = lambda runs, k: [int(float(core[r][k])) for r in runs]
 solved_bf, solved_v4 = val(BF, "solved"), val(V4, "solved")
 long_bf, long_v4 = val(BF, "calls_over_4096"), val(V4, "calls_over_4096")
 fallback = sum(val(V4, "fallback_uses"))
-e4 = rows(DATA / "core" / "e4_runs.csv")
-untriggered = sum(int(r["fallback_without_failed_edit"]) for r in e4 if r["arm"] == "B")
+NUM = {r["number"]: r["value"] for r in rows(HERE / "edit_call_numbers.csv")}
+num = lambda k: int(NUM[k])
+script_edits, script_edits_after = num("v4: scripts that edited a file"), num("v4: edits by script after a rejected edit of the same file")
+v4_rejected, v4_resent = num("v4: rejected calls"), num("v4: rejected calls followed by identical resend")
+EC = rows(HERE / "edit_calls.csv")
+oct_edit = {r: [e for e in EC if int(e["run"]) == r and e["tool"] == "edit_file"] for r in (18, 19)}
+oct_rej = {r: sum(e["outcome"] == "rejected" for e in v) for r, v in oct_edit.items()}
 events = rows(CALLS / "tool_events.csv")
 replies = len(rows(CALLS / "reply_events.csv"))
 early = [e for e in events if e["model"].startswith("31") and int(e["run_no"]) <= 19 and e["tool"] == "edit_file"]
 rejected, edits = sum(e["status_code"] == "ARG_REJECT" for e in early), len(early)
+shell = [e for e in events if e["model"].startswith("31") and int(e["run_no"]) <= 19 and e["tool"] == "run_command"]
+shell_rejected = sum(e["status_code"] == "ARG_REJECT" for e in shell)
 ran_ok = sum(int(e["run_no"]) in V4 and e["cmd_class"] == "python here-doc" and e["status_code"] == "OK" for e in events)
 n_runs = len({e["run_no"] for e in events})
 runs = {r["run"]: r for r in rows(DATA / "runs" / "runs.csv")}
@@ -46,7 +56,9 @@ race = [runs[n] for n in ("L3_S34_race", "L3_S34_race52", "L3_S34_race52_rerun",
 single = [runs[n] for n in ("L3_S34_v4", "L3_S34_v4ctl", "L3_S34_v4ctl_rerun", "L3_S34_v4_rerun1", "L3_S34_v4_rerun2")]
 span = lambda rs, k, fmt: f"{min(float(r[k]) for r in rs):{fmt}}-{max(float(r[k]) for r in rs):{fmt}}"
 assert (solved_bf, solved_v4, long_v4) == ([23, 22, 20], [24, 22, 24], [0, 0, 0])
-assert (fallback, untriggered, ran_ok, rejected, edits) == (158, 132, 145, 204, 421)
+assert (fallback, ran_ok, rejected, edits, len(shell), shell_rejected) == (158, 145, 204, 421, 2316, 0)
+assert (script_edits, script_edits_after, v4_rejected, v4_resent) == (17, 16, 73, 41)
+assert ([len(oct_edit[18]), oct_rej[18]], [len(oct_edit[19]), oct_rej[19]]) == ([78, 30], [69, 7])
 
 
 # ---- drawing helpers (canvas unit = 0.1 inch) -------------------------------
@@ -91,12 +103,12 @@ def chip(ax, x, y, w, label, color):
 def g01():
     fig, ax = canvas(120, 66, "One gold medal, read through its logs",
                      "Gemma 4 31B developer agent: a public base, four small edits, three unchanged reruns of each.",
-                     "Data: leaderboard; 4DEVA-Meta/data/core; 4DEVA-Meta/calls/3-dataset", "4DEVA · G01")
+                     "Data: leaderboard; 4DEVA-Meta/data/core; 4DEVA-Meta/calls/3-dataset; 0-Flagship/analysis/edit_call_numbers.csv", "4DEVA · G01")
     tiles = [
         ("11th", "of 7,142 teams\nprivate leaderboard, gold medal", st.TEXT),
         ("0", f"model calls over 4,096 tokens\nwith v4 (Budget-Fit: {min(long_bf)}-{max(long_bf)} per run)", st.V4),
         ("p = 0.79", "score: no difference shown\nbetween v4 and its public base", st.BUDGET_FIT),
-        (f"{untriggered} of {fallback}", "fallback uses with no failed\nedit before them", st.ALT),
+        (f"{script_edits_after} of {script_edits}", "fallback edits that followed a\nrejected edit of the same file", st.ALT),
         ("4-10", "of 34 tasks differ between\nidentical reruns of one notebook", st.BUDGET_FIT),
         (f"{len(events):,}", f"tool calls coded, from {n_runs} runs,\nwith {replies:,} model replies", st.GEMMA_12B),
     ]
@@ -112,7 +124,8 @@ def g01():
 def g02():
     fig, ax = canvas(120, 100, "From logs to edits to a test",
                      "How the agent was changed, and how the changes were checked afterwards.",
-                     "Data: 4DEVA-Core/documentation (V4-CHANGE-EVIDENCE, CORE-PROTOCOL); 4DEVA-Meta/calls/3-dataset", "4DEVA · G02")
+                     "Data: 4DEVA-Core/documentation (V4-CHANGE-EVIDENCE, CORE-PROTOCOL); 4DEVA-Meta/calls/3-dataset; 0-Flagship/analysis/edit_calls.csv",
+                     "4DEVA · G02")
 
     def step(y, h, n, head, body, col):
         box(ax, 3, y, 114, h, accent=col)
@@ -122,8 +135,8 @@ def g02():
 
     step(73, 11.5, 1, "Start from a public base", "W. E. Henao's Budget-Fit, itself built on the hosts' sample.", st.BUDGET_FIT)
     step(56, 13, 2, "Read the logs",
-         f"Long thinking calls and time-outs. Garbled tool arguments: {rejected} of {edits} edit calls rejected\n"
-         "in runs 03-19, none of the shell calls.", st.GEMMA_12B)
+         f"Long thinking calls and time-outs. Rejected edit calls: v3 {oct_rej[18]} of {len(oct_edit[18])}, Budget-Fit {oct_rej[19]} of "
+         f"{len(oct_edit[19])} (runs 18, 19);\nshell calls {shell_rejected} of {len(shell):,} (runs 03-19).", st.GEMMA_12B)
     step(39, 13, 3, "Make four edits, three of them from the logs and arithmetic",
          "Thinking budget 4,096 to 2,048; output limit 8,192 to 6,144; an edit fallback through the shell.\n"
          "A fourth edit, a documentation rule, had no measured basis.", st.V4)
@@ -132,7 +145,7 @@ def g02():
          "Sign tests with the task as the unit.", st.ALT)
     for a, b in ((73, 69), (56, 52), (39, 35)):
         arrow(ax, (60, a), (60, b))
-    for x, col, head, body in ((3, st.V4, "Behaviour changed", "no call over 4,096 tokens; the fallback in every run"),
+    for x, col, head, body in ((3, st.V4, "Behaviour changed", "no call over 4,096 tokens; fallback fired on trigger"),
                                (61, st.BUDGET_FIT, "Score did not", "solved: 23, 22, 20 against 24, 22, 24 of 34")):
         box(ax, x, 7.5, 56, 10, fill=st.BG, edge=col)
         text(ax, x + 28, 14.3, head, 17, col, True, "center")
@@ -145,7 +158,7 @@ def g02():
 def g03():
     fig, ax = canvas(120, 88, "Results, edit by edit",
                      "What each of v4's four edits rested on, and what three v4 runs showed.",
-                     "Data: 4DEVA-Meta/data/core/runs.csv, e4_runs.csv; 4DEVA-Meta/calls/3-dataset/tool_events.csv", "4DEVA · G03")
+                     "Data: 4DEVA-Meta/data/core/runs.csv; 0-Flagship/analysis/edit_calls.csv, edit_call_numbers.csv", "4DEVA · G03")
     for x, h in ((5, "Edit"), (32, "Signal before"), (63, "In the v4 runs"), (94, "Verdict")):
         text(ax, x, 72.5, h, 13, st.MUTED, True)
     data = [
@@ -153,8 +166,8 @@ def g03():
          "0 calls over 4,096\ntokens in all three\nruns", "CHANGED", st.V4),
         ("Output limit\n8,192 to 6,144", "arithmetic:\nthinking plus reply\nwithin the context", "changed together\nwith the thinking\nbudget",
          "TESTED JOINTLY", st.V4),
-        ("Edit fallback\nthrough the shell", f"{rejected} of {edits} edit calls\nrejected\n(runs 03-19)",
-         f"{ran_ok} of {fallback} uses ran;\n{untriggered} had no failed\nedit first", "BECAME A HABIT", st.ALT),
+        ("Edit fallback\nthrough the shell", f"edit calls rejected:\nv3 {oct_rej[18]} of {len(oct_edit[18])}, Budget-Fit\n{oct_rej[19]} of {len(oct_edit[19])} (runs 18, 19)",
+         f"{script_edits_after} of {script_edits} script edits after\na rejected edit; {v4_resent} of {v4_rejected}\nrejected calls resent", "FIRED ON TRIGGER", st.ALT),
         ("Documentation\nrule reworded", "no measured basis", "no documentation\ntask in the test set", "NOT TESTED", st.MUTED),
     ]
     for i, (edit, before, after, verdict, col) in enumerate(data):
@@ -211,7 +224,7 @@ def g04():
 def g05():
     fig, ax = canvas(120, 118, "Same GPU server, two agents: the run logs",
                      "Budget-Fit and v4, three runs each: same 34 tasks, 4x L4, vLLM 0.19.1,\nand the same server settings.",
-                     "Data: 4DEVA-Meta/data/runs/runs.csv, run_logs.csv, llm_steps.csv; data/core/runs.csv; calls/3-dataset/tool_events.csv",
+                     "Data: 4DEVA-Meta/data/runs/runs.csv, run_logs.csv, llm_steps.csv; data/core/runs.csv; 0-Flagship/analysis/edit_call_numbers.csv",
                      "4DEVA · G05")
     names = {19: "L3_S34_bfng", 29: "L3_S34_bfng_rerun1", 31: "L3_S34_bfng_rerun2",
              20: "L3_S34_v4", 30: "L3_S34_v4_rerun1", 32: "L3_S34_v4_rerun2"}
@@ -221,7 +234,8 @@ def g05():
     run = lambda k: [float(runs[names[n]][k]) for n in order]
     c = lambda k: [float(core[n][k]) for n in order]
     tokens = [sum(float(s["completion_tokens"] or 0) for s in steps if s["run"] == names[n]) / 1000 for n in order]
-    rejected_args = [sum(int(e["run_no"]) == n and e["status_code"] == "ARG_REJECT" for e in events) for n in order]
+    rejected_calls = [num(f"run {n}: rejected calls") for n in order]
+    resent = [num(f"run {n}: identical resends") for n in order]
 
     for i, (col, lab) in enumerate(((st.BUDGET_FIT, "Budget-Fit, runs 19, 29, 31"), (st.V4, "v4, runs 20, 30, 32"))):
         x = 3 + i * 34
@@ -259,14 +273,14 @@ def g05():
     for x, (title, values, fmt) in zip(columns, agent):
         panel(x, 45.5, title, values, fmt)
     more = [("Model calls", c("model_calls"), "{:.0f}"),
-            ("Calls with rejected arguments", rejected_args, "{:.0f}"),
-            ("Edit fallback uses", c("fallback_uses"), "{:.0f}"),
+            ("Edit or write calls rejected", rejected_calls, "{:.0f}"),
+            ("Rejected calls resent", resent, "{:.0f}"),
             ("Tasks solved, of 34", c("solved"), "{:.0f}")]
     for x, (title, values, fmt) in zip(columns, more):
         panel(x, 24, title, values, fmt)
     box(ax, 3, 8, 114, 12.4, fill=st.BG, edge=st.V4)
     text(ax, 60, 16.6, "v4 generated less and finished sooner, at the same server throughput", 15, st.V4, True, "center")
-    text(ax, 60, 11.6, "Rejected arguments did not fall, and the score did not move (p = 0.79). Token and time totals were not\n"
+    text(ax, 60, 11.6, "Rejected edit calls did not fall, and the score did not move (p = 0.79). Token and time totals were not\n"
                        "among the predictions written in advance and are not tested.", 11.5, st.MUTED, ha="center")
     st.save(fig, FIG / "g05_gpu_runs.png")
 

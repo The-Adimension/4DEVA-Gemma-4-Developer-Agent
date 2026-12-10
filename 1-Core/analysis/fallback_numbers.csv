@@ -1,0 +1,54 @@
+number,value,source
+v3: rejected calls followed by changed edit call,10,0-Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by identical resend,21,0-Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by read or search,3,0-Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by other command,3,0-Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by none,1,0-Flagship/analysis/edit_calls.csv
+v3: rejected calls,38,0-Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by changed edit call,21,0-Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by identical resend,54,0-Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by other command,4,0-Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by none,2,0-Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by read or search,2,0-Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls,83,0-Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by identical resend,41,0-Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by changed edit call,14,0-Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by here-doc script,14,0-Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by other command,3,0-Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by read or search,1,0-Flagship/analysis/edit_calls.csv
+v4: rejected calls,73,0-Flagship/analysis/edit_calls.csv
+run 18: rejected calls,38,0-Flagship/analysis/edit_calls.csv
+run 18: identical resends,21,0-Flagship/analysis/edit_calls.csv
+run 19: rejected calls,17,0-Flagship/analysis/edit_calls.csv
+run 19: identical resends,10,0-Flagship/analysis/edit_calls.csv
+run 29: rejected calls,7,0-Flagship/analysis/edit_calls.csv
+run 29: identical resends,3,0-Flagship/analysis/edit_calls.csv
+run 31: rejected calls,59,0-Flagship/analysis/edit_calls.csv
+run 31: identical resends,41,0-Flagship/analysis/edit_calls.csv
+run 20: rejected calls,8,0-Flagship/analysis/edit_calls.csv
+run 20: identical resends,3,0-Flagship/analysis/edit_calls.csv
+run 30: rejected calls,31,0-Flagship/analysis/edit_calls.csv
+run 30: identical resends,21,0-Flagship/analysis/edit_calls.csv
+run 32: rejected calls,34,0-Flagship/analysis/edit_calls.csv
+run 32: identical resends,17,0-Flagship/analysis/edit_calls.csv
+run 20: here-doc scripts,36,0-Flagship/analysis/heredoc_scripts.csv
+run 20: scripts that wrote no file,33,0-Flagship/analysis/heredoc_scripts.csv
+run 20: scripts that edited a file after a rejected edit of it,2,0-Flagship/analysis/heredoc_scripts.csv
+run 20: scripts that edited a file with no rejected edit of it before,1,0-Flagship/analysis/heredoc_scripts.csv
+run 30: here-doc scripts,66,0-Flagship/analysis/heredoc_scripts.csv
+run 30: scripts that wrote no file,61,0-Flagship/analysis/heredoc_scripts.csv
+run 30: scripts that edited a file after a rejected edit of it,5,0-Flagship/analysis/heredoc_scripts.csv
+run 30: scripts that edited a file with no rejected edit of it before,0,0-Flagship/analysis/heredoc_scripts.csv
+run 32: here-doc scripts,56,0-Flagship/analysis/heredoc_scripts.csv
+run 32: scripts that wrote no file,47,0-Flagship/analysis/heredoc_scripts.csv
+run 32: scripts that edited a file after a rejected edit of it,9,0-Flagship/analysis/heredoc_scripts.csv
+run 32: scripts that edited a file with no rejected edit of it before,0,0-Flagship/analysis/heredoc_scripts.csv
+v4: here-doc scripts,158,0-Flagship/analysis/heredoc_scripts.csv
+v4: scripts that wrote no file,141,0-Flagship/analysis/heredoc_scripts.csv
+v4: scripts that edited a file,17,0-Flagship/analysis/heredoc_scripts.csv
+v4: scripts that edited a source file,12,0-Flagship/analysis/heredoc_scripts.csv
+v4: scripts that edited a test file,5,0-Flagship/analysis/heredoc_scripts.csv
+v4: edits by script after a rejected edit of the same file,16,0-Flagship/analysis/heredoc_scripts.csv
+v4: scripts with exit code 0,145,0-Flagship/analysis/heredoc_scripts.csv
+Budget-Fit: here-doc scripts,0,0-Flagship/analysis/heredoc_scripts.csv
+v3: here-doc scripts,0,0-Flagship/analysis/heredoc_scripts.csv

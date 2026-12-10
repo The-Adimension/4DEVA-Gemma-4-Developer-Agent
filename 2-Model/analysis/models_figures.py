@@ -79,7 +79,6 @@ def m01():
         c = [int(x["completion_tokens"]) for x in steps if x["run"] == runs[n]["run"] and x["completion_tokens"]]
         note(f"model calls over 4,096 generated tokens, run {n}", sum(v > 4096 for v in c), "llm_steps.csv")
         note(f"most tokens generated in one call, run {n}", max(c), "llm_steps.csv")
-        note(f"edit-fallback uses, run {n}", sum(x["fallback"] == "1" for x in TE if x["run_no"] == n), "tool_events.csv")
     src = "runs.csv, task_runs.csv"
     labels = ["31B · run 20", "31B · run 30", "31B · run 32", "12B · run 21"]
     order = list(V4) + [M12]

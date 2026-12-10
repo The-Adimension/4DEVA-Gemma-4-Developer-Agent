@@ -9,25 +9,18 @@ number,value,source
 "requests in flight, maximum, run 21",1,run_logs.csv
 "model calls over 4,096 generated tokens, run 19",8,llm_steps.csv
 "most tokens generated in one call, run 19",4540,llm_steps.csv
-"edit-fallback uses, run 19",0,tool_events.csv
 "model calls over 4,096 generated tokens, run 29",6,llm_steps.csv
 "most tokens generated in one call, run 29",8192,llm_steps.csv
-"edit-fallback uses, run 29",0,tool_events.csv
 "model calls over 4,096 generated tokens, run 31",10,llm_steps.csv
 "most tokens generated in one call, run 31",4213,llm_steps.csv
-"edit-fallback uses, run 31",0,tool_events.csv
 "model calls over 4,096 generated tokens, run 20",0,llm_steps.csv
 "most tokens generated in one call, run 20",3105,llm_steps.csv
-"edit-fallback uses, run 20",36,tool_events.csv
 "model calls over 4,096 generated tokens, run 30",0,llm_steps.csv
 "most tokens generated in one call, run 30",2204,llm_steps.csv
-"edit-fallback uses, run 30",66,tool_events.csv
 "model calls over 4,096 generated tokens, run 32",0,llm_steps.csv
 "most tokens generated in one call, run 32",2385,llm_steps.csv
-"edit-fallback uses, run 32",56,tool_events.csv
 "model calls over 4,096 generated tokens, run 21",13,llm_steps.csv
 "most tokens generated in one call, run 21",6144,llm_steps.csv
-"edit-fallback uses, run 21",7,tool_events.csv
 "solved on the 19 tasks, run 20",15,"runs.csv, task_runs.csv"
 "solved on the 19 tasks, run 30",15,"runs.csv, task_runs.csv"
 "solved on the 19 tasks, run 32",16,"runs.csv, task_runs.csv"
