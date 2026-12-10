@@ -17,17 +17,23 @@ Every tool call and model reply from my runs, turned into labels, codes, counts 
 
 The event tables themselves are not published here. The scripts read them and the run outputs, so they show the method and do not run on their own.
 
+### How the data was made
+
+![From Kaggle runs to raw records, coded tables, checks, analysis and what is public](figures/00_data_lineage.png)
+
+Text is dropped on the way, but run IDs and task IDs are kept, so every row can be traced to its notebook.
+
 ## Four things worth knowing
 
 **The swallowed argument also hits `read_file`.** In 113 of 231 failed reads, the other arguments were fused into the file path. Such a call passes the argument check, so counting rejected calls misses it.
 
-**Rejected arguments are the hardest failure to leave behind.** After 19% of rejected calls the task never had another successful call, against none after failed commands (single-agent Gemma 4 31B at temperature 0.2, 12 runs; an association, not a test).
+**Count loops by task, not only by call.** Counted call by call, rejected arguments look unusually hard to recover from. But the 45 rejected calls with no successful call afterwards came from just 3 task runs. Counted by task run, 3 of 77 with a rejected call ended that way, so these runs do not show that rejections are harder to escape than other failures (single-agent Gemma 4 31B at temperature 0.2).
 
 **The server had room to spare.** Median cache use was 4% with one agent and 10% with three, with about 92% of prompt tokens reused from the prefix cache.
 
 **A wrong character is reported as a cut-off.** When the model writes a space or brace after `call`, the server finds no call. The harness then tells the model its reply reached the token limit, which it had not. In my three single-agent cases the agent carried on.
 
-I have not searched all competition threads for earlier reports of these four points, so I do not claim they are new. The swallowed `old_string` in edit calls was described earlier by [joe_qrq](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) and [Kai](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648).
+I searched only part of the competition threads for earlier reports of these points, so I do not claim they are new. The swallowed `old_string` in edit calls was described earlier by [joe_qrq](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) and [Kai](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648).
 
 ## Read with care
 
