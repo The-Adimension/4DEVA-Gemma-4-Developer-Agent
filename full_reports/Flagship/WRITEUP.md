@@ -15,6 +15,8 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 
 ![G01 · One gold medal, read through its logs](figures/g01_at_a_glance.png)
 
+![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](../../figures/kaggle_leaderboard_row.png)
+
 ## 1 · Why read the logs
 
 Gemma keeps scaling: from Gemma 3 to Gemma 4, and from MedGemma 1.5 to MedGemma 2, which [Google built on Gemma 4](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/). What often limits a model is its surroundings: libraries, harnesses, servers and clocks.

@@ -6,6 +6,8 @@ Shehab Anwer · The Adimension · 4DEVA
 
 My agent finished 11th of 7,142 in [Google's Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent), with a private score of 0.20 and a gold medal. It is W. E. Henao's public [Budget-Fit](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent) agent with a few small changes of mine.
 
+![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](figures/kaggle_leaderboard_row.png)
+
 I submitted that same file twice. It scored 0.13 once and 0.20 once.
 
 So the score could not tell me whether my changes did anything. The logs could.
@@ -111,6 +113,10 @@ If you write rules into an agent's prompt, check what the model actually did aft
 ## Limits
 
 These are 34 tasks from two repositories, run in my own notebooks and not on Kaggle's scorer. Three runs per agent can show that a behaviour repeats, but they cannot measure a small gain in score. The broken-token pattern was found after the runs, so it is a description and not a test.
+
+## The certificate
+
+![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](figures/kaggle_gold_certificate.png)
 
 ## More
 

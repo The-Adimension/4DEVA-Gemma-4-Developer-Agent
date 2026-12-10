@@ -16,6 +16,10 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 
 ## 1 · Beyond scores: where the gold medal came from
 
+![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](../../figures/kaggle_leaderboard_row.png)
+
+![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](../../figures/kaggle_gold_certificate.png)
+
 | Submission | Bundle | Model | Public score | Private score | After the deadline |
 |---|---|---|---|---|---|
 | 56586418 | v1 | 31B | 0.05 | 0.03 | no |
