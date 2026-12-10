@@ -10,6 +10,8 @@ I submitted that same file twice. It scored 0.13 once and 0.20 once.
 
 So the score could not tell me whether my changes did anything. The logs could.
 
+I had learned to look there on an earlier project, [ATRIA-EchoTrace](https://github.com/The-Adimension/ATRIA-EchoTrace/blob/main/docs/architecture.md), where a library update left 324 of an adapter's 802 tensors unloaded and the model still drew plausible heart contours.
+
 ![Timeline from 23 September to mid-December: each stage of the work in one word, with the competition deadlines](figures/0_timeline.png)
 
 **Find your way**
@@ -22,8 +24,6 @@ So the score could not tell me whether my changes did anything. The logs could.
 - [What I take from this](#what-i-take-from-this)
 - Annexes: [every notebook, and why](NOTEBOOKS.md) · [all resources](RESOURCES.md)
 - Full reports: [Flagship](full_reports/Flagship/WRITEUP.md) · [Core](full_reports/Core/WRITEUP.md) · [Model](full_reports/Model/WRITEUP.md) · [RACE](full_reports/RACE/WRITEUP.md) · [Calls](full_reports/Calls/WRITEUP.md)
-
-I had learned to look there on an earlier project, [ATRIA-EchoTrace](https://github.com/The-Adimension/ATRIA-EchoTrace/blob/main/docs/architecture.md), where a library update left 324 of an adapter's 802 tensors unloaded and the model still drew plausible heart contours.
 
 ## How I worked
 
