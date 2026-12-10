@@ -116,6 +116,7 @@ Every outside source the writeups rest on. Each writeup also carries its own lis
 89. <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/975th-four-identical-submissions-and-why-our-0-2>
 90. <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/by-yurnero-alehandreus-conor>
 91. <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/public-62-to-private-3346-29-identical-zip-rep>
+92. Kai (hank0123). *Post-competition write-up: why edit_file loses old_string, and why fixing it didn't move the LB*. Kaggle discussion, 3 December 2026. <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648>
 
 ## Our notebooks
 

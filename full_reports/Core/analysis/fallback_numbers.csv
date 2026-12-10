@@ -1,0 +1,54 @@
+number,value,source
+v3: rejected calls followed by changed edit call,10,full_reports/Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by identical resend,21,full_reports/Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by read or search,3,full_reports/Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by other command,3,full_reports/Flagship/analysis/edit_calls.csv
+v3: rejected calls followed by none,1,full_reports/Flagship/analysis/edit_calls.csv
+v3: rejected calls,38,full_reports/Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by changed edit call,21,full_reports/Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by identical resend,54,full_reports/Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by other command,4,full_reports/Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by none,2,full_reports/Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls followed by read or search,2,full_reports/Flagship/analysis/edit_calls.csv
+Budget-Fit: rejected calls,83,full_reports/Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by identical resend,41,full_reports/Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by changed edit call,14,full_reports/Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by here-doc script,14,full_reports/Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by other command,3,full_reports/Flagship/analysis/edit_calls.csv
+v4: rejected calls followed by read or search,1,full_reports/Flagship/analysis/edit_calls.csv
+v4: rejected calls,73,full_reports/Flagship/analysis/edit_calls.csv
+run 18: rejected calls,38,full_reports/Flagship/analysis/edit_calls.csv
+run 18: identical resends,21,full_reports/Flagship/analysis/edit_calls.csv
+run 19: rejected calls,17,full_reports/Flagship/analysis/edit_calls.csv
+run 19: identical resends,10,full_reports/Flagship/analysis/edit_calls.csv
+run 29: rejected calls,7,full_reports/Flagship/analysis/edit_calls.csv
+run 29: identical resends,3,full_reports/Flagship/analysis/edit_calls.csv
+run 31: rejected calls,59,full_reports/Flagship/analysis/edit_calls.csv
+run 31: identical resends,41,full_reports/Flagship/analysis/edit_calls.csv
+run 20: rejected calls,8,full_reports/Flagship/analysis/edit_calls.csv
+run 20: identical resends,3,full_reports/Flagship/analysis/edit_calls.csv
+run 30: rejected calls,31,full_reports/Flagship/analysis/edit_calls.csv
+run 30: identical resends,21,full_reports/Flagship/analysis/edit_calls.csv
+run 32: rejected calls,34,full_reports/Flagship/analysis/edit_calls.csv
+run 32: identical resends,17,full_reports/Flagship/analysis/edit_calls.csv
+run 20: here-doc scripts,36,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 20: scripts that wrote no file,33,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 20: scripts that edited a file after a rejected edit of it,2,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 20: scripts that edited a file with no rejected edit of it before,1,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 30: here-doc scripts,66,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 30: scripts that wrote no file,61,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 30: scripts that edited a file after a rejected edit of it,5,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 30: scripts that edited a file with no rejected edit of it before,0,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 32: here-doc scripts,56,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 32: scripts that wrote no file,47,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 32: scripts that edited a file after a rejected edit of it,9,full_reports/Flagship/analysis/heredoc_scripts.csv
+run 32: scripts that edited a file with no rejected edit of it before,0,full_reports/Flagship/analysis/heredoc_scripts.csv
+v4: here-doc scripts,158,full_reports/Flagship/analysis/heredoc_scripts.csv
+v4: scripts that wrote no file,141,full_reports/Flagship/analysis/heredoc_scripts.csv
+v4: scripts that edited a file,17,full_reports/Flagship/analysis/heredoc_scripts.csv
+v4: scripts that edited a source file,12,full_reports/Flagship/analysis/heredoc_scripts.csv
+v4: scripts that edited a test file,5,full_reports/Flagship/analysis/heredoc_scripts.csv
+v4: edits by script after a rejected edit of the same file,16,full_reports/Flagship/analysis/heredoc_scripts.csv
+v4: scripts with exit code 0,145,full_reports/Flagship/analysis/heredoc_scripts.csv
+Budget-Fit: here-doc scripts,0,full_reports/Flagship/analysis/heredoc_scripts.csv
+v3: here-doc scripts,0,full_reports/Flagship/analysis/heredoc_scripts.csv

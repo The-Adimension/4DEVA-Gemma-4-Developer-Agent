@@ -15,6 +15,7 @@ This work stands on what others built and shared. Numbered sources are in [REFER
 
 - **Ryan Holbrook**, for the Getting Started notebook, whose install steps our notebooks follow, and the Small Model Leaderboard notebook.
 - **Dmitrii Gluzdov, Purnima Pathak, Zbigniew Kirchner and Akmal Xodarev**, for published task-soundness lists, audits and evaluation resources used to check our task sets.
+- **joe_qrq**, for [the first description we found](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) of `edit_file` losing `old_string`, and **Kai (hank0123)**, for [tracing its cause and testing a fix](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648). Both came before our analysis of it.
 - **The forum and writeup authors** whose measurements and bug reports we compared against our own. Their pages are listed in [REFERENCES](REFERENCES.md). The contributions shared in the competition were role models for how to explore.
 
 ## Models, software and data

@@ -1,0 +1,61 @@
+measure,group,session_from,session_to,events,denominator,per_1000
+"arguments rejected per 1,000 tool calls",31B single agent,0.0,0.2,29,1806,16.1
+"arguments rejected per 1,000 tool calls",31B single agent,0.2,0.4,66,1971,33.5
+"arguments rejected per 1,000 tool calls",31B single agent,0.4,0.6,83,1952,42.5
+"arguments rejected per 1,000 tool calls",31B single agent,0.6,0.8,123,1971,62.4
+"arguments rejected per 1,000 tool calls",31B single agent,0.8,1.0,106,2112,50.2
+"arguments rejected per 1,000 tool calls",31B race engineers,0.0,0.2,0,2256,0.0
+"arguments rejected per 1,000 tool calls",31B race engineers,0.2,0.4,23,2321,9.9
+"arguments rejected per 1,000 tool calls",31B race engineers,0.4,0.6,31,2326,13.3
+"arguments rejected per 1,000 tool calls",31B race engineers,0.6,0.8,82,2321,35.3
+"arguments rejected per 1,000 tool calls",31B race engineers,0.8,1.0,74,2395,30.9
+"arguments rejected per 1,000 tool calls",12B single agent,0.0,0.2,0,77,0.0
+"arguments rejected per 1,000 tool calls",12B single agent,0.2,0.4,0,91,0.0
+"arguments rejected per 1,000 tool calls",12B single agent,0.4,0.6,0,89,0.0
+"arguments rejected per 1,000 tool calls",12B single agent,0.6,0.8,0,91,0.0
+"arguments rejected per 1,000 tool calls",12B single agent,0.8,1.0,0,95,0.0
+"edit text not found per 1,000 tool calls",31B single agent,0.0,0.2,1,1806,0.6
+"edit text not found per 1,000 tool calls",31B single agent,0.2,0.4,7,1971,3.6
+"edit text not found per 1,000 tool calls",31B single agent,0.4,0.6,23,1952,11.8
+"edit text not found per 1,000 tool calls",31B single agent,0.6,0.8,22,1971,11.2
+"edit text not found per 1,000 tool calls",31B single agent,0.8,1.0,31,2112,14.7
+"edit text not found per 1,000 tool calls",31B race engineers,0.0,0.2,0,2256,0.0
+"edit text not found per 1,000 tool calls",31B race engineers,0.2,0.4,0,2321,0.0
+"edit text not found per 1,000 tool calls",31B race engineers,0.4,0.6,7,2326,3.0
+"edit text not found per 1,000 tool calls",31B race engineers,0.6,0.8,15,2321,6.5
+"edit text not found per 1,000 tool calls",31B race engineers,0.8,1.0,10,2395,4.2
+"edit text not found per 1,000 tool calls",12B single agent,0.0,0.2,0,77,0.0
+"edit text not found per 1,000 tool calls",12B single agent,0.2,0.4,5,91,54.9
+"edit text not found per 1,000 tool calls",12B single agent,0.4,0.6,2,89,22.5
+"edit text not found per 1,000 tool calls",12B single agent,0.6,0.8,4,91,44.0
+"edit text not found per 1,000 tool calls",12B single agent,0.8,1.0,1,95,10.5
+"raw tool-call text or markers per 1,000 replies",31B single agent,0.0,0.2,5,1886,2.7
+"raw tool-call text or markers per 1,000 replies",31B single agent,0.2,0.4,1,2029,0.5
+"raw tool-call text or markers per 1,000 replies",31B single agent,0.4,0.6,0,2031,0.0
+"raw tool-call text or markers per 1,000 replies",31B single agent,0.6,0.8,3,2029,1.5
+"raw tool-call text or markers per 1,000 replies",31B single agent,0.8,1.0,10,2196,4.6
+"raw tool-call text or markers per 1,000 replies",31B race engineers,0.0,0.2,1,2279,0.4
+"raw tool-call text or markers per 1,000 replies",31B race engineers,0.2,0.4,2,2341,0.9
+"raw tool-call text or markers per 1,000 replies",31B race engineers,0.4,0.6,10,2344,4.3
+"raw tool-call text or markers per 1,000 replies",31B race engineers,0.6,0.8,22,2341,9.4
+"raw tool-call text or markers per 1,000 replies",31B race engineers,0.8,1.0,18,2412,7.5
+"raw tool-call text or markers per 1,000 replies",12B single agent,0.0,0.2,15,87,172.4
+"raw tool-call text or markers per 1,000 replies",12B single agent,0.2,0.4,1,92,10.9
+"raw tool-call text or markers per 1,000 replies",12B single agent,0.4,0.6,5,95,52.6
+"raw tool-call text or markers per 1,000 replies",12B single agent,0.6,0.8,3,92,32.6
+"raw tool-call text or markers per 1,000 replies",12B single agent,0.8,1.0,15,99,151.5
+"replies at the output limit per 1,000 replies",31B single agent,0.0,0.2,0,1886,0.0
+"replies at the output limit per 1,000 replies",31B single agent,0.2,0.4,2,2029,1.0
+"replies at the output limit per 1,000 replies",31B single agent,0.4,0.6,0,2031,0.0
+"replies at the output limit per 1,000 replies",31B single agent,0.6,0.8,2,2029,1.0
+"replies at the output limit per 1,000 replies",31B single agent,0.8,1.0,6,2196,2.7
+"replies at the output limit per 1,000 replies",31B race engineers,0.0,0.2,2,2279,0.9
+"replies at the output limit per 1,000 replies",31B race engineers,0.2,0.4,1,2341,0.4
+"replies at the output limit per 1,000 replies",31B race engineers,0.4,0.6,0,2344,0.0
+"replies at the output limit per 1,000 replies",31B race engineers,0.6,0.8,0,2341,0.0
+"replies at the output limit per 1,000 replies",31B race engineers,0.8,1.0,1,2412,0.4
+"replies at the output limit per 1,000 replies",12B single agent,0.0,0.2,0,87,0.0
+"replies at the output limit per 1,000 replies",12B single agent,0.2,0.4,0,92,0.0
+"replies at the output limit per 1,000 replies",12B single agent,0.4,0.6,2,95,21.1
+"replies at the output limit per 1,000 replies",12B single agent,0.6,0.8,1,92,10.9
+"replies at the output limit per 1,000 replies",12B single agent,0.8,1.0,8,99,80.8

@@ -1,0 +1,115 @@
+figure,group,value,calls,events,per_1000
+K06,31B edit,arguments rejected,1759,539,306.4
+K06,31B write,arguments rejected,547,57,104.2
+K06,31B shell,arguments rejected,11521,0,0.0
+K06,31B read,arguments rejected,6223,1,0.2
+K06,12B edit,arguments rejected,26,0,0.0
+K06,12B write,arguments rejected,5,0,0.0
+K06,12B shell,arguments rejected,209,0,0.0
+K06,12B read,arguments rejected,196,0,0.0
+K06,31B edit,command failed,1759,0,0.0
+K06,31B write,command failed,547,0,0.0
+K06,31B shell,command failed,11521,1865,161.9
+K06,31B read,command failed,6223,1,0.2
+K06,12B edit,command failed,26,0,0.0
+K06,12B write,command failed,5,0,0.0
+K06,12B shell,command failed,209,42,201.0
+K06,12B read,command failed,196,0,0.0
+K06,31B edit,edit text not found,1759,116,65.9
+K06,31B write,edit text not found,547,0,0.0
+K06,31B shell,edit text not found,11521,0,0.0
+K06,31B read,edit text not found,6223,0,0.0
+K06,12B edit,edit text not found,26,12,461.5
+K06,12B write,edit text not found,5,0,0.0
+K06,12B shell,edit text not found,209,0,0.0
+K06,12B read,edit text not found,196,0,0.0
+K06,31B edit,read failed,1759,0,0.0
+K06,31B write,read failed,547,0,0.0
+K06,31B shell,read failed,11521,1,0.1
+K06,31B read,read failed,6223,229,36.8
+K06,12B edit,read failed,26,0,0.0
+K06,12B write,read failed,5,0,0.0
+K06,12B shell,read failed,209,0,0.0
+K06,12B read,read failed,196,1,5.1
+K06,31B edit,write refused,1759,0,0.0
+K06,31B write,write refused,547,51,93.2
+K06,31B shell,write refused,11521,0,0.0
+K06,31B read,write refused,6223,0,0.0
+K06,12B edit,write refused,26,0,0.0
+K06,12B write,write refused,5,0,0.0
+K06,12B shell,write refused,209,0,0.0
+K06,12B read,write refused,196,0,0.0
+K06,31B edit,invalid value,1759,0,0.0
+K06,31B write,invalid value,547,0,0.0
+K06,31B shell,invalid value,11521,0,0.0
+K06,31B read,invalid value,6223,21,3.4
+K06,12B edit,invalid value,26,0,0.0
+K06,12B write,invalid value,5,0,0.0
+K06,12B shell,invalid value,209,0,0.0
+K06,12B read,invalid value,196,0,0.0
+K07,race worker temperature 0.2,command failed,3432,293,85.4
+K07,race worker temperature 0.6,command failed,3560,429,120.5
+K07,race worker temperature 1.0,command failed,3420,434,126.9
+K07,race worker temperature 0.2,arguments rejected,3432,97,28.3
+K07,race worker temperature 0.6,arguments rejected,3560,71,19.9
+K07,race worker temperature 1.0,arguments rejected,3420,41,12.0
+K07,race worker temperature 0.2,read failed,3432,7,2.0
+K07,race worker temperature 0.6,read failed,3560,54,15.2
+K07,race worker temperature 1.0,read failed,3420,83,24.3
+K07,31B single agent context fill <15%,arguments rejected,979,27,27.6
+K07,31B single agent context fill 15-25%,arguments rejected,2303,82,35.6
+K07,31B single agent context fill 25-35%,arguments rejected,2233,107,47.9
+K07,31B single agent context fill 35-50%,arguments rejected,2001,85,42.5
+K07,31B single agent context fill 50-70%,arguments rejected,26,1,38.5
+K07,31B single agent context fill 70%+,arguments rejected,0,0,
+K07,31B coder + analyzer context fill <15%,arguments rejected,828,0,0.0
+K07,31B coder + analyzer context fill 15-25%,arguments rejected,756,19,25.1
+K07,31B coder + analyzer context fill 25-35%,arguments rejected,316,42,132.9
+K07,31B coder + analyzer context fill 35-50%,arguments rejected,153,39,254.9
+K07,31B coder + analyzer context fill 50-70%,arguments rejected,23,0,0.0
+K07,31B coder + analyzer context fill 70%+,arguments rejected,0,0,
+K07,31B race context fill <15%,arguments rejected,3680,9,2.4
+K07,31B race context fill 15-25%,arguments rejected,2581,29,11.2
+K07,31B race context fill 25-35%,arguments rejected,2003,43,21.5
+K07,31B race context fill 35-50%,arguments rejected,1919,72,37.5
+K07,31B race context fill 50-70%,arguments rejected,1073,47,43.8
+K07,31B race context fill 70%+,arguments rejected,279,10,35.8
+K08,31B running 1 kv <5%,any failure,6823,889,130.3
+K08,31B running 1 kv 5-10%,any failure,1842,294,159.6
+K08,31B running 1 kv 10-15%,any failure,0,0,
+K08,31B running 1 kv 15-20%,any failure,0,0,
+K08,31B running 2 kv <5%,any failure,63,8,127.0
+K08,31B running 2 kv 5-10%,any failure,1089,145,133.1
+K08,31B running 2 kv 10-15%,any failure,299,31,103.7
+K08,31B running 2 kv 15-20%,any failure,0,0,
+K08,31B running 3 kv <5%,any failure,0,0,
+K08,31B running 3 kv 5-10%,any failure,4580,618,134.9
+K08,31B running 3 kv 10-15%,any failure,4223,611,144.7
+K08,31B running 3 kv 15-20%,any failure,826,131,158.6
+K08,run 3,HTTP 400,62,0,0.0
+K08,run 6,HTTP 400,371,0,0.0
+K08,run 7,HTTP 400,300,0,0.0
+K08,run 8,HTTP 400,173,0,0.0
+K08,run 9,HTTP 400,328,0,0.0
+K08,run 10,HTTP 400,321,0,0.0
+K08,run 11,HTTP 400,348,0,0.0
+K08,run 12,HTTP 400,340,0,0.0
+K08,run 13,HTTP 400,312,0,0.0
+K08,run 14,HTTP 400,304,0,0.0
+K08,run 17,HTTP 400,134,0,0.0
+K08,run 18,HTTP 400,862,0,0.0
+K08,run 19,HTTP 400,833,0,0.0
+K08,run 20,HTTP 400,827,0,0.0
+K08,run 21,HTTP 400,508,1,1.97
+K08,run 22,HTTP 400,2399,2,0.83
+K08,run 23,HTTP 400,824,0,0.0
+K08,run 24,HTTP 400,1542,8,5.19
+K08,run 25,HTTP 400,2289,3,1.31
+K08,run 26,HTTP 400,1322,9,6.81
+K08,run 27,HTTP 400,845,0,0.0
+K08,run 28,HTTP 400,2291,6,2.62
+K08,run 29,HTTP 400,862,0,0.0
+K08,run 30,HTTP 400,810,0,0.0
+K08,run 31,HTTP 400,870,0,0.0
+K08,run 32,HTTP 400,825,0,0.0
+K08,run 33,HTTP 400,2224,1,0.45

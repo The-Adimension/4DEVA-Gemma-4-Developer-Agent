@@ -1,23 +1,133 @@
-# 4DEVA — Gemma 4 Developer Agent Competition
+# Beyond the score: reading the logs behind a Gemma 4 gold medal
 
-*For Data-Evaluative Artifacts!*
+Shehab Anwer · The Adimension · 4DEVA
 
-A project of [The Adimension](https://www.theadimension.com). Shehab Anwer · Kaggle `habanwer`.
+[GitHub](https://github.com/The-Adimension) · [Kaggle](https://www.kaggle.com/habanwer) · [Hugging Face](https://huggingface.co/ShehabAnwer) · [LinkedIn](https://www.linkedin.com/company/theadimension/) · [X](https://x.com/theadimension) · [Bluesky](https://bsky.app/profile/theadimension.bsky.social)
 
-The writeups behind our entry in [Google - The Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent): 11th of 7,142 on the private leaderboard, gold medal.
+My agent finished 11th of 7,142 in [Google's Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent), with a private score of 0.20 and a gold medal. It is W. E. Henao's public [Budget-Fit](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent) agent with a few small changes of mine.
 
-## Writeups
+I submitted that same file twice. It scored 0.13 once and 0.20 once.
 
-- **[Flagship](0-Flagship/WRITEUP.md)** · *Beyond the score: reading the logs behind a Gemma 4 gold medal.* Start here.
-- **[Core](1-Core/WRITEUP.md)** · *Into the logs: erratic paths towards harness experimentation with Gemma and open models.* Notebooks: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
-- **[Model](2-Model/WRITEUP.md)** · *For a developer agent, what matters more: the model size or the tool call?* Notebooks: [12B run](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b) · [four sizes](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-playground-check) · [task examples](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-runway).
-- **[RACE](3-RACE/WRITEUP.md)** · *Beyond scores: The Competition leads the RACE and my first gold medal.* Notebooks: [v5.0](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race) · [v5.2](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) · [v5.3](https://www.kaggle.com/code/habanwer/4deva-race-s34-v53).
+So the score could not tell me whether my changes did anything. The logs could.
 
-## Credits and sources
+![Timeline from 23 September to mid-December: each stage of the work in one word, with the competition deadlines](figures/0_timeline.png)
 
-- [ACKNOWLEDGEMENTS](ACKNOWLEDGEMENTS.md)
-- [REFERENCES](REFERENCES.md)
-- Each writeup folder also has its own `CITATIONS-AND-DISCLAIMER.md`.
+**Find your way**
+
+- [What I changed](#what-i-changed)
+- [How an edit call breaks](#how-an-edit-call-breaks), and [what it costs](#what-it-costs)
+- [Did my fallback rule help?](#did-my-fallback-rule-help)
+- [The thinking budget, and the score](#the-thinking-budget-and-the-score)
+- [Two side questions](#two-side-questions): a smaller model, and a race
+- [What I take from this](#what-i-take-from-this)
+- Annexes: [every notebook, and why](NOTEBOOKS.md) · [all resources](RESOURCES.md)
+- Full reports: [Flagship](full_reports/Flagship/WRITEUP.md) · [Core](full_reports/Core/WRITEUP.md) · [Model](full_reports/Model/WRITEUP.md) · [RACE](full_reports/RACE/WRITEUP.md) · [Calls](full_reports/Calls/WRITEUP.md)
+
+I had learned to look there on an earlier project, [ATRIA-EchoTrace](https://github.com/The-Adimension/ATRIA-EchoTrace/blob/main/docs/architecture.md), where a library update left 324 of an adapter's 802 tensors unloaded and the model still drew plausible heart contours.
+
+## How I worked
+
+Every step went through the same loop.
+
+![Five steps: calibrate, change, run, read, repeat, with the logs deciding the next change](figures/5_method.png)
+
+## What I changed
+
+![Where each agent came from: the hosts' sample, Budget-Fit, my own agents, v4 and RACE](figures/4_lineage.png)
+
+| Setting | Budget-Fit | v4 (mine) |
+|---|---|---|
+| Thinking budget | 4,096 tokens | 2,048 tokens |
+| Output limit | 8,192 tokens | 6,144 tokens |
+| Fallback rule for rejected edits | no | yes |
+| Rule on documentation examples | original | reworded |
+| `get_code_subgraph` tool | available | removed |
+
+The first and third came from things I had measured. The output limit follows from the thinking budget, and I have no evidence for the reworded rule. The prompt already forbids the removed tool, so my comparison agent drops it too.
+
+For the thinking budget I also looked at [Ayush Thakur's local study](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/746250) of 6 October: 50 of 129 tasks at 2,048 tokens and 48 at 4,096. That is a small difference, and Thakur kept 4,096. [Kai later reported](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) the opposite, that less thinking hurt.
+
+To test the changes, I compared Budget-Fit and v4 over three runs each on the same 34 tasks from `fastapi` and `rich`, with Gemma 4 31B (`gemma-4-31b-it-qat-w4a16-ct`) on four L4 GPUs. The first run of each was in October, during the competition. The other two came after it closed, and I wrote down my predictions before looking at them.
+
+## How an edit call breaks
+
+![A tool call passes from model to server to harness to tool, and can fail at the server or at the harness](figures/6_call_path.png)
+
+Gemma 4 writes a tool call as text, and opens and closes every string with a special token, `<|"|>`. Sometimes the closing token is missing, usually with a backtick sitting where it should be. The string then runs on, swallows the name of the next parameter, and the harness rejects the call because that parameter never arrived.
+
+![Two edit calls side by side: one with every closing token, one where a backtick replaces it](figures/1_broken_call.png)
+
+I saw this pattern in 190 of 194 rejected edit and write calls, and in 1 of 687 accepted ones.
+
+I was not the first to see this. [joe_qrq described it](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) on 5 November, with the swallowed `old_string` and the repeating loop. [Kai (hank0123)](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) traced it on 3 December to backticks around argument values and the server's parser, and tried a one-line prompt fix. What I add is counts from my own runs, and a test of a different fix.
+
+Backticks in the code itself go with it too: 61 of 89 such calls were rejected, against 133 of 792 without them. Most rejected calls had none in their code, which fits Kai's finding that the model adds them around the value.
+
+## What it costs
+
+Often the model simply tries again with exactly the same call. Across nine runs it did this 127 times, and all 127 were rejected again.
+
+The worst case was Budget-Fit on the task `fastapi_5624`. It sent the same broken call 22 times in a row until time ran out. v4 solved this task in all three of its runs.
+
+![Timeline of 37 tool calls: six normal ones, then 31 rejected edits until the time limit](figures/2_repeat_loop.png)
+
+The harness counted only 6 of these 37 calls, so the 28-call limit never stepped in. Kai reported this as well.
+
+Most loops are shorter. Still, comparing runs of the same task, those with a rejected edit solved it less often on 9 tasks and more often on 1 (sign test p = 0.021, a test I chose after the runs).
+
+## Did my fallback rule help?
+
+The rule tells the model not to resend a rejected call, and to make the edit with a short Python script instead. This is what it did next after a rejected edit:
+
+| Next step | Budget-Fit | v4 |
+|---|---|---|
+| Same call again | 54 times | 41 times |
+| A changed edit call | 21 times | 14 times |
+| A script | 0 times | 14 times |
+| Something else, or nothing | 8 times | 4 times |
+
+It helped in part. v4 did switch to a script, which Budget-Fit never did, and 16 of its 17 edits by script came after a rejected edit of that same file. But more than half the time it still resent the broken call, against the rule's own words.
+
+## The thinking budget, and the score
+
+![Six runs: v4 has no very long model calls and a steady two time-outs, while tasks solved overlap](figures/3_six_runs.png)
+
+Halving the budget removed the very long model calls in every run. That matters under a clock: in Budget-Fit, all 13 task runs that timed out had a call over 3,000 tokens, against 10 of the 89 that finished. With v4, time-outs fell from 13 to 6 of 102 task runs, a drop that is not statistically significant (p = 0.070).
+
+Tasks solved is another story. v4 comes out slightly ahead, but the difference is well within chance (sign test over tasks, p = 0.79). Even identical reruns of one notebook differ on 4 to 10 of the 34 tasks.
+
+## Two side questions
+
+**Does a smaller model do?** The same v4 agent on 19 tasks solved 6 with Gemma 4 12B, and 15, 15 and 16 with 31B. The two sizes also fail differently. 12B had none of its 26 edit calls rejected, but it loops and misses its edits. 31B sometimes writes a space or comma where the call format needs a colon, so the server finds no call at all; correcting that one character made 47 such replies readable. The harness then tells the agent its reply was cut off, which it was not. There is only one 12B run. [Full report](full_reports/Model/WRITEUP.md)
+
+**Can three agents race?** I let three 31B agents share one server and submitted the first fix claimed. The server worked harder, and the race solved some tasks no single agent had, while losing others. The latest version solved 27 of 34 tasks in one run. Its score is not settled. [Full report](full_reports/RACE/WRITEUP.md)
+
+## What I take from this
+
+My changes altered the behaviour they were aimed at. I cannot show that they made the agent better at solving tasks.
+
+If you write rules into an agent's prompt, check what the model actually did afterwards. And if you build on Gemma 4's tool calling, watch the closing token. [MedGemma 2](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/) is built on Gemma 4 and adds medical tool calling. I have not tested whether any of this carries over, and that is what I would like to look at next. I already have 21,874 coded tool calls and 22,353 coded replies from 27 runs to start from: [what they show so far](full_reports/Calls/WRITEUP.md).
+
+## Limits
+
+These are 34 tasks from two repositories, run in my own notebooks and not on Kaggle's scorer. Three runs per agent can show that a behaviour repeats, but they cannot measure a small gain in score. The broken-token pattern was found after the runs, so it is a description and not a test.
+
+## More
+
+- Notebooks: [Budget-Fit runs](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4)
+- The longer account: [the full flagship report](full_reports/Flagship/WRITEUP.md)
+- All hypotheses and tests: [the Core report](full_reports/Core/WRITEUP.md)
+- The call traces: [the Calls report](full_reports/Calls/WRITEUP.md)
+- [Every notebook, and why](NOTEBOOKS.md) · [All resources and credits](RESOURCES.md)
+
+Most of v4's prompt is Henao's, and Budget-Fit is itself built on the hosts' sample submission. The questions, experiments and agent designs are mine, and I approved every run and submission. I used Claude Code to write code, process the data and help draft this text. This is an independent competition entry, not a Google or Kaggle publication. Text and figures: CC BY 4.0.
+
+---
+
+**Shehab Anwer · The Adimension**
+[GitHub](https://github.com/The-Adimension) · [Kaggle](https://www.kaggle.com/habanwer) · [Hugging Face](https://huggingface.co/ShehabAnwer) · [LinkedIn](https://www.linkedin.com/company/theadimension/) · [X](https://x.com/theadimension) · [Bluesky](https://bsky.app/profile/theadimension.bsky.social)
+
+---
 
 ## Cite
 
@@ -33,7 +143,7 @@ The writeups behind our entry in [Google - The Gemma 4 Developer Agent Competiti
 
 ## What is not in this repository
 
-Task statements, repository code, test names and model replies are not in this repository. The public Kaggle notebooks hold the run outputs, in each notebook's version history. The data tables, protocols and run records behind the numbers are not published here.
+Task statements, repository code, test names and model replies are not in this repository. The public Kaggle notebooks hold the run outputs, in each notebook's version history. The data tables, protocols and run records behind the numbers are not published here. The scripts in each `analysis/` folder show how numbers and figures were made; they read those unpublished tables, so they do not all run from this repository alone.
 
 ## Licences
 

@@ -1,0 +1,7 @@
+kind,n,context_tokens,call_size,session_share,seconds
+tool call ok,18346,7918.0,72.0,0.514,2.4
+command failed,1916,8007.0,107.0,0.519,2.4
+arguments rejected,617,10653.0,272.0,0.677,5.5
+edit text not found,128,10036.5,516.0,0.719,7.5
+raw tool-call text,60,13204.0,444.0,0.774,4.1
+thought markers,45,5085.0,392.0,0.553,2.4
