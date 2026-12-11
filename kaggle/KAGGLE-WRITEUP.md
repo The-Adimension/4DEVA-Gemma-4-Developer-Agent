@@ -6,7 +6,7 @@ Shehab Anwer · The Adimension · 4DEVA
 
 My agent finished 11th of 7,142 in [Google's Gemma 4 Developer Agent Competition](https://www.kaggle.com/competitions/gemma-4-developer-agent), with a private score of 0.20 and a gold medal. It is W. E. Henao's public [Budget-Fit](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent) agent with a few small changes of mine.
 
-![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](kaggle_leaderboard_row.png)
+![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/kaggle_leaderboard_row.png)
 
 I submitted that same file twice. It scored 0.13 once and 0.20 once.
 
@@ -14,7 +14,7 @@ So the score could not tell me whether my changes did anything. The logs could.
 
 I had learned to look there on an earlier project, [ATRIA-EchoTrace](https://github.com/The-Adimension/ATRIA-EchoTrace/blob/main/docs/architecture.md), where a library update left 324 of an adapter's 802 tensors unloaded and the model still drew plausible heart contours.
 
-![Timeline from 23 September to mid-December: each stage of the work in one word, with the competition deadlines](0_timeline.png)
+![Timeline from 23 September to mid-December: each stage of the work in one word, with the competition deadlines](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/0_timeline.png)
 
 **Read further**
 
@@ -25,11 +25,11 @@ I had learned to look there on an earlier project, [ATRIA-EchoTrace](https://git
 
 Every step went through the same loop.
 
-![Five steps: calibrate, change, run, read, repeat, with the logs deciding the next change](5_method.png)
+![Five steps: calibrate, change, run, read, repeat, with the logs deciding the next change](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/5_method.png)
 
 ## What I changed
 
-![Where each agent came from: the hosts' sample, Budget-Fit, my own agents, v4 and RACE](4_lineage.png)
+![Where each agent came from: the hosts' sample, Budget-Fit, my own agents, v4 and RACE](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/4_lineage.png)
 
 | Setting | Budget-Fit | v4 (mine) |
 |---|---|---|
@@ -47,11 +47,11 @@ To test the changes, I compared Budget-Fit and v4 over three runs each on the sa
 
 ## How an edit call breaks
 
-![A tool call passes from model to server to harness to tool, and can fail at the server or at the harness](6_call_path.png)
+![A tool call passes from model to server to harness to tool, and can fail at the server or at the harness](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/6_call_path.png)
 
 Gemma 4 writes a tool call as text, and opens and closes every string with a special token, `<|"|>`. Sometimes the closing token is missing, usually with a backtick sitting where it should be. The string then runs on, swallows the name of the next parameter, and the harness rejects the call because that parameter never arrived.
 
-![Two edit calls side by side: one with every closing token, one where a backtick replaces it](1_broken_call.png)
+![Two edit calls side by side: one with every closing token, one where a backtick replaces it](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/1_broken_call.png)
 
 I saw this pattern in 190 of 194 rejected edit and write calls, and in 1 of 687 accepted ones.
 
@@ -65,7 +65,7 @@ Often the model simply tries again with exactly the same call. Across nine runs 
 
 The worst case was Budget-Fit on the task `fastapi_5624`. It sent the same broken call 22 times in a row until time ran out. v4 solved this task in all three of its runs.
 
-![Timeline of 37 tool calls: six normal ones, then 31 rejected edits until the time limit](2_repeat_loop.png)
+![Timeline of 37 tool calls: six normal ones, then 31 rejected edits until the time limit](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/2_repeat_loop.png)
 
 The harness counted only 6 of these 37 calls, so the 28-call limit never stepped in. Kai reported this as well.
 
@@ -86,7 +86,7 @@ It helped in part. v4 did switch to a script, which Budget-Fit never did, and 16
 
 ## The thinking budget, and the score
 
-![Six runs: v4 has no very long model calls and a steady two time-outs, while tasks solved overlap](3_six_runs.png)
+![Six runs: v4 has no very long model calls and a steady two time-outs, while tasks solved overlap](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/3_six_runs.png)
 
 Halving the budget removed the very long model calls in every run. That matters under a clock: in Budget-Fit, all 13 task runs that timed out had a call over 3,000 tokens, against 10 of the 89 that finished. With v4, time-outs fell from 13 to 6 of 102 task runs, a drop that is not statistically significant (p = 0.070).
 
@@ -110,7 +110,7 @@ These are 34 tasks from two repositories, run in my own notebooks and not on Kag
 
 ## The certificate
 
-![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](kaggle_gold_certificate.png)
+![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/kaggle_gold_certificate.png)
 
 ## More
 

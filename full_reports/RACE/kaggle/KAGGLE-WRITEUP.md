@@ -4,7 +4,7 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 
 *RACE: Rapid Agentic Coding Engine. Three Gemma 4 31B engineers on one server; the first claimed fix is submitted.*
 
-![Overview: concept, implementation and outcome of the RACE report](00_overview.png)
+![Overview: concept, implementation and outcome of the RACE report](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/00_overview.png)
 
 ## In short
 
@@ -16,9 +16,9 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 
 ## 1 · Beyond scores: where the gold medal came from
 
-![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](kaggle_leaderboard_row.png)
+![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/kaggle_leaderboard_row.png)
 
-![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](kaggle_gold_certificate.png)
+![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/kaggle_gold_certificate.png)
 
 | Submission | Bundle | Model | Public score | Private score | After the deadline |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ The plan of 2026-10-17 drew the design from these: concurrent requests on the sa
 
 What is new against v4 and the public bundles we read: several copies of one engineer decode at once on the scorer's single server; the engineers run as `AgentTool`s, the way around a crash of a tool-calling `ParallelAgent` under the harness's compaction in google-adk 1.36; isolation by git worktrees inside `/workspace`; selection by the first finished claim, with no judge.
 
-![G04 · RACE design](g04_race_design.png)
+![G04 · RACE design](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/g04_race_design.png)
 
 ## 4 · How each version answered the run before it
 
@@ -83,7 +83,7 @@ Each version's bundle is embedded in its notebook, listed under Notebooks below.
 
 ### 5.1 Run by run
 
-![R01](r01_runs_by_version.png)
+![R01](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/r01_runs_by_version.png)
 
 | Run | Version | Solved | At the time cap | No lane claimed | Context-window overflows | Requests in flight |
 |---|---|---|---|---|---|---|
@@ -109,7 +109,7 @@ Context-window overflows are requests the server refused because prompt and outp
 
 ### 5.2 Two ways to more tokens per second
 
-![R05](r05_server_use.png)
+![R05](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/r05_server_use.png)
 
 | Measure | 31B single agent (5 runs) | 12B single agent (run 21) | 31B race (4 runs) |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Context-window overflows are requests the server refused because prompt and outp
 
 ### 5.3 Where the race adds (exploratory)
 
-![R02](r02_where_the_race_adds.png)
+![R02](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/r02_where_the_race_adds.png)
 
 | Tasks grouped by single-agent runs that solved them | Tasks | Single-agent solves | Race solves |
 |---|---|---|---|
@@ -138,7 +138,7 @@ Per task, the race's share is higher on 11 tasks and lower on 6 (p = 0.33); the 
 
 ### 5.4 v5.3's markers
 
-![R03](r03_v53_markers.png)
+![R03](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/r03_v53_markers.png)
 
 | Marker | Run 22 (v5.0) | Run 25 (v5.2) | Run 28 (v5.2) | Run 33 (v5.3) |
 |---|---|---|---|---|
@@ -149,7 +149,7 @@ Per task, the race's share is higher on 11 tasks and lower on 6 (p = 0.33); the 
 
 ### 5.5 Which engineer wins
 
-![R04](r04_winners_by_lane.png)
+![R04](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/r04_winners_by_lane.png)
 
 | Winning lane | Run 22 | Run 25 | Run 28 | Run 33 |
 |---|---|---|---|---|
@@ -160,11 +160,11 @@ Per task, the race's share is higher on 11 tasks and lower on 6 (p = 0.33); the 
 
 Each engineer has its own temperature and its own prompt, so the two cannot be separated; per-engineer failure rates:
 
-![K07](k07_temperature_and_context_fill.png)
+![K07](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/k07_temperature_and_context_fill.png)
 
 The requests the server refused, run by run, and the failure rate by server load:
 
-![K08](k08_server_load_and_rejections.png)
+![K08](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/RACE/kaggle/k08_server_load_and_rejections.png)
 
 ### 5.6 Runtime on the hard tasks
 

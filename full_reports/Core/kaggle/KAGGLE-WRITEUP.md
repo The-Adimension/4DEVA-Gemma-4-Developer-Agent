@@ -4,7 +4,7 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 
 *Same score, different behaviour: what our Gemma 4 agent's changes actually did.*
 
-![Overview: concept, implementation and outcome of the Core report](00_overview.png)
+![Overview: concept, implementation and outcome of the Core report](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/00_overview.png)
 
 ## In short
 
@@ -41,13 +41,13 @@ v4's prompt is 89% Budget-Fit's text, and Budget-Fit's prompt is itself built on
 
 The same v4 file was scored twice on Kaggle: 0.13 and 0.20 on the private board. Locally, v4 solved one task more than Budget-Fit in a single run each, while identical reruns of one notebook differ on 4 to 10 of 34 tasks across all eight rerun pairs we have:
 
-![C02](c02_rerun_noise.png)
+![C02](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c02_rerun_noise.png)
 
 Single-run scores of coding agents are known to vary this much ([Bjarnason et al., 2026](https://arxiv.org/abs/2602.07150); for this competition, [discussion 765079](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079)). But the first pair of runs showed clear differences exactly where v4's changes act: 8 calls over 4,096 tokens against 0, 6 tasks at the 8-minute cap against 2, and 36 python here-document scripts against 0. Each change answered an earlier observation: with thinking on, 8 of 10 tasks hit our 5-minute cap in run 14 ([`gemma4-deva-l2t`](https://www.kaggle.com/code/habanwer/gemma4-deva-l2t)); and Gemma 4 sends edit calls whose arguments the harness rejects ([discussion 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)).
 
 **The runs behind v4's changes.** Our v3 (run 18, thinking budget 2,048) and Budget-Fit (run 19, 4,096) ran side by side on 2026-10-10, on the same 34 tasks:
 
-![C10](c10_runs_behind_v4.png)
+![C10](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c10_runs_behind_v4.png)
 
 | Measure | Run 18 (v3) | Run 19 (Budget-Fit) |
 |---|---|---|
@@ -103,19 +103,19 @@ Predictions, fixed before the new runs:
 
 **H5 · the score.** Over tasks, v4 solved more often on 8 tasks and Budget-Fit on 6; 20 tasks were equal.
 
-![C01](c01_score_task_matrix.png)
+![C01](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c01_score_task_matrix.png)
 
 **H1 · long calls.** Halving the thinking budget removed every call over 4,096 tokens, in all three v4 runs.
 
-![C03](c03_tokens_per_call.png)
+![C03](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c03_tokens_per_call.png)
 
 **H2 · time caps.** Capped task runs: 13 of 102 with Budget-Fit, 6 of 102 with v4. Only 8 tasks differ between the agents; the difference is not significant.
 
-![C04](c04_time_caps_by_task.png)
+![C04](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c04_time_caps_by_task.png)
 
 **H3 · long calls and time-outs.** All 13 Budget-Fit task runs that hit the cap had a call over 3,000 tokens, against 10 of the 89 that finished.
 
-![C05](c05_long_calls_and_time_caps.png)
+![C05](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c05_long_calls_and_time_caps.png)
 
 **H4 · the fallback rule.** H4 counted python here-documents sent through `run_command`, and it holds: v4 sent them in every run, Budget-Fit never. The count shows the command's form, not the rule at work. Only 17 of the 158 scripts changed a file; the other 141 ran or tested code. 16 of the 17 came after a rejected edit of the same file, so the rule fired on its trigger. Five of the 17 edited a test file, which the prompt forbids.
 
@@ -123,7 +123,7 @@ The rule also says not to resend a rejected call unchanged. 41 of v4's 73 reject
 
 The breakage itself was public before our analysis. joe_qrq [reported on 5 November](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) that `old_string` is swallowed into `new_string` after a stray backtick and that the same call repeats. Kai (hank0123) [traced it on 3 December](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) to backticks around argument values and the server's tool-call parser, and tested a one-line prompt rule. What is ours here is the test of a different rule and the counts from our runs.
 
-![C06](c06_what_the_fallback_did.png)
+![C06](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c06_what_the_fallback_did.png)
 
 | Measure | v4 run 20 | v4 run 30 | v4 run 32 |
 |---|---|---|---|
@@ -138,7 +138,7 @@ Counts: [`analysis/fallback_numbers.csv`](https://github.com/The-Adimension/4DEV
 
 **H6 · task-level wins.** None of the 5 tasks picked from the first pair kept its direction in both new pairs.
 
-![C08](c08_task_wins.png)
+![C08](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c08_task_wins.png)
 
 Exploratory results:
 - **Hard core (E1):** 4 tasks fail in all six runs, each on the same tests in every run that has a test result (one run of `rich_4075` hit the time cap with no patch and was not tested).
@@ -146,7 +146,7 @@ Exploratory results:
 - **Kinds of failure (E3):** Budget-Fit's failed task runs include more time-outs (13 against 6) and more patches with no test passing (6 against 1); v4's include more empty patches (11 against 7).
 - **Off-target (E5):** tool calls per task barely change (median difference per pair −1, 0 and 0 calls), and v4's first edit of any file comes 8, 7 and 2 seconds earlier at the median; only the first pair's difference is significant (p = 0.043).
 
-![C09](c09_early_edit.png)
+![C09](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c09_early_edit.png)
 
 ## 5 · What is new, and what is not
 

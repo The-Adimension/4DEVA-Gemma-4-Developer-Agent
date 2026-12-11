@@ -2,7 +2,7 @@
 
 For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer Agent Competition on Kaggle
 
-![Overview: concept, implementation and outcome of the Model report](00_overview.png)
+![Overview: concept, implementation and outcome of the Model report](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Model/kaggle/00_overview.png)
 
 ## The question
 
@@ -43,7 +43,7 @@ v4 for 12B has the same prompt and sampling files as v4, byte for byte. The Budg
 
 The competition allows four base models: Gemma 4 31B, 12B, E4B and E2B (Model Selection, Budget, and Harness Rules). It also offers a $10,000 bonus prize for the highest-ranking submission that uses E2B or E4B (Prizes), tracked in R. Holbrook's [Small Model Leaderboard notebook](https://www.kaggle.com/code/ryanholbrook/gemma-4-developer-agent-small-model-leaderboard).
 
-![M05](m05_four_sizes_one_stack.png)
+![M05](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Model/kaggle/m05_four_sizes_one_stack.png)
 
 | Measure | 31B | 12B | E4B | E2B |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ The three bundles are the hosts' sample (Original Harness), Budget-Fit and 4DEVA
 
 ## 1 · The model size moved the outcome
 
-![M01](m01_same_design_two_sizes.png)
+![M01](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Model/kaggle/m01_same_design_two_sizes.png)
 
 | Measure (19 tasks) | 31B run 20 | 31B run 30 | 31B run 32 | 12B run 21 |
 |---|---|---|---|---|
@@ -85,7 +85,7 @@ With one request in flight, like 31B, 12B generated about twice the tokens per w
 
 ## 2 · The agent design moved 31B within its rerun spread
 
-![M02](m02_size_against_design.png)
+![M02](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Model/kaggle/m02_size_against_design.png)
 
 | Run | Bundle | Model | Solved | Tool calls failed | Replies with markers, loop, cut or raw call text | Calls over 4,096 tokens |
 |---|---|---|---|---|---|---|
@@ -101,7 +101,7 @@ Over tasks, Budget-Fit and v4 do not differ (sign test p = 0.79, [Part 1](https:
 
 ## 3 · Two sizes, two ways to fail at the tool call
 
-![M04](m04_two_ways_to_fail.png)
+![M04](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Model/kaggle/m04_two_ways_to_fail.png)
 
 | Tool calls the harness ran or refused | 31B (v4, runs 20, 30, 32) | 12B (v4, run 21) |
 |---|---|---|
@@ -120,13 +120,13 @@ Over tasks, Budget-Fit and v4 do not differ (sign test p = 0.79, [Part 1](https:
 
 vLLM's gemma4 parser requires the literal `call:`. All four model sizes share one tokenizer, and their chat templates write past calls as `call:name{…}`. When the server returns no call, google-adk 1.36.1 treats the reply as the final answer and the turn ends. The competition harness then sends a continuation message, up to three in a row; for an unclosed `<|tool_call>` it says the reply reached the token limit, even when only the character after `call` was wrong. The per-call profile of the same four runs, with the spread of the three 31B runs as the band:
 
-![K09](k09_12b_against_31b.png)
+![K09](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Model/kaggle/k09_12b_against_31b.png)
 
 On `fastapi_14458`, one 12B call repeated the empty thought channel `<|channel>thought\n<channel|>` until the 6,144-token limit. 31B with v4 on the same task had a longest call of 2,262 tokens, no leaked markers, and solved it (notebook [`gemma4-deva-s2-runway`](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-runway)).
 
 ## 4 · What a parser or a setting repairs
 
-![M03](m03_fix_attempts.png)
+![M03](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Model/kaggle/m03_fix_attempts.png)
 
 **Replay A** re-parsed every recorded reply of runs 21 and 32 (1,260 replies) after three parser repairs.
 
