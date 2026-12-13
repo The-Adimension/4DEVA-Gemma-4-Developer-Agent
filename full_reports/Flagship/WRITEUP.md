@@ -13,9 +13,17 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 - **The fallback rule fired on its trigger.** v4's here-document scripts edited a file 17 times, 16 of them after a rejected edit of that file. It did not stop the model from resending rejected calls unchanged: 41 of 73.
 - **The next question is bigger than the competition:** how Gemma 4 calls tools matters for what is built on it, including MedGemma 2.
 
-![G01 · One gold medal, read through its logs](figures/g01_at_a_glance.png)
+![G01 · One gold medal, read through its logs](kaggle/plain/g01_at_a_glance.png)
+
+**G01 · One gold medal, read through its logs.** Gemma 4 31B developer agent: a public base, four tested edits, three unchanged reruns of each.
+
+*Data: Kaggle [leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard); our run records (tables not published); [`edit_call_numbers.csv`](analysis/edit_call_numbers.csv) · CC BY 4.0*
 
 ![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](../../figures/kaggle_leaderboard_row.png)
+
+**Final private leaderboard row.** Rank 11 of 7,142 teams, score 0.20, gold medal.
+
+*Source: Kaggle [leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard), read 10 December 2026*
 
 ## 1 · Why read the logs
 
@@ -27,7 +35,11 @@ Open weights, open licences and this competition boosted my skills. I learned fa
 
 ## 2 · A public base and four tested edits
 
-![G02 · From logs to edits to a test](figures/g02_study_flow.png)
+![G02 · From logs to edits to a test](kaggle/plain/g02_study_flow.png)
+
+**G02 · From logs to edits to a test.** How the agent was changed, and how the changes were checked afterwards.
+
+*Data: our run records (tables not published); [`edit_calls.csv`](analysis/edit_calls.csv) · CC BY 4.0*
 
 Budget-Fit gave my agent a stable base. 89% of v4's prompt text is Henao's, and Budget-Fit is itself built on the hosts' sample submission.
 
@@ -57,16 +69,22 @@ Run 8, at temperature 1.0, had 60 of its 61 edit calls rejected.
 
 **How a call breaks.** Gemma 4 writes a tool call as text in a fixed format: `call:edit_file{filepath:<|"|>…<|"|>,new_string:<|"|>…<|"|>,old_string:<|"|>…<|"|>}`. The parameters come in alphabetical order, and every string is opened and closed by one special token, `<|"|>`. In a rejected call, one string's closing token is missing. The string then runs on to the next `<|"|>`, which is meant to open the next parameter, and takes that parameter's name in as text. What follows is read outside any string. In 95 rejected calls it was cut into stray parameter names made of code, and the swallowed parameter never arrived. `new_string` comes just before `old_string`, so `old_string` is the parameter most often lost.
 
-**Who described this first.** The breakage was public before my analysis. joe_qrq [reported on 5 November](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) that `old_string` goes missing because its name is swallowed into `new_string` after a stray backtick, with the same call repeating many times. Kai (hank0123) [traced it on 3 December](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) to backticks around argument values and the server's tool-call parser, and tested a one-line prompt rule against it. I add counts from my own runs and a test of a different rule.
+**Who described this first.** The breakage was public before my analysis: Pilkwang Kim ([blog post](https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/), 23 October), joe_qrq ([Kaggle discussion thread 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051), 5 November), [vLLM issue 71392](https://github.com/vllm-project/vllm/issues/71392) (2 December), Kai, hank0123 ([Kaggle discussion thread 764648](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648), 3 December) and Jason Krijgsman, jasonkrijgsman ([Kaggle writeup](https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l), 3 December). I add counts from my own runs and a test of a different rule. The token-level replay is in [Token-Retrieval-Agent](https://github.com/The-Adimension/Token-Retrieval-Agent) and the public Kaggle notebook [gemma4-deva-token-replay](https://www.kaggle.com/code/habanwer/gemma4-deva-token-replay).
 
-![K10 · How a Gemma 4 edit call is rejected](figures/k10_how_an_edit_call_breaks.png)
+![K10 · How a Gemma 4 edit call is rejected](kaggle/plain/k10_how_an_edit_call_breaks.png)
+
+**K10 · How a Gemma 4 edit call is rejected.** A string runs past its end because its closing token is missing; the next parameter's name becomes text, and that parameter never arrives. Code text is not shown: the boxes give its place. Descriptive counts, not a test.
+
+*Data: [`edit_calls.csv`](analysis/edit_calls.csv), [`heredoc_scripts.csv`](analysis/heredoc_scripts.csv) · Kaggle notebooks [gemma4-deva-l3-s34-v3](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3), [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4) (runs 18–20, 29–32) · CC BY 4.0*
 
 | Edit and write calls, runs 18-20 and 29-32 | Rejected | Accepted |
 |---|---|---|
 | calls | 194 calls | 687 calls |
 | a parameter's name inside another parameter's text | 190 calls | 1 call |
 | stray parameter names made of code | 95 calls | 0 calls |
-| the `<\|"\|>` token itself inside the text | 12 calls | 0 calls |
+| the `<\|"\|>` token itself inside a parameter name or text | 12 calls | 0 calls |
+
+Accepted calls are those the tool ran without error. Another 68 edit and write calls reached the tool and returned other errors; they are in neither column.
 
 | Rejected calls: character just before the swallowed name | Calls |
 |---|---|
@@ -85,7 +103,11 @@ One call lacked two parameters. `write_file` takes `content` before `filepath`, 
 
 **Which calls break.** The backtick that stands where the closing token belongs is counted only as that marker. Apart from it, code that holds backticks of its own was rejected far more often, in every agent, repository and context band I checked.
 
-![K11 · What goes with rejected calls](figures/k11_what_goes_with_rejected_calls.png)
+![K11 · A backtick in the code goes with rejection in every group checked](kaggle/plain/k11_what_goes_with_rejected_calls.png)
+
+**K11 · A backtick in the code goes with rejection in every group checked.** Accepted and rejected edit and write calls, Gemma 4 31B, seven runs. Exploratory, not pre-registered; rows overlap. The backtick in the closing token's place is not counted as code. Argument size is left out: a rejected call loses part of its text.
+
+*Data: [`edit_calls.csv`](analysis/edit_calls.csv), [`heredoc_scripts.csv`](analysis/heredoc_scripts.csv) · Kaggle notebooks [gemma4-deva-l3-s34-v3](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3), [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4) (runs 18–20, 29–32) · CC BY 4.0*
 
 | Group | Code with a backtick: rejected | Code with a backtick: calls | Code without: rejected | Code without: calls |
 |---|---|---|---|---|
@@ -109,7 +131,11 @@ All of this is an association found after the runs, not a test.
 
 **When the model repeats itself.** A rejected call can return in exactly the same form. Across all nine single-agent 31B runs on these tasks (runs 18-20, 23, 27, 29-32), the model sent a rejected call again unchanged 127 times, and the harness rejected all 127 again. The worst case used up a whole task:
 
-![K13 · Gemma 4 can resend the same broken edit call until the clock runs out](figures/k13_the_repeat_loop.png)
+![K13 · Gemma 4 can resend the same broken edit call until the clock runs out](kaggle/plain/k13_the_repeat_loop.png)
+
+**K13 · Gemma 4 can resend the same broken edit call until the clock runs out.** The harness rejects the call and the model sends it again unchanged. Here the harness counted 6 of 37 calls, so the call limit never stopped it; the 8-minute cap did. 389 of 461 s went to rejected edit calls. Exploratory; nine runs of Budget-Fit, v3 and v4. "none": no rejected call in the task run.
+
+*Data: [`loop_runs.csv`](analysis/loop_runs.csv), [`loop_case.csv`](analysis/loop_case.csv) · Kaggle notebooks [gemma4-deva-l3-s34-v3](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3), [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng), [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4) and [gemma4-deva-l3-s34-v4ctl](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4ctl) (runs 18–20, 23, 27, 29–32) · CC BY 4.0*
 
 | Budget-Fit run 31, `fastapi_5624` | Value |
 |---|---|
@@ -126,7 +152,7 @@ The harness counted 6 of the 37 calls, so the 28-call limit never stopped the lo
 
 | All 306 task runs, longest run of the same rejected call | Task runs | Solved |
 |---|---|---|
-| none | 242 runs | 155 runs |
+| no rejected call | 242 runs | 155 runs |
 | 1-2 in a row | 39 runs | 33 runs |
 | 3-7 in a row | 22 runs | 14 runs |
 | 8 or more in a row | 3 runs | 0 runs |
@@ -139,13 +165,25 @@ Pooled over all tasks, short repeats show no harm, but pooling mixes easy and ha
 
 I wrote it from the October records, before I knew the mechanism above. A shell command carries its text in a single argument, and shell calls were never rejected.
 
+**How the logs led here.**
+- **27 September to 10 October (runs 03 to 19).** Edit calls were rejected with "mandatory input parameters are not present"; shell calls never were (0 of 2,316). Run 8, on 28 September, lost 60 of 61 edit calls.
+- **10 October (runs 18 and 19).** Rejected calls showed code where a parameter belonged and quotes, backslashes or backticks where the text broke, and the model resent the same call next: 21 of 38 in run 18, 10 of 17 in run 19. Each clause of the rule comes from one of these.
+- **11 October (run 20).** v4's first run, with the rule.
+- **7 and 8 December (runs 29 to 32), after the 2 December deadline.** Across v4's three runs, 16 of the 17 scripts that edited a file followed a rejected edit of it, yet 41 of 73 rejected calls were still resent unchanged. The cause lay below the prompt.
+- **After the deadline.** The traces keep each call's arguments as the server parsed them, which showed the swallowed parameter name in 190 of 194. A replay through the competition's chat template, tokenizer and vLLM parser reproduced the break from one missing `<|"|>` (190 of 194) and showed the template writing it back into the history (184 of 194).
+- **13 December.** The replay runs publicly on Kaggle with the same counts: [gemma4-deva-token-replay](https://www.kaggle.com/code/habanwer/gemma4-deva-token-replay).
+
 Notebooks for these runs: [run 8](https://www.kaggle.com/code/habanwer/gemma4-deva-l2b) · [run 18](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3) · [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
 
 ## 4 · A smaller thinking budget
 
 Thinking costs time. In an early run with a 2,048-token thinking budget, 8 of 10 tasks hit my 5-minute cap; the run before it, with thinking off, had 1 of 10. In October, Budget-Fit at 4,096 tokens made 8 calls over 4,096 generated tokens, and my 2,048-token agent made none. Another team's local study pointed the same way ([discussion 746250](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/746250)): with a 60-minute cap per task, it solved 50 of 129 tasks at a 2,048-token budget and 48 at 4,096. So v4 halved Budget-Fit's thinking budget and lowered the output limit with it. v4's own `configs/sampling.yaml` records these reasons: the October pair and that study.
 
-![C03 · Tokens generated per model call](../Core/figures/c03_tokens_per_call.png)
+![C03 · Halving the thinking budget removed every call over 4,096 tokens (H1)](../Core/kaggle/plain/c03_tokens_per_call.png)
+
+**C03 · Halving the thinking budget removed every call over 4,096 tokens (H1).** Thinking budget 4,096 (Budget-Fit) vs 2,048 (v4); output limit 8,192 vs 6,144. Every model call of six runs. Prediction fixed before the reruns: 0 calls over 4,096 in every v4 run, at least 1 in every Budget-Fit run. Held in all 6.
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3 · CC BY 4.0*
 
 | Measure | Budget-Fit run 19 | Budget-Fit run 29 | Budget-Fit run 31 | v4 run 20 | v4 run 30 | v4 run 32 |
 |---|---|---|---|---|---|---|
@@ -157,9 +195,13 @@ Thinking costs time. In an early run with a 2,048-token thinking budget, 8 of 10
 
 The long calls are gone in every v4 run. Time-outs went down from 13 to 6 task runs of 102, which is not significant over tasks (p = 0.070).
 
-**The same server, two agents.** The run logs show the GPU server doing alike work for both: 31.8 to 32.2 generated tokens per second and about one request in flight in all six runs. The agents used it differently. v4 generated 210 to 231 thousand tokens per run against Budget-Fit's 247 to 256 thousand, and spent 116 to 127 agent minutes against 135 to 144. These two totals were not among my predictions and are not tested. Calls with rejected arguments did not fall.
+**The same server, two agents.** The run logs show the GPU server doing similar work for both: 31.8 to 32.2 generated tokens per second and about one request in flight in all six runs. The agents used it differently. v4 generated 210 to 231 thousand tokens per run against Budget-Fit's 247 to 256 thousand, and spent 116 to 127 agent minutes against 135 to 144. These two totals were not among my predictions and are not tested. Calls with rejected arguments did not fall.
 
-![G05 · Same GPU server, two agents: the run logs](figures/g05_gpu_runs.png)
+![G05 · Same GPU server, two agents: the run logs](kaggle/plain/g05_gpu_runs.png)
+
+**G05 · Same GPU server, two agents: the run logs.** Budget-Fit and v4, three runs each: same 34 tasks, 4x L4, vLLM 0.19.1, and the same server settings.
+
+*Data: our run records (tables not published); [`edit_call_numbers.csv`](analysis/edit_call_numbers.csv) · CC BY 4.0*
 
 Notebooks: [run 13, thinking off](https://www.kaggle.com/code/habanwer/gemma4-deva-l2g) · [run 14, thinking on](https://www.kaggle.com/code/habanwer/gemma4-deva-l2t) · [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
 
@@ -167,7 +209,11 @@ Notebooks: [run 13, thinking off](https://www.kaggle.com/code/habanwer/gemma4-de
 
 Why do long calls matter? Each task has a fixed time limit.
 
-![C05 · Long calls and time caps in Budget-Fit](../Core/figures/c05_long_calls_and_time_caps.png)
+![C05 · In Budget-Fit, runs that hit the time cap carry the long calls (H3)](../Core/kaggle/plain/c05_long_calls_and_time_caps.png)
+
+**C05 · In Budget-Fit, runs that hit the time cap carry the long calls (H3).** Within each task, the share of runs with a call over 3,000 tokens: higher in capped runs for 6 tasks, lower for 0, equal for 4. Exact two-sided sign test over tasks: p = 0.031 (pre-registered). Right: the first such task in alphabetical order.
+
+*Data: our run records (tables not published) · Budget-Fit runs 19, 29 and 31 ([gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng)) · CC BY 4.0*
 
 In Budget-Fit, all 13 task runs that hit the cap had a call over 3,000 generated tokens, against 10 of the 89 that finished. Comparing runs of the same task, the capped runs carry the long calls more often (p = 0.031). Long reasoning is [known to hurt coding agents](https://arxiv.org/abs/2502.08235); this shows how it looks for Gemma 4 31B under this competition's clock. The thinking budget and the output limit changed together, so these runs test them together.
 
@@ -177,7 +223,11 @@ Notebook: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemm
 
 The rule's action is a Python here-document run through the shell. A here-document is also the ordinary way to run a few lines of Python, and v4 used one 158 times. Counting them tells you how often that command form appeared. To know whether the rule fired, you have to look at what each script did.
 
-![K12 · What v4's fallback did](figures/k12_what_the_fallback_did.png)
+![K12 · v4's fallback fired on its trigger, but did not stop identical resends](kaggle/plain/k12_what_the_fallback_did.png)
+
+**K12 · v4's fallback fired on its trigger, but did not stop identical resends.** 158 here-document scripts in v4's three runs; 17 edited a file, 16 of them after a rejected edit of that file. Descriptive counts, not a test. The rule tells the model not to resend a rejected call unchanged.
+
+*Data: [`edit_calls.csv`](analysis/edit_calls.csv), [`heredoc_scripts.csv`](analysis/heredoc_scripts.csv) · Kaggle notebooks [gemma4-deva-l3-s34-v3](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3), [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4) (runs 18–20, 29–32) · CC BY 4.0*
 
 | Measure | v4 run 20 | v4 run 30 | v4 run 32 |
 |---|---|---|---|
@@ -194,7 +244,11 @@ It did not stop the other reaction. 41 of v4's 73 rejected calls were sent again
 
 Taken together, edit by edit:
 
-![G03 · Results, edit by edit](figures/g03_edit_by_edit.png)
+![G03 · Results, edit by edit](kaggle/plain/g03_edit_by_edit.png)
+
+**G03 · Results, edit by edit.** What each of v4's four edits rested on, and what three v4 runs showed.
+
+*Data: our run records (tables not published); [`edit_calls.csv`](analysis/edit_calls.csv), [`edit_call_numbers.csv`](analysis/edit_call_numbers.csv) · CC BY 4.0*
 
 Notebooks: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
 
@@ -202,7 +256,11 @@ Notebooks: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gem
 
 The same v4 file was submitted twice. Its private scores were 0.13 and 0.20, and the second is my row on the leaderboard. My own reruns show the same spread.
 
-![C02 · Identical reruns of one notebook](../Core/figures/c02_rerun_noise.png)
+![C02 · Identical reruns of one notebook differ on 4 to 10 of 34 tasks](../Core/kaggle/plain/c02_rerun_noise.png)
+
+**C02 · Identical reruns of one notebook differ on 4 to 10 of 34 tasks.** Each row: two runs of one byte-identical notebook on the same 34 tasks; exact two-sided sign test per pair. Largest: Budget-Fit, runs 29 and 31. October runs used Linux kernel 6.18.48, December runs 6.18.55 (run manifests).
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng), [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), [gemma4-deva-l3-s34-v4ctl](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4ctl) and [gemma4-deva-l3-s34-race52](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) · CC BY 4.0*
 
 Identical reruns of one notebook differ on 4 to 10 of 34 tasks. A gap of that size between single runs is run-to-run variation ([Bjarnason et al.](https://arxiv.org/abs/2602.07150); for this competition, [discussion 765079](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079)). I therefore claim what the logs show and not a better score: the edits changed the behaviour they targeted.
 
@@ -212,14 +270,18 @@ Rerun pairs: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/g
 
 **Model size** ([Part 2](../Model/WRITEUP.md)). The same v4 bundle on the same 19 tasks solved 6 with Gemma 4 12B and 15, 15 and 16 with 31B. The two sizes fail at the tool call in different ways:
 - **31B, rejected arguments.** It writes calls the server reads and the harness rejects, as in section 3.
-- **31B, unreadable calls.** It sometimes writes a space or a comma after `call` where the format needs `:`. The server then finds no call at all and the turn ends. The harness prompts the agent to carry on, saying the reply was cut off at the token limit although it was not. All three single-agent cases carried on; in a race, the engineer's turn simply ends. Setting that one character to `:` made 47 such replies readable (runs 7 to 33).
+- **31B, unreadable calls.** It sometimes writes a space or a comma after `call` where the format needs `:`. The server then finds no call at all and the turn ends. The harness prompts the agent to carry on, saying the reply was cut off at the token limit although it was not. All three single-agent cases carried on; in a race, the engineer's turn simply ends. Setting that one character to `:` made 47 such replies readable (runs 18 to 33).
 - **12B.** None of its 26 edit calls was rejected. It runs long, loops and misses its edits.
 
 There is one 12B run.
 
-**A race** ([Part 3](../RACE/WRITEUP.md)). RACE, the Rapid Agentic Coding Engine, runs three 31B engineers on one server and submits the first claimed fix. In every race run the server worked harder: 70 to 73 generated tokens per second against 31 to 32 for one agent. Each request was slower and tasks were not shorter. The race solved 7 of 28 attempts on tasks no single-agent run had solved, and lost 5 of 68 on tasks every single-agent run solved. Its score is not settled.
+**A race** ([Part 3](../RACE/WRITEUP.md)). RACE, the Rapid Agentic Coding Engine, runs three 31B engineers on one server and submits the first claimed fix. In every race run the server worked harder: 70 to 73 generated tokens per second against 31 to 32 for one agent. Each request was slower and tasks were not shorter. The race solved 7 of 28 attempts on tasks no single-agent run had solved, and lost 5 of 68 on tasks every single-agent run solved. Its two submissions were scored after the 2 December deadline: 0.15 and 0.13 on the private leaderboard, within the range of v4's two identical draws (0.13 and 0.20).
 
-![G04 · RACE: three engineers, one server, first claim wins](figures/g04_race_design.png)
+![G04 · RACE: three engineers, one server, first claim wins](kaggle/plain/g04_race_design.png)
+
+**G04 · RACE: three engineers, one server, first claim wins.** Rapid Agentic Coding Engine. Race runs against single-agent runs on the same 34 tasks.
+
+*Data: our run records (tables not published); [RACE report](../RACE/WRITEUP.md) (design and task groups) · CC BY 4.0*
 
 Notebooks: [12B](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b) · [race v5.0](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race) · [race v5.2](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) · [race v5.3](https://www.kaggle.com/code/habanwer/4deva-race-s34-v53).
 
@@ -227,11 +289,19 @@ Notebooks: [12B](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b)
 
 Rejected calls are not spread evenly across tools.
 
-![K06 · Which tools fail, and how](figures/k06_failures_by_tool_and_model.png)
+![K06 · Which tools fail, and how](kaggle/plain/k06_failures_by_tool_and_model.png)
+
+**K06 · Which tools fail, and how.** Failures per 1,000 calls by tool and model, split by kind. 12B: run 21 only (edit: 26 calls, write: 5).
+
+*Data: our run records (tables not published) · runs 03, 06–14 and 17–33 · CC BY 4.0*
 
 Across all tools, rejected calls come later in a task, with more context, and they are longer.
 
-![K05 · What failing calls have in common](figures/k05_failure_metadata.png)
+![K05 · What failing calls have in common](kaggle/plain/k05_failure_metadata.png)
+
+**K05 · What failing calls have in common.** Left: median context, size of the call (argument characters for tool calls, completion tokens for replies), point in the session and gap to the neighbouring call. Right: failure and leak rate by context size, runs 03, 06-14, 17-33. Context window: 32,768 tokens in every run.
+
+*Data: our run records (tables not published) · CC BY 4.0*
 
 | Median per call | Successful call | Arguments rejected |
 |---|---|---|
@@ -245,7 +315,7 @@ These are associations, not causes: edits are longer than reads and happen later
 
 I had been practising for Gemma 4 before this competition. I fine-tuned MedGemma 1, MedGemma 1.5 and Gemma 3 to trace the left ventricle on echo frames, then moved the same task to Gemma 4 E4B and used its selectable image resolution. At 280 image tokens, training on 1,600 frames took 66 minutes, a third of the time at 1,120 tokens. On 200 test frames, 132 outputs formed a geometric contour, with a mean Dice of 0.71 on those. These are geometric results, not clinical ones. That holds for my MedGemma models too, until training is fully expanded.
 
-What limits the next step is compute: GPU time, queues and the delays that come with them. The data to start from is already extracted: 21,874 coded tool calls and 22,353 coded replies from 27 runs, with no competition text in them.
+What limits the next step is compute: GPU time, queues and the delays that come with them. The data to start from is already extracted: 21,874 coded tool calls and 22,353 coded replies from 27 runs, with no competition text in them ([what they show so far](../Calls/WRITEUP.md)).
 
 ## Limits
 
@@ -258,6 +328,9 @@ What limits the next step is compute: GPU time, queues and the delays that come 
 - [Part 1 · Core](../Core/WRITEUP.md): hypotheses, tests and all ten figures.
 - [Part 2 · Model](../Model/WRITEUP.md): 12B against 31B at the tool call.
 - [Part 3 · RACE](../RACE/WRITEUP.md): the race design, versions and results.
+- [Calls](../Calls/WRITEUP.md): the 21,874 coded tool calls and 22,353 coded replies.
+- [Token-Retrieval-Agent](https://github.com/The-Adimension/Token-Retrieval-Agent): the edit-call mechanism, the recovery skill, the replay module and the counts.
+- [gemma4-deva-token-replay](https://www.kaggle.com/code/habanwer/gemma4-deva-token-replay): the token replay, a public Kaggle notebook on CPU that reads the 33 run notebooks' outputs.
 
 - Notebooks: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
 
