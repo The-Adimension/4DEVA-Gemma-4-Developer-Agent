@@ -117,6 +117,9 @@ Every outside source the writeups rest on. Each writeup also carries its own lis
 90. <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/by-yurnero-alehandreus-conor>
 91. <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/public-62-to-private-3346-29-identical-zip-rep>
 92. Kai (hank0123). *Post-competition write-up: why edit_file loses old_string, and why fixing it didn't move the LB*. Kaggle discussion, 3 December 2026. <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648>
+93. Kim P. *Gemma 4 Developer Agent, Part 2*. Blog post, 23 October 2026. <https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/>
+94. vLLM project. Issue 71392. GitHub, 2 December 2026. <https://github.com/vllm-project/vllm/issues/71392>
+95. Krijgsman J (jasonkrijgsman). Kaggle writeup, 3 December 2026. <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l>
 
 ## Our notebooks
 

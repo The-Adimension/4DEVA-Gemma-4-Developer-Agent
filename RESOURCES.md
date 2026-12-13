@@ -10,13 +10,16 @@ Each line says what that person did, and the dated page that shows it.
 - **Wilmer E. Henao**: Budget-Fit, the agent v4 is built on. [Notebook](https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent)
 - **Ryan Holbrook**: the getting-started steps my notebooks install with. [Notebook](https://www.kaggle.com/code/ryanholbrook/getting-started-gemma-4-developer-agent)
 - **Ayush Thakur (ayuraj)**, 6 October: local study of thinking, sampling, time limits and tools. [Thread](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/746250)
+- **Pilkwang Kim**, 23 October: an `edit_file` call fails when a backtick closes `new_string`, and `old_string` is absorbed into it. [Blog post](https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/)
 - **joe_qrq**, 5 November: first description I found of `old_string` being swallowed, and the repeat loop. [Thread](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)
 - **Kai (hank0123)**, 6 November and 3 December: cause traced to backticks and the parser, a prompt fix, and its limits. [Offer to team up](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756607) · [Write-up](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648)
+- **vLLM issue 71392**, 2 December: the same model on vLLM 0.19.1, a backtick closer swallowing the next argument. [Issue](https://github.com/vllm-project/vllm/issues/71392)
+- **Jason Krijgsman (jasonkrijgsman)**, 3 December: replay of refused edit calls and an adapter that removed the slips without a Kaggle gain. [Writeup](https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l)
 - **papajams**, 4 December: repeated draws of identical agents. [Thread](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079)
 - **Dmitrii Gluzdov, Purnima Pathak, Zbigniew Kirchner, Akmal Xodarev**: published task checks I compared my task sets with (datasets listed below).
 - **Claude Code (Anthropic)**: used under my direction to write code, process data and help draft the text.
 
-The threads and the two notebooks by Henao and Holbrook were opened on 10 December. The rest of the list below comes from my repository's reference file and was not reopened. I did not search every thread for earlier reports.
+The threads and the two notebooks by Henao and Holbrook were opened on 10 December; the blog post, the vLLM issue and Krijgsman's writeup were added on 13 December. The rest of the list below comes from my repository's reference file and was not reopened. I did not search every thread for earlier reports.
 
 ## My material
 
@@ -131,6 +134,9 @@ The threads and the two notebooks by Henao and Holbrook were opened on 10 Decemb
 - <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/751487>
 - <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/755291>
 - <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051>
+- <https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/>
+- <https://github.com/vllm-project/vllm/issues/71392>
+- <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l>
 - <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/757588>
 - <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760830>
 - <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/761004>
