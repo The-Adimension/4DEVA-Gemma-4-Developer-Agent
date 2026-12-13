@@ -8,6 +8,10 @@ My agent finished 11th of 7,142 in [Google's Gemma 4 Developer Agent Competition
 
 ![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/kaggle_leaderboard_row.png)
 
+**Final private leaderboard row.** Rank 11 of 7,142 teams, score 0.20, gold medal.
+
+*Source: Kaggle [leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard), read 10 December 2026*
+
 I submitted that same file twice. It scored 0.13 once and 0.20 once.
 
 So the score could not tell me whether my changes did anything. The logs could.
@@ -15,6 +19,10 @@ So the score could not tell me whether my changes did anything. The logs could.
 I had learned to look there on an earlier project, [ATRIA-EchoTrace](https://github.com/The-Adimension/ATRIA-EchoTrace/blob/main/docs/architecture.md), where a library update left 324 of an adapter's 802 tensors unloaded and the model still drew plausible heart contours.
 
 ![Timeline from 23 September to 13 December: each stage of the work with its dates and runs, and the competition deadlines](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/0_timeline.png)
+
+**Timeline, 23 September to 13 December 2026.** Each stage of the work with its dates and runs, and the competition's deadlines.
+
+*Run dates: each run's first and last trace timestamps (UTC) · Deadlines: [competition page](https://www.kaggle.com/competitions/gemma-4-developer-agent)*
 
 **Read further**
 
@@ -55,7 +63,7 @@ Gemma 4 writes a tool call as text, and opens and closes every string with a spe
 
 I saw this pattern in 190 of 194 rejected edit and write calls, and in 1 of 687 accepted ones.
 
-I was not the first to see this. [joe_qrq described it](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) on 5 November, with the swallowed `old_string` and the repeating loop. [Kai (hank0123)](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) traced it on 3 December to backticks around argument values and the server's parser, and tried a one-line prompt fix. What I add is counts from my own runs, and a test of a different fix.
+I was not the first to see this. Pilkwang Kim [described it](https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/) in a blog post on 23 October. [joe_qrq described it](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) on 5 November, with the swallowed `old_string` and the repeating loop. [vLLM issue 71392](https://github.com/vllm-project/vllm/issues/71392) reported it on 2 December. [Kai (hank0123)](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) traced it on 3 December to backticks around argument values and the server's parser, and tried a one-line prompt fix; [Jason Krijgsman](https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l) wrote it up the same day. What I add is counts from my own runs, and a test of a different fix. The token-level replay is in [Token-Retrieval-Agent](https://github.com/The-Adimension/Token-Retrieval-Agent), and anyone can rerun it on Kaggle: [gemma4-deva-token-replay](https://www.kaggle.com/code/habanwer/gemma4-deva-token-replay).
 
 Backticks in the code itself go with it too: 61 of 89 such calls were rejected, against 133 of 792 without them. Most rejected calls had none in their code, which fits Kai's finding that the model adds them around the value.
 
@@ -66,6 +74,10 @@ Often the model simply tries again with exactly the same call. Across nine runs 
 The worst case was Budget-Fit on the task `fastapi_5624`. It sent the same broken call 22 times in a row until time ran out. v4 solved this task in all three of its runs.
 
 ![Timeline of 37 tool calls: six normal ones, then 31 rejected edits until the time limit](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/2_repeat_loop.png)
+
+**Budget-Fit run 31, `fastapi_5624`.** 37 tool calls: 6 ran normally, then 31 rejected edits, 22 of them the same call in a row, until the 8-minute cap.
+
+*Data: the run's harness trace · Kaggle notebook [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng), version 3*
 
 The harness counted only 6 of these 37 calls, so the 28-call limit never stepped in. Kai reported this as well.
 
@@ -88,6 +100,10 @@ It helped in part. v4 did switch to a script, which Budget-Fit never did, and 16
 
 ![Six runs: v4 has no very long model calls and a steady two time-outs, while tasks solved overlap](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/3_six_runs.png)
 
+**Six runs, Budget-Fit against v4.** Model calls over 4,096 tokens, tasks stopped at the 8-minute cap, and tasks solved of 34, per run.
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3*
+
 Halving the budget removed the very long model calls in every run. That matters under a clock: in Budget-Fit, all 13 task runs that timed out had a call over 3,000 tokens, against 10 of the 89 that finished. With v4, time-outs fell from 13 to 6 of 102 task runs, a drop that is not statistically significant (p = 0.070).
 
 Tasks solved is another story. v4 comes out slightly ahead, but the difference is well within chance (sign test over tasks, p = 0.79). Even identical reruns of one notebook differ on 4 to 10 of the 34 tasks.
@@ -96,7 +112,7 @@ Tasks solved is another story. v4 comes out slightly ahead, but the difference i
 
 **Does a smaller model do?** The same v4 agent on 19 tasks solved 6 with Gemma 4 12B, and 15, 15 and 16 with 31B. The two sizes also fail differently. 12B had none of its 26 edit calls rejected, but it loops and misses its edits. 31B sometimes writes a space or comma where the call format needs a colon, so the server finds no call at all; correcting that one character made 47 such replies readable. The harness then tells the agent its reply was cut off, which it was not. There is only one 12B run. [Full report](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Model/WRITEUP.md)
 
-**Can three agents race?** I let three 31B agents share one server and submitted the first fix claimed. The server worked harder, and the race solved some tasks no single agent had, while losing others. The latest version solved 27 of 34 tasks in one run. Its score is not settled. [Full report](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/RACE/WRITEUP.md)
+**Can three agents race?** I let three 31B agents share one server and submitted the first fix claimed. The server worked harder, and the race solved some tasks no single agent had, while losing others. The latest version solved 27 of 34 tasks in one run, but two identical runs of one version differ by 6 tasks, so its score is not settled. I planned it in October and submitted it only after the 2 December deadline: two late submissions scored 0.15 and 0.13 on the private leaderboard, within the range of v4's 0.13 and 0.20. [Full report](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/RACE/WRITEUP.md)
 
 ## What I take from this
 
@@ -112,12 +128,15 @@ These are 34 tasks from two repositories, run in my own notebooks and not on Kag
 
 ![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/kaggle_gold_certificate.png)
 
+**Kaggle certificate.** 11th of 7,142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026.
+
 ## More
 
 - Notebooks: [Budget-Fit runs](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4)
 - The longer account: [the full flagship report](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Flagship/WRITEUP.md)
 - All hypotheses and tests: [the Core report](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Core/WRITEUP.md)
 - The call traces: [the Calls report](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Calls/WRITEUP.md)
+- The edit-call mechanism and a recovery skill: [Token-Retrieval-Agent](https://github.com/The-Adimension/Token-Retrieval-Agent) · the token replay on Kaggle: [gemma4-deva-token-replay](https://www.kaggle.com/code/habanwer/gemma4-deva-token-replay)
 - [Every notebook, and why](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/NOTEBOOKS.md) · [All resources and credits](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/RESOURCES.md)
 
 Most of v4's prompt is Henao's, and Budget-Fit is itself built on the hosts' sample submission. The questions, experiments and agent designs are mine, and I approved every run and submission. I used Claude Code to write code, process the data and help draft this text. This is an independent competition entry, not a Google or Kaggle publication. Text and figures: CC BY 4.0.
