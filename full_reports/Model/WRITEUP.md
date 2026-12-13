@@ -43,7 +43,11 @@ v4 for 12B has the same prompt and sampling files as v4, byte for byte. The Budg
 
 The competition allows four base models: Gemma 4 31B, 12B, E4B and E2B (Model Selection, Budget, and Harness Rules). It also offers a $10,000 bonus prize for the highest-ranking submission that uses E2B or E4B (Prizes), tracked in R. Holbrook's [Small Model Leaderboard notebook](https://www.kaggle.com/code/ryanholbrook/gemma-4-developer-agent-small-model-leaderboard).
 
-![M05](figures/m05_four_sizes_one_stack.png)
+![M05 · Four Gemma 4 sizes on the competition stack](kaggle/plain/m05_four_sizes_one_stack.png)
+
+**M05 · Four Gemma 4 sizes on the competition stack.** Notebook gemma4-deva-s2-playground-check (CPU, internet off): three agent bundles each build against all four sizes in the hosts' wheelhouse; 12B alone needs an architecture override in vLLM 0.19.1. On a toy one-line fix, E2B, E4B and 12B each returned a valid tool call.
+
+*Data: notebook [gemma4-deva-s2-playground-check](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-playground-check) (CPU, internet off) · CC BY 4.0*
 
 | Measure | 31B | 12B | E4B | E2B |
 |---|---|---|---|---|
@@ -58,7 +62,11 @@ The three bundles are the hosts' sample (Original Harness), Budget-Fit and 4DEVA
 
 ## 1 · The model size moved the outcome
 
-![M01](figures/m01_same_design_two_sizes.png)
+![M01 · Same agent design, two model sizes](kaggle/plain/m01_same_design_two_sizes.png)
+
+**M01 · Same agent design, two model sizes.** Bundle v4, task set S34, temperature 0.2, output limit 6,144, budget 28 calls / 8 min; the 19 tasks run 21 reached before it stopped. 12B solved 6, each 31B run 15-16. 12B generated about twice the tokens per wall-clock second (62 against 32), yet its tasks took longer: it wrote 2.6x the tokens per request.
+
+*Data: our run records (tables not published) · runs 20, 30, 32 ([gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4)) and 21 ([gemma4-deva-l3-s34-v4-12b](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b)) · CC BY 4.0*
 
 | Measure (19 tasks) | 31B run 20 | 31B run 30 | 31B run 32 | 12B run 21 |
 |---|---|---|---|---|
@@ -85,9 +93,13 @@ With one request in flight, like 31B, 12B generated about twice the tokens per w
 
 ## 2 · The agent design moved 31B within its rerun spread
 
-![M02](figures/m02_size_against_design.png)
+![M02 · What moved the outcome: the model, more than our four edits](kaggle/plain/m02_size_against_design.png)
 
-| Run | Bundle | Model | Solved | Tool calls failed | Replies with markers, loop, cut or raw call text | Calls over 4,096 tokens |
+**M02 · What moved the outcome: the model, more than our four edits.** Left to right: 31B with the public Budget-Fit bundle, 31B with v4 (Budget-Fit plus two prompt edits, output limit 8,192 to 6,144, thinking budget 4,096 to 2,048), three runs each, same 34 tasks; then 12B with v4 (19 tasks). Dots: runs; line: mean. Edits moved 31B within its rerun spread. Tool calls failed: budget stops not counted.
+
+*Data: our run records (tables not published) · runs 19, 29, 31 ([gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng)), 20, 30, 32 ([gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4)) and 21 ([gemma4-deva-l3-s34-v4-12b](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b)) · CC BY 4.0*
+
+| Run | Bundle | Model | Solved | Tool calls failed, budget stops not counted | Replies with markers, loop, cut or raw call text | Calls over 4,096 tokens |
 |---|---|---|---|---|---|---|
 | 19 | Budget-Fit | 31B | 23 of 34 | 101.2 per 1,000 | 0.0 per 1,000 | 8 calls |
 | 29 | Budget-Fit | 31B | 22 of 34 | 85.3 per 1,000 | 2.4 per 1,000 | 6 calls |
@@ -97,11 +109,15 @@ With one request in flight, like 31B, 12B generated about twice the tokens per w
 | 32 | v4 | 31B | 24 of 34 | 115.5 per 1,000 | 1.3 per 1,000 | 0 calls |
 | 21 | v4 | 12B | 6 of 19 | 124.2 per 1,000 | 86.0 per 1,000 | 13 calls |
 
-Over tasks, Budget-Fit and v4 do not differ (sign test p = 0.79, [Part 1](../Core/WRITEUP.md)). The design changed the time spent: tasks ended at the 8-minute cap were 6, 2 and 5 of 34 with Budget-Fit and 2, 2 and 2 of 34 with v4 (Part 1, H2). One task shows the mechanism (notebook [`gemma4-deva-s2-runway`](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-runway)): on `rich_3067`, Budget-Fit's longest call was 4,213 tokens and the task ended at the time cap, unsolved; with v4 the longest call was 2,101 tokens and the task was solved.
+Over tasks, Budget-Fit and v4 do not differ (sign test p = 0.79, [Part 1](../Core/WRITEUP.md)). The design changed the time spent: tasks ended at the 8-minute cap were 6, 2 and 5 of 34 with Budget-Fit and 2, 2 and 2 of 34 with v4 (Part 1, H2). One task shows the mechanism (notebook [`gemma4-deva-s2-runway`](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-runway)): on `rich_3067`, Budget-Fit's longest call in run 31 was 4,213 tokens and the task ended at the time cap, unsolved; with v4 in run 32 the longest call was 2,101 tokens and the task was solved.
 
 ## 3 · Two sizes, two ways to fail at the tool call
 
-![M04](figures/m04_two_ways_to_fail.png)
+![M04 · Two sizes, two ways to fail at the tool call](kaggle/plain/m04_two_ways_to_fail.png)
+
+**M04 · Two sizes, two ways to fail at the tool call.** Left: replies recorded across our runs that vLLM's gemma4 parser did not turn into a call; all format slips are 31B's, and a one-character fix recovers most. Right: calls that reached the harness; 31B's arguments get rejected, 12B's edits miss their text and its commands fail.
+
+*Data: our run records (tables not published) · left: runs 7–33; right: runs 20, 30, 32 ([gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4)) and 21 ([gemma4-deva-l3-s34-v4-12b](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b)) · CC BY 4.0*
 
 | Tool calls the harness ran or refused | 31B (v4, runs 20, 30, 32) | 12B (v4, run 21) |
 |---|---|---|
@@ -110,23 +126,32 @@ Over tasks, Budget-Fit and v4 do not differ (sign test p = 0.79, [Part 1](../Cor
 | edit text not found | 2.6 per 1,000 | 27.1 per 1,000 |
 | command failed | 55.8 per 1,000 | 94.8 per 1,000 |
 
-| Recorded replies the server did not parse (runs 7-33) | 31B | 12B |
+| Recorded replies the server did not parse (runs 7-33 searched; the slips are in runs 18-33) | 31B | 12B |
 |---|---|---|
 | space instead of `:` after `call` | 36 replies | 0 replies |
 | comma instead of `:` after `call` | 11 replies | 0 replies |
 | tool name inside the braces | 3 replies | 0 replies |
 | cut off before `<tool_call\|>` | 6 replies | 3 replies |
+| `call:` and `<tool_call\|>` present, not parsed | 1 reply | 0 replies |
 | parsed after setting the slipped character to `:` | 47 replies | 0 replies |
 
 vLLM's gemma4 parser requires the literal `call:`. All four model sizes share one tokenizer, and their chat templates write past calls as `call:name{…}`. When the server returns no call, google-adk 1.36.1 treats the reply as the final answer and the turn ends. The competition harness then sends a continuation message, up to three in a row; for an unclosed `<|tool_call>` it says the reply reached the token limit, even when only the character after `call` was wrong. The per-call profile of the same four runs, with the spread of the three 31B runs as the band:
 
-![K09](figures/k09_12b_against_31b.png)
+![K09 · 12B against 31B, everything else equal](kaggle/plain/k09_12b_against_31b.png)
 
-On `fastapi_14458`, one 12B call repeated the empty thought channel `<|channel>thought\n<channel|>` until the 6,144-token limit. 31B with v4 on the same task had a longest call of 2,262 tokens, no leaked markers, and solved it (notebook [`gemma4-deva-s2-runway`](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-runway)).
+**K09 · 12B against 31B, everything else equal.** Bundle v4, task set S34, temperature 0.2, output limit 6,144, tool budget 28. Band: spread of the three 31B runs (rerun noise). 12B reached 19 of 34 tasks (443 tool calls, 465 replies); each 31B run reached 34.
+
+*Data: our run records (tables not published) · runs 20, 30, 32 ([gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4)) and 21 ([gemma4-deva-l3-s34-v4-12b](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b)) · CC BY 4.0*
+
+On `fastapi_14458`, one 12B call in run 21 repeated the empty thought channel `<|channel>thought\n<channel|>` until the 6,144-token limit; 12B still solved the task. 31B with v4 on the same task, in run 32, had a longest call of 2,262 tokens, no leaked markers, and solved it (notebook [`gemma4-deva-s2-runway`](https://www.kaggle.com/code/habanwer/gemma4-deva-s2-runway)).
 
 ## 4 · What a parser or a setting repairs
 
-![M03](figures/m03_fix_attempts.png)
+![M03 · Can the parser or the settings fix 12B?](kaggle/plain/m03_fix_attempts.png)
+
+**M03 · Can the parser or the settings fix 12B?.** A: every recorded reply without a call, re-parsed by vLLM's gemma4 parser after three repairs: none became a call. B: recorded requests re-sent, 3 repeats: model-card sampling removed 12B's runaway replies with no fewer valid calls; 31B unchanged.
+
+*Data: our run records (tables not published) · notebooks gemma4-deva-s2-replay-a, gemma4-deva-s2-replay-b and gemma4-deva-s2-replay-b-31b (private) · CC BY 4.0*
 
 **Replay A** re-parsed every recorded reply of runs 21 and 32 (1,260 replies) after three parser repairs.
 
