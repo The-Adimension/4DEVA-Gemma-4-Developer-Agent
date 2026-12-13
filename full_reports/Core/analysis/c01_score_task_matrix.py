@@ -45,7 +45,7 @@ def main():
     st.frame(fig, "The score does not differ between Budget-Fit and v4",
              f"34 tasks × 3 unchanged runs per agent. Tasks with more solved runs: v4 {more_b}, Budget-Fit {more_a}, "
              f"equal {len(tasks) - more_a - more_b}.\nExact two-sided sign test over tasks: p = {p_h5:.2f} (H5, pre-registered).",
-             "Data: 4DEVA-Meta/data/runs/task_runs.csv · Kaggle notebooks habanwer/gemma4-deva-l3-s34-bfng and -v4, versions 1-3",
+             "Data: our run records (tables not published) · Kaggle notebooks habanwer/gemma4-deva-l3-s34-bfng and -v4, versions 1-3",
              "4DEVA-Core · C01")
 
     ax = fig.add_axes([0.15, 0.17, 0.38, 0.60])

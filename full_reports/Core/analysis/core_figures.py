@@ -116,7 +116,7 @@ def c02():
     st.frame(fig, f"Identical reruns of one notebook differ on {min(diffs)} to {max(diffs)} of 34 tasks",
              "Each row: two runs of one byte-identical notebook on the same 34 tasks; exact two-sided sign test per pair. "
              f"Largest: {worst_pair}.\nOctober runs used Linux kernel 6.18.48, December runs 6.18.55 (run manifests).",
-             "Data: 4DEVA-Meta/data/runs/task_runs.csv · notebooks habanwer/gemma4-deva-l3-s34-bfng, -v4, -v4ctl, -race52",
+             "Data: our run records (tables not published) · notebooks habanwer/gemma4-deva-l3-s34-bfng, -v4, -v4ctl, -race52",
              "4DEVA-Core · C02")
     st.save(fig, FIG / "c02_rerun_noise.png")
 
@@ -152,7 +152,7 @@ def c03():
     st.frame(fig, "Halving the thinking budget removed every call over 4,096 tokens (H1)",
              "Thinking budget 4,096 (Budget-Fit) vs 2,048 (v4); output limit 8,192 vs 6,144. Every model call of six runs.\n"
              "Prediction fixed before the reruns: 0 calls over 4,096 in every v4 run, at least 1 in every Budget-Fit run. Held in all 6.",
-             f"Data: 4DEVA-Meta/data/runs/llm_steps.csv · {NOTEBOOKS}", "4DEVA-Core · C03")
+             f"Data: our run records (tables not published) · {NOTEBOOKS}", "4DEVA-Core · C03")
     st.save(fig, FIG / "c03_tokens_per_call.png")
 
 
@@ -181,7 +181,7 @@ def c04():
     st.frame(fig, "Fewer tasks ran out of time with v4, but not significantly (H2)",
              f"Only the {len(diff)} tasks whose number of capped runs differs between the agents. More capped runs: Budget-Fit {more_a} tasks, "
              f"v4 {more_b}.\nExact two-sided sign test over tasks: p = {sign_p(more_a, more_b):.3f} (pre-registered; not significant at 0.05).",
-             f"Data: 4DEVA-Meta/data/core/tasks.csv · {NOTEBOOKS}", "4DEVA-Core · C04")
+             f"Data: our run records (tables not published) · {NOTEBOOKS}", "4DEVA-Core · C04")
     st.save(fig, FIG / "c04_time_caps_by_task.png")
 
 
@@ -227,7 +227,7 @@ def c05():
              f"Within each task, the share of runs with a call over 3,000 tokens: higher in capped runs for {higher} tasks, lower for {lower}, "
              f"equal for {len(H) - higher - lower}.\nExact two-sided sign test over tasks: p = {sign_p(higher, lower):.3f} (pre-registered). "
              "Right: the first such task in alphabetical order.",
-             "Data: 4DEVA-Meta/data/core/h3_tasks.csv, core/tasks.csv, llm_steps.csv · runs 19, 29, 31",
+             "Data: our run records (tables not published) · runs 19, 29, 31",
              "4DEVA-Core · C05")
     st.save(fig, FIG / "c05_long_calls_and_time_caps.png")
 
@@ -308,7 +308,7 @@ def c09():
     st.frame(fig, "Task runs with a source edit by call 12 were solved more often (E2)",
              "Both prompts ask for a source edit by the 12th tool call. Left: when the first edit came. Right: solved share with and without it.\n"
              "Exploratory and observational: an early edit may mark an easier task rather than cause the solve.",
-             f"Data: 4DEVA-Meta/data/runs/edit_by_call12.csv · {NOTEBOOKS}", "4DEVA-Core · C09")
+             f"Data: our run records (tables not published) · {NOTEBOOKS}", "4DEVA-Core · C09")
     st.save(fig, FIG / "c09_early_edit.png")
 
 
@@ -345,7 +345,7 @@ def c10():
     st.frame(fig, "The two runs whose differences shaped v4's edits",
              "Run 18 (our v3, thinking 2,048, 5-minute cap) and run 19 (Budget-Fit, thinking 4,096, 8-minute cap) ran side by side on 2026-10-10.\n"
              "One run each, different prompts and limits: descriptive only, which is why 4DEVA-Core reran both agents three times.",
-             "Data: 4DEVA-Meta/data/runs/llm_steps.csv, runs.csv, tool_calls.csv · notebooks habanwer/gemma4-deva-l3-s34-v3 v1, -bfng v1",
+             "Data: our run records (tables not published) · notebooks habanwer/gemma4-deva-l3-s34-v3 v1, -bfng v1",
              "4DEVA-Core · C10")
     st.save(fig, FIG / "c10_runs_behind_v4.png")
 

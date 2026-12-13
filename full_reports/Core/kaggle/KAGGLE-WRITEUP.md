@@ -41,13 +41,21 @@ v4's prompt is 89% Budget-Fit's text, and Budget-Fit's prompt is itself built on
 
 The same v4 file was scored twice on Kaggle: 0.13 and 0.20 on the private board. Locally, v4 solved one task more than Budget-Fit in a single run each, while identical reruns of one notebook differ on 4 to 10 of 34 tasks across all eight rerun pairs we have:
 
-![C02](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c02_rerun_noise.png)
+![C02 · Identical reruns of one notebook differ on 4 to 10 of 34 tasks](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c02_rerun_noise.png)
+
+**C02 · Identical reruns of one notebook differ on 4 to 10 of 34 tasks.** Each row: two runs of one byte-identical notebook on the same 34 tasks; exact two-sided sign test per pair. Largest: Budget-Fit, runs 29 and 31. October runs used Linux kernel 6.18.48, December runs 6.18.55 (run manifests).
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng), [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), [gemma4-deva-l3-s34-v4ctl](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4ctl) and [gemma4-deva-l3-s34-race52](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) · CC BY 4.0*
 
 Single-run scores of coding agents are known to vary this much ([Bjarnason et al., 2026](https://arxiv.org/abs/2602.07150); for this competition, [discussion 765079](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079)). But the first pair of runs showed clear differences exactly where v4's changes act: 8 calls over 4,096 tokens against 0, 6 tasks at the 8-minute cap against 2, and 36 python here-document scripts against 0. Each change answered an earlier observation: with thinking on, 8 of 10 tasks hit our 5-minute cap in run 14 ([`gemma4-deva-l2t`](https://www.kaggle.com/code/habanwer/gemma4-deva-l2t)); and Gemma 4 sends edit calls whose arguments the harness rejects ([discussion 756051](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051)).
 
 **The runs behind v4's changes.** Our v3 (run 18, thinking budget 2,048) and Budget-Fit (run 19, 4,096) ran side by side on 2026-10-10, on the same 34 tasks:
 
-![C10](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c10_runs_behind_v4.png)
+![C10 · The two runs whose differences shaped v4's edits](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c10_runs_behind_v4.png)
+
+**C10 · The two runs whose differences shaped v4's edits.** Run 18 (our v3, thinking 2,048, 5-minute cap) and run 19 (Budget-Fit, thinking 4,096, 8-minute cap) ran side by side on 2026-10-10. One run each, different prompts and limits: descriptive only, which is why 4DEVA-Core reran both agents three times.
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-v3](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v3) and [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng), version 1 · CC BY 4.0*
 
 | Measure | Run 18 (v3) | Run 19 (Budget-Fit) |
 |---|---|---|
@@ -103,19 +111,35 @@ Predictions, fixed before the new runs:
 
 **H5 · the score.** Over tasks, v4 solved more often on 8 tasks and Budget-Fit on 6; 20 tasks were equal.
 
-![C01](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c01_score_task_matrix.png)
+![C01 · The score does not differ between Budget-Fit and v4](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c01_score_task_matrix.png)
+
+**C01 · The score does not differ between Budget-Fit and v4.** 34 tasks × 3 unchanged runs per agent. Tasks with more solved runs: v4 8, Budget-Fit 6, equal 20. Exact two-sided sign test over tasks: p = 0.79 (H5, pre-registered).
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3 · CC BY 4.0*
 
 **H1 · long calls.** Halving the thinking budget removed every call over 4,096 tokens, in all three v4 runs.
 
-![C03](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c03_tokens_per_call.png)
+![C03 · Halving the thinking budget removed every call over 4,096 tokens (H1)](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c03_tokens_per_call.png)
+
+**C03 · Halving the thinking budget removed every call over 4,096 tokens (H1).** Thinking budget 4,096 (Budget-Fit) vs 2,048 (v4); output limit 8,192 vs 6,144. Every model call of six runs. Prediction fixed before the reruns: 0 calls over 4,096 in every v4 run, at least 1 in every Budget-Fit run. Held in all 6.
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3 · CC BY 4.0*
 
 **H2 · time caps.** Capped task runs: 13 of 102 with Budget-Fit, 6 of 102 with v4. Only 8 tasks differ between the agents; the difference is not significant.
 
-![C04](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c04_time_caps_by_task.png)
+![C04 · Fewer tasks ran out of time with v4, but not significantly (H2)](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c04_time_caps_by_task.png)
+
+**C04 · Fewer tasks ran out of time with v4, but not significantly (H2).** Only the 8 tasks whose number of capped runs differs between the agents. More capped runs: Budget-Fit 7 tasks, v4 1. Exact two-sided sign test over tasks: p = 0.070 (pre-registered; not significant at 0.05).
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3 · CC BY 4.0*
 
 **H3 · long calls and time-outs.** All 13 Budget-Fit task runs that hit the cap had a call over 3,000 tokens, against 10 of the 89 that finished.
 
-![C05](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c05_long_calls_and_time_caps.png)
+![C05 · In Budget-Fit, runs that hit the time cap carry the long calls (H3)](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c05_long_calls_and_time_caps.png)
+
+**C05 · In Budget-Fit, runs that hit the time cap carry the long calls (H3).** Within each task, the share of runs with a call over 3,000 tokens: higher in capped runs for 6 tasks, lower for 0, equal for 4. Exact two-sided sign test over tasks: p = 0.031 (pre-registered). Right: the first such task in alphabetical order.
+
+*Data: our run records (tables not published) · Budget-Fit runs 19, 29 and 31 ([gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng)) · CC BY 4.0*
 
 **H4 · the fallback rule.** H4 counted python here-documents sent through `run_command`, and it holds: v4 sent them in every run, Budget-Fit never. The count shows the command's form, not the rule at work. Only 17 of the 158 scripts changed a file; the other 141 ran or tested code. 16 of the 17 came after a rejected edit of the same file, so the rule fired on its trigger. Five of the 17 edited a test file, which the prompt forbids.
 
@@ -123,7 +147,11 @@ The rule also says not to resend a rejected call unchanged. 41 of v4's 73 reject
 
 The breakage itself was public before our analysis. Pilkwang Kim [described it on 23 October](https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/): an `edit_file` call fails when a backtick closes `new_string`, and `old_string` is absorbed into it. joe_qrq [reported on 5 November](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) that `old_string` is swallowed into `new_string` after a stray backtick and that the same call repeats. [vLLM issue 71392](https://github.com/vllm-project/vllm/issues/71392) (2 December) reports a backtick closer swallowing the next argument with the same model on vLLM 0.19.1. Kai (hank0123) [traced it on 3 December](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) to backticks around argument values and the server's tool-call parser, and tested a one-line prompt rule. Jason Krijgsman (jasonkrijgsman) [reported the same day](https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l) that Gemma closes `new_string` with a backtick or a plain quote. What is ours here is the test of a different rule and the counts from our runs.
 
-![C06](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c06_what_the_fallback_did.png)
+![C06 · v4's fallback fired on its trigger, but did not stop identical resends](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c06_what_the_fallback_did.png)
+
+**C06 · v4's fallback fired on its trigger, but did not stop identical resends.** 158 here-document scripts in v4's three runs; 17 edited a file, 16 of them after a rejected edit of that file. Descriptive counts, not a test. The rule tells the model not to resend a rejected call unchanged.
+
+*Data: [`fallback_numbers.csv`](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Core/analysis/fallback_numbers.csv) (from the Flagship [`edit_calls.py`](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Flagship/analysis/edit_calls.py)) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3 · CC BY 4.0*
 
 | Measure | v4 run 20 | v4 run 30 | v4 run 32 |
 |---|---|---|---|
@@ -138,7 +166,11 @@ Counts: [`analysis/fallback_numbers.csv`](https://github.com/The-Adimension/4DEV
 
 **H6 · task-level wins.** Five tasks were picked before the new runs: those where Budget-Fit's run 19 disagreed with at least two of the three v4-bundle runs then available (run 20, and runs 23 and 27, which used other server settings). None kept its direction in both new pairs.
 
-![C08](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c08_task_wins.png)
+![C08 · The task-level wins seen in the first pair did not repeat (H6)](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c08_task_wins.png)
+
+**C08 · The task-level wins seen in the first pair did not repeat (H6).** Five tasks picked before the new runs, where run 19 disagreed with at least two of runs 20, 23 and 27. Prediction fixed in advance: each keeps its direction in both new pairs. Result: none of the 5 did.
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3 · CC BY 4.0*
 
 Exploratory results:
 - **Hard core (E1):** 4 tasks fail in all six runs, each on the same tests in every run that has a test result (one run of `rich_4075` hit the time cap with no patch and was not tested).
@@ -146,7 +178,11 @@ Exploratory results:
 - **Kinds of failure (E3):** Budget-Fit's failed task runs include more time-outs (13 against 6) and more patches with no test passing (6 against 1); v4's include more empty patches (11 against 7).
 - **Off-target (E5):** tool calls per task barely change (median difference per pair −1, 0 and 0 calls), and v4's first edit of any file comes 8, 7 and 2 seconds earlier at the median; only the first pair's difference is significant (p = 0.043).
 
-![C09](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c09_early_edit.png)
+![C09 · Task runs with a source edit by call 12 were solved more often (E2)](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/plain/c09_early_edit.png)
+
+**C09 · Task runs with a source edit by call 12 were solved more often (E2).** Both prompts ask for a source edit by the 12th tool call. Left: when the first edit came. Right: solved share with and without it. Exploratory and observational: an early edit may mark an easier task rather than cause the solve.
+
+*Data: our run records (tables not published) · Kaggle notebooks [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) and [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4), versions 1–3 · CC BY 4.0*
 
 ## 5 · What is new, and what is not
 
