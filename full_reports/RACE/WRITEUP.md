@@ -9,16 +9,24 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 ## In short
 
 - **The gold medal came from one zip drawn twice.** v4 scored 0.13 and 0.20 on the private board with identical bytes. The 0.20 placed the team 11th of 7,142; gold went to the top 24.
-- **The scores could not tell v4 from Budget-Fit** (Part 1), so the next step changed how the agent uses the server: three engineers racing on one Gemma 4 31B server.
+- **Single runs could not tell v4 from Budget-Fit** (24 against 23 of 34 tasks), so on 17 October the next step changed how the agent uses the server: three engineers racing on one Gemma 4 31B server. Part 1's reruns in December confirmed the tie (p = 0.79).
 - **The race changes the server, every run.** 2.6-2.8 requests in flight and 70-73 generated tokens per wall-clock second, against 1 and 31-32 for the single agent; each request decodes about 18% slower.
 - **It reaches tasks the single agent misses, at a cost.** On 7 tasks no single-agent run solved, the race solved 7 of 28 attempts; on 17 tasks every single-agent run solved, it lost 5 of 68.
 - **Each version answered the run before it.** v5.3's three changes moved the markers they were written for, and v5.3 solved 27 of 34 tasks. The score is not settled: two identical v5.2 runs differ by 6 tasks.
 
-## 1 · Beyond scores: where the gold medal came from
+## 1 · Beyond scores: where the gold medal leads the race after the competition
+
+The race's engineer is v4, the agent behind the gold medal (section 3). The race was planned on 17 October and first run on 17-20 October (runs 22, 24 and 25). After the 2 December deadline it ran again (runs 26, 28 and 33, 5-8 December), and v5.2 was scored twice as a late submission.
 
 ![Final private leaderboard row: rank 11, Shehab Anwer, score 0.20, gold medal, 11th of 7142 teams](../../figures/kaggle_leaderboard_row.png)
 
+**Final private leaderboard row.** Rank 11 of 7,142 teams, score 0.20, gold medal.
+
+*Source: Kaggle [leaderboard](https://www.kaggle.com/competitions/gemma-4-developer-agent/leaderboard), read 10 December 2026*
+
 ![Kaggle certificate: Shehab Anwer, 11th of 7142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026](../../figures/kaggle_gold_certificate.png)
+
+**Kaggle certificate.** 11th of 7,142 teams, gold medal, Gemma 4 Developer Agent Competition, 3 December 2026.
 
 | Submission | Bundle | Model | Public score | Private score | After the deadline |
 |---|---|---|---|---|---|
@@ -39,18 +47,22 @@ For Data-Evaluative Artifacts (4DEVA) @ Google DeepMind · The Gemma 4 Developer
 - Meta Kaggle records the final leaderboard as verified (`FinalLeaderboardHasBeenVerified` = True, read 2026-12-06).
 - Other teams saw the same spread: one unchanged zip drawn 12 times scored 0.12-0.18 privately ([discussion 764404](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764404)); every displayed score fits a board of 58 tasks, so one task is about 0.017 ([writeup 765064](https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/public-62-to-private-3346-29-identical-zip-rep)).
 
-The race was scored only after the deadline. Its four scores lie within the range of v4's two identical draws.
+The race was scored only after the deadline. On the private board its two scores, 0.15 and 0.13, lie within the range of v4's two identical draws (0.13 and 0.20); on the public board both, 0.15 and 0.12, are below v4's 0.17 and 0.18.
 
 ## 2 · Why a race after v4
 
-- v4's changes did not move the score: p = 0.79 over three runs each against Budget-Fit ([Part 1](../Core/WRITEUP.md)).
-- Identical reruns of one notebook differ on 4 to 10 of 34 tasks (Part 1, C02).
-- The single agent keeps about one model request in flight: 0.98-0.99 requests in runs 20, 23, 27, 30 and 32.
-- Model requests fill the agent's time: 7,537 s of request time in 7,628 s of agent time in run 20.
-- 7 of the 34 tasks were solved in none of the five single-agent runs.
+What the plan of 2026-10-17 drew on:
+- v4's two public draws solved 10 and 11 of the board's 58 tasks (0.17 and 0.18); one draw varies by about 3 tasks, so only a change in the true rate was worth chasing.
+- Model requests filled the agent's time: 7,537 s of request time in 7,628 s of agent time in run 20, decoded as one stream at about 35 tokens per second.
 - Three independent runs solve more together than any one: runs 18, 19 and 20 together solved 28 tasks; the best of them, 24.
 
-The plan of 2026-10-17 drew the design from these: concurrent requests on the same server cost less than running them one after another, and several attempts per task reach tasks a single attempt misses. Replayed from runs 18, 19 and 20, with the first submission winning, it predicted:
+What the later runs confirmed:
+- v4's changes did not move the score: p = 0.79 over three runs each against Budget-Fit ([Part 1](../Core/WRITEUP.md)).
+- Identical reruns of one notebook differ on 4 to 10 of 34 tasks (Part 1, C02).
+- The single agent keeps 0.98-0.99 requests in flight in runs 20, 23, 27, 30 and 32.
+- 7 of the 34 tasks were solved in none of these five single-agent runs.
+
+The plan drew the design from the first three points: concurrent requests on the same server cost less than running them one after another, and several attempts per task reach tasks a single attempt misses. Replayed from runs 18, 19 and 20, with the first submission winning, it predicted:
 
 | Slowdown from sharing the server | v4 alone | Budget-Fit alone | v3 alone | Race of the three | Union of the three |
 |---|---|---|---|---|---|
@@ -68,7 +80,11 @@ The plan of 2026-10-17 drew the design from these: concurrent requests on the sa
 
 What is new against v4 and the public bundles we read: several copies of one engineer decode at once on the scorer's single server; the engineers run as `AgentTool`s, the way around a crash of a tool-calling `ParallelAgent` under the harness's compaction in google-adk 1.36; isolation by git worktrees inside `/workspace`; selection by the first finished claim, with no judge.
 
-![G04 · RACE design](../Flagship/figures/g04_race_design.png)
+![G04 · RACE: three engineers, one server, first claim wins](../Flagship/kaggle/plain/g04_race_design.png)
+
+**G04 · RACE: three engineers, one server, first claim wins.** Rapid Agentic Coding Engine. Race runs against single-agent runs on the same 34 tasks.
+
+*Data: our run records (tables not published); RACE report (design and task groups) · CC BY 4.0*
 
 ## 4 · How each version answered the run before it
 
@@ -83,7 +99,11 @@ Each version's bundle is embedded in its notebook, listed under Notebooks below.
 
 ### 5.1 Run by run
 
-![R01](figures/r01_runs_by_version.png)
+![R01 · Each race version against the single agent, run by run](kaggle/plain/r01_runs_by_version.png)
+
+**R01 · Each race version against the single agent, run by run.** S34, 34 tasks per run, in time order. Runs 20-25 in October, 27-33 in December. One value per run; the race runs at 2.6-2.8 requests in flight against 1.0 for the single agent, and its context-window overflows fell from 6 (v5.2, run 28) to 1 (v5.3, run 33).
+
+*Data: our run records (tables not published) · S34, 34 tasks per run · single agent: [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4) and [gemma4-deva-l3-s34-v4ctl](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4ctl); race: [gemma4-deva-l3-s34-race](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race), [gemma4-deva-l3-s34-race52](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) and [4deva-race-s34-v53](https://www.kaggle.com/code/habanwer/4deva-race-s34-v53) · CC BY 4.0*
 
 | Run | Version | Solved | At the time cap | No lane claimed | Context-window overflows | Requests in flight |
 |---|---|---|---|---|---|---|
@@ -109,7 +129,11 @@ Context-window overflows are requests the server refused because prompt and outp
 
 ### 5.2 Two ways to more tokens per second
 
-![R05](figures/r05_server_use.png)
+![R05 · Two ways to more tokens per second](kaggle/plain/r05_server_use.png)
+
+**R05 · Two ways to more tokens per second.** Same server, 4x L4, vLLM 0.19.1. A smaller model (12B, at most one request in flight) and three concurrent 31B engineers (2.6-2.8 in flight) both about double the tokens per wall-clock second. Each race request decodes slower than a single 31B request; 12B's requests decode faster.
+
+*Data: our run records (tables not published) · S34 runs; run 21 (12B, [gemma4-deva-l3-s34-v4-12b](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4-12b)) reached 19 of 34 tasks · CC BY 4.0*
 
 | Measure | 31B single agent (5 runs) | 12B single agent (run 21) | 31B race (4 runs) |
 |---|---|---|---|
@@ -123,7 +147,11 @@ Context-window overflows are requests the server refused because prompt and outp
 
 ### 5.3 Where the race adds (exploratory)
 
-![R02](figures/r02_where_the_race_adds.png)
+![R02 · The race solves more of the tasks the single agent rarely solves](kaggle/plain/r02_where_the_race_adds.png)
+
+**R02 · The race solves more of the tasks the single agent rarely solves.** Tasks grouped by how many of the 5 single-agent runs solved them. Per task, race share higher on 11 tasks, lower on 6; exact sign test p = 0.33. Exploratory: chosen after the runs; versions and dates differ between runs.
+
+*Data: our run records (tables not published) · S34, 34 tasks per run · single agent: [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4) and [gemma4-deva-l3-s34-v4ctl](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4ctl); race: [gemma4-deva-l3-s34-race](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race), [gemma4-deva-l3-s34-race52](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) and [4deva-race-s34-v53](https://www.kaggle.com/code/habanwer/4deva-race-s34-v53) · CC BY 4.0*
 
 | Tasks grouped by single-agent runs that solved them | Tasks | Single-agent solves | Race solves |
 |---|---|---|---|
@@ -138,7 +166,11 @@ Per task, the race's share is higher on 11 tasks and lower on 6 (p = 0.33); the 
 
 ### 5.4 v5.3's markers
 
-![R03](figures/r03_v53_markers.png)
+![R03 · v5.3's three changes move the markers they were written for](kaggle/plain/r03_v53_markers.png)
+
+**R03 · v5.3's three changes move the markers they were written for.** Race runs on S34. v5.3: engineer output limit 4,096 (was 5,120), claim only on a DONE report, b and c commands in their worktree. Counts per run; one v5.3 run. Run 25 values match those recorded before v5.3 was built (7 of 13, 42%, 9 of 44).
+
+*Data: our run records (tables not published) · S34, 34 tasks per run · [gemma4-deva-l3-s34-race](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race), [gemma4-deva-l3-s34-race52](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) and [4deva-race-s34-v53](https://www.kaggle.com/code/habanwer/4deva-race-s34-v53) · CC BY 4.0*
 
 | Marker | Run 22 (v5.0) | Run 25 (v5.2) | Run 28 (v5.2) | Run 33 (v5.3) |
 |---|---|---|---|---|
@@ -149,7 +181,11 @@ Per task, the race's share is higher on 11 tasks and lower on 6 (p = 0.33); the 
 
 ### 5.5 Which engineer wins
 
-![R04](figures/r04_winners_by_lane.png)
+![R04 · All three engineers win tasks; the low-temperature engineer wins most](kaggle/plain/r04_winners_by_lane.png)
+
+**R04 · All three engineers win tasks; the low-temperature engineer wins most.** Winning lane per task (first CLAIMED). With no claim, the harness grades lane a's tree at the time cap.
+
+*Data: our run records (tables not published) · S34, 34 tasks per run · [gemma4-deva-l3-s34-race](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race), [gemma4-deva-l3-s34-race52](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-race52) and [4deva-race-s34-v53](https://www.kaggle.com/code/habanwer/4deva-race-s34-v53) · CC BY 4.0*
 
 | Winning lane | Run 22 | Run 25 | Run 28 | Run 33 |
 |---|---|---|---|---|
@@ -160,11 +196,19 @@ Per task, the race's share is higher on 11 tasks and lower on 6 (p = 0.33); the 
 
 Each engineer has its own temperature and its own prompt, so the two cannot be separated; per-engineer failure rates:
 
-![K07](figures/k07_temperature_and_context_fill.png)
+![K07 · Temperature and context fill](kaggle/plain/k07_temperature_and_context_fill.png)
+
+**K07 · Temperature and context fill.** Left: each race worker runs at its own temperature and with its own prompt; the two cannot be separated. Runs 22, 24-26, 28, 33. Right: bins with fewer than 50 calls are left out.
+
+*Data: our run records (tables not published) · runs 03, 06–14 and 17–33 · CC BY 4.0*
 
 The requests the server refused, run by run, and the failure rate by server load:
 
-![K08](figures/k08_server_load_and_rejections.png)
+![K08 · Server load and server rejections](kaggle/plain/k08_server_load_and_rejections.png)
+
+**K08 · Server load and server rejections.** Left: KV cache stayed under 20% at 99.9% of calls; bins with fewer than 50 calls are left out. Right: in runs 22, 24-26, 28 and 33 the counts equal the context-window overflows found in the logs; run 21's one rejection was not traced to its cause.
+
+*Data: our run records (tables not published) · runs 03, 06–14 and 17–33 · CC BY 4.0*
 
 ### 5.6 Runtime on the hard tasks
 
@@ -185,7 +229,7 @@ H17 is 17 public tasks that no earlier configuration solved, used only to time a
 
 ## Links across 4DEVA
 
-- [Part 1 · Core](../Core/WRITEUP.md): v4, the engineer of every lane, and the rerun noise that motivated the race.
+- [Part 1 · Core](../Core/WRITEUP.md): v4, the engineer of every lane, and the rerun noise measured there.
 - [Part 2 · Model](../Model/WRITEUP.md): the 12B route to more tokens per second, and how 31B fails at the tool call.
 
 
