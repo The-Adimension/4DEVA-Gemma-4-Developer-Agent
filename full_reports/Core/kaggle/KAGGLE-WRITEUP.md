@@ -121,7 +121,7 @@ Predictions, fixed before the new runs:
 
 The rule also says not to resend a rejected call unchanged. 41 of v4's 73 rejected edit and write calls were sent again unchanged as the very next call. Budget-Fit, which has no such rule, resent 54 of 83.
 
-The breakage itself was public before our analysis. joe_qrq [reported on 5 November](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) that `old_string` is swallowed into `new_string` after a stray backtick and that the same call repeats. Kai (hank0123) [traced it on 3 December](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) to backticks around argument values and the server's tool-call parser, and tested a one-line prompt rule. What is ours here is the test of a different rule and the counts from our runs.
+The breakage itself was public before our analysis. Pilkwang Kim [described it on 23 October](https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/): an `edit_file` call fails when a backtick closes `new_string`, and `old_string` is absorbed into it. joe_qrq [reported on 5 November](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051) that `old_string` is swallowed into `new_string` after a stray backtick and that the same call repeats. [vLLM issue 71392](https://github.com/vllm-project/vllm/issues/71392) (2 December) reports a backtick closer swallowing the next argument with the same model on vLLM 0.19.1. Kai (hank0123) [traced it on 3 December](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648) to backticks around argument values and the server's tool-call parser, and tested a one-line prompt rule. Jason Krijgsman (jasonkrijgsman) [reported the same day](https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l) that Gemma closes `new_string` with a backtick or a plain quote. What is ours here is the test of a different rule and the counts from our runs.
 
 ![C06](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c06_what_the_fallback_did.png)
 
@@ -136,7 +136,7 @@ The breakage itself was public before our analysis. joe_qrq [reported on 5 Novem
 
 Counts: [`analysis/fallback_numbers.csv`](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Core/analysis/fallback_numbers.csv). How an edit call is rejected, and what goes with it, is in the [flagship, section 3](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Flagship/WRITEUP.md#3--an-edit-aimed-at-a-measured-failure).
 
-**H6 · task-level wins.** None of the 5 tasks picked from the first pair kept its direction in both new pairs.
+**H6 · task-level wins.** Five tasks were picked before the new runs: those where Budget-Fit's run 19 disagreed with at least two of the three v4-bundle runs then available (run 20, and runs 23 and 27, which used other server settings). None kept its direction in both new pairs.
 
 ![C08](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/full_reports/Core/kaggle/c08_task_wins.png)
 
@@ -158,7 +158,7 @@ Known before: long reasoning hurts coding agents ([Cuadron et al., 2025](https:/
 ## Links across 4DEVA
 
 - [Part 2 · Model](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/Model/WRITEUP.md): the same v4 bundle on Gemma 4 12B, and how each model size fails at the tool call.
-- [Part 3 · RACE](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/RACE/WRITEUP.md) (Rapid Agentic Coding Engine): three 31B engineers on one server, built from v4, and where the gold medal came from.
+- [Part 3 · RACE](https://github.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/blob/main/full_reports/RACE/WRITEUP.md) (Rapid Agentic Coding Engine): three 31B engineers on one server, built from v4, and the scored submissions behind the gold medal.
 - Notebooks of the two agents: [Budget-Fit runs 19, 29, 31](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng) · [v4 runs 20, 30, 32](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4).
 
 ## Limits
@@ -169,7 +169,7 @@ Known before: long reasoning hurts coding agents ([Cuadron et al., 2025](https:/
 
 ## Notebooks
 
-All public on Kaggle. Each page shows the latest version; earlier versions are in its version history, and `kaggle kernels output habanwer/<notebook>/<version>` downloads a version's output.
+All public on Kaggle. Each page shows the latest version; earlier versions are in its version history, and `kaggle kernels output habanwer/<notebook>/<version>` downloads a version's output (Kaggle CLI 2.2.5 or later; older versions return the latest output).
 
 - [gemma4-deva-l3-s34-bfng](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-bfng): Budget-Fit, versions 1, 2 and 3 = runs 19, 29 and 31.
 - [gemma4-deva-l3-s34-v4](https://www.kaggle.com/code/habanwer/gemma4-deva-l3-s34-v4): v4, versions 1, 2 and 3 = runs 20, 30 and 32.
@@ -209,7 +209,7 @@ Papers
 Community reports cited
 
 12. Discussion 765079 (run-to-run variation of one bundle). <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079>
-13. Discussions on `edit_file` losing `old_string`: joe_qrq, 756051, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051>; Kai (hank0123), 764648, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648>.
+13. Earlier reports of `edit_file` losing `old_string`: Pilkwang Kim, blog post, 23 October 2026, <https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/>; joe_qrq, Kaggle discussion 756051, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051>; vLLM issue 71392, 2 December 2026, <https://github.com/vllm-project/vllm/issues/71392>; Kai (hank0123), Kaggle discussion 764648, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648>; Jason Krijgsman (jasonkrijgsman), Kaggle writeup, 3 December 2026, <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l>.
 
 Software (versions as run)
 

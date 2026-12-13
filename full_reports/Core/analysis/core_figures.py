@@ -255,15 +255,16 @@ def c08():
         ax.text(3.15, y + 0.5, f"picked: {win} wins\nwon again in: {kept}", va="center", fontsize=12, color=st.MUTED)
     ax.set_xlim(0, 5.2)
     ax.set_ylim(0, len(H))
-    ax.set_xticks([0.5, 1.5, 2.5], ["version 1\nruns 19 / 20\n(used to pick)", "version 2\nruns 29 / 30", "version 3\nruns 31 / 32"], fontsize=12)
+    ax.set_xticks([0.5, 1.5, 2.5], ["version 1\nruns 19 / 20\n(picked with runs 23, 27)", "version 2\nruns 29 / 30", "version 3\nruns 31 / 32"], fontsize=12)
     ax.set_yticks([len(H) - 1 - i + 0.5 for i in range(len(H))], [h["task"] for h in H], fontsize=13)
     ax.tick_params(length=0)
     for s in ("left", "bottom"):
         ax.spines[s].set_visible(False)
     st.frame(fig, "The task-level wins seen in the first pair did not repeat (H6)",
-             "Five tasks picked from version 1 because one agent won them. Prediction fixed in advance: each keeps its direction in both new pairs.\n"
+             "Five tasks picked before the new runs, where run 19 disagreed with at least two of runs 20, 23 and 27.\n"
+             "Prediction fixed in advance: each keeps its direction in both new pairs. "
              "Result: none of the 5 did.",
-             f"Data: 4DEVA-Meta/data/core/h6_tasks.csv · {NOTEBOOKS}", "4DEVA-Core · C08")
+             f"Data: our run records (tables not published) · {NOTEBOOKS}", "4DEVA-Core · C08")
     st.save(fig, FIG / "c08_task_wins.png")
 
 

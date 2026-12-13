@@ -31,7 +31,7 @@ Papers
 Community reports cited
 
 12. Discussion 765079 (run-to-run variation of one bundle). <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/765079>
-13. Discussions on `edit_file` losing `old_string`: joe_qrq, 756051, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051>; Kai (hank0123), 764648, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648>.
+13. Earlier reports of `edit_file` losing `old_string`: Pilkwang Kim, blog post, 23 October 2026, <https://pilkwangkim.github.io/posts/Gemma-4-Developer-Agent-Part-2-Measuring-an-Agent-While-Its-Evaluator-Moved/>; joe_qrq, Kaggle discussion 756051, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/756051>; vLLM issue 71392, 2 December 2026, <https://github.com/vllm-project/vllm/issues/71392>; Kai (hank0123), Kaggle discussion 764648, <https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/764648>; Jason Krijgsman (jasonkrijgsman), Kaggle writeup, 3 December 2026, <https://www.kaggle.com/competitions/gemma-4-developer-agent/writeups/26000-graded-attempts-how-gemma-4-fails-and-a-l>.
 
 Software (versions as run)
 
