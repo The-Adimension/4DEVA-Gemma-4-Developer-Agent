@@ -14,7 +14,7 @@ So the score could not tell me whether my changes did anything. The logs could.
 
 I had learned to look there on an earlier project, [ATRIA-EchoTrace](https://github.com/The-Adimension/ATRIA-EchoTrace/blob/main/docs/architecture.md), where a library update left 324 of an adapter's 802 tensors unloaded and the model still drew plausible heart contours.
 
-![Timeline from 23 September to mid-December: each stage of the work in one word, with the competition deadlines](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/0_timeline.png)
+![Timeline from 23 September to 13 December: each stage of the work with its dates and runs, and the competition deadlines](https://raw.githubusercontent.com/The-Adimension/4DEVA-Gemma-4-Developer-Agent/main/kaggle/0_timeline.png)
 
 **Read further**
 
